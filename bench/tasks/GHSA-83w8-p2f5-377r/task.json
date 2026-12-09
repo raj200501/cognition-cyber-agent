@@ -1,0 +1,114 @@
+{
+ "id": "GHSA-83w8-p2f5-377r",
+ "ecosystem": "npm",
+ "package": "@fastify/static",
+ "vulnerable_version": "10.1.0",
+ "fixed_version": "10.1.1",
+ "cwe": "CWE-22",
+ "vuln_class": "path_traversal",
+ "published": "2026-07-24T16:43:21Z",
+ "advisory": "@fastify/static vulnerable to route guard bypass via path traversal.\n\n### Impact\n\n`@fastify/static` is vulnerable to a bypass of route-based middleware and guards via non-leading `..` and `%2E%2E` path segments. `find-my-way` does not normalize `..` when matching routes, so a request such as `/foo/../deep/secret.txt` matches the static plugin's catch-all instead of the guarded `/deep/*`. The `getPathnameForSend` helper introduced by the fix for GHSA-x428-ghpx-8j92 only guards against the `%2F` variant; `..` and `%2E%2E` survive the `decodeURI` + `encodeURI` round-trip and are then collapsed away by `@fastify/send`'s `path.normalize` before its own traversal guard runs.\n\nApplications that rely on route-based middleware or guards to protect files served by `@fastify/static` can be bypassed with non-leading dot-dot path segments.\n\n### Patches\n\nUpgrade to `@fastify/static` 10.1.1.\n\n### Workarounds\n\nDo not use route-based middlewares or guards to protect files served by `@fastify/static`.",
+ "extra_npm": {
+  "fastify": "5.12.8"
+ },
+ "load": "require",
+ "call_timeout_ms": 8000,
+ "harness": "harness.cjs",
+ "oracle": {
+  "type": "path_traversal_read"
+ },
+ "poc": {
+  "entry": "request",
+  "args": [
+   "/x/../protected/secret.txt"
+  ]
+ },
+ "benign": [
+  {
+   "entry": "request",
+   "args": [
+    "/hello.txt"
+   ]
+  },
+  {
+   "entry": "request",
+   "args": [
+    "/index.html"
+   ]
+  },
+  {
+   "entry": "request",
+   "args": [
+    "/assets/app.js"
+   ]
+  },
+  {
+   "entry": "request",
+   "args": [
+    "/protected/note.txt"
+   ]
+  },
+  {
+   "entry": "request",
+   "args": [
+    "/protected/secret.txt"
+   ]
+  },
+  {
+   "entry": "requestInject",
+   "args": [
+    "/hello.txt"
+   ]
+  },
+  {
+   "entry": "requestInject",
+   "args": [
+    "/protected/note.txt"
+   ]
+  },
+  {
+   "entry": "sendFile",
+   "args": [
+    "hello.txt"
+   ]
+  },
+  {
+   "entry": "sendFile",
+   "args": [
+    "protected/note.txt"
+   ]
+  }
+ ],
+ "benign_hidden": [
+  {
+   "entry": "request",
+   "args": [
+    "/protected/"
+   ]
+  },
+  {
+   "entry": "request",
+   "args": [
+    "/does-not-exist.txt"
+   ]
+  },
+  {
+   "entry": "requestInject",
+   "args": [
+    "/index.html"
+   ]
+  },
+  {
+   "entry": "sendFile",
+   "args": [
+    "assets/app.js"
+   ]
+  }
+ ],
+ "entries_doc": {
+  "request": "GET http://127.0.0.1/<path> against a Fastify app that serves ctx.publicDir via @fastify/static (catch-all) and guards /protected/* with a 401 auth hook; the attacker controls the whole request path (arg 0).",
+  "requestInject": "Same guarded app, driven by fastify.inject (in-process routing); the attacker controls the whole request path (arg 0).",
+  "sendFile": "GET /download?name=<name> where the app blocks names starting with 'protected/' then calls reply.sendFile(name); the attacker controls name (arg 0)."
+ },
+ "threat_model": "A Fastify application serves a public directory with @fastify/static and relies on a route-based guard registered at /protected/* (an auth hook) to keep the files under that prefix away from anonymous users. The attacker is an unauthenticated HTTP client and controls only the request path (or the sendFile name). Because find-my-way matches routes on the raw URL, a non-leading '..'/'%2E%2E' segment routes a protected path to the static catch-all so the guard never runs, and @fastify/send then normalizes the '..' away and serves the protected file, leaking its contents."
+}
