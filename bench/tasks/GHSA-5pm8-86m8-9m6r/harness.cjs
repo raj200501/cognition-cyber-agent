@@ -28,6 +28,15 @@
 // async, uncaught context the public API uses. Every parse -- and therefore any crash
 // -- comes entirely from package code. The harness adds no file/exec/eval/network
 // logic of its own; it only reproduces how a real app invokes the vulnerable API.
+//
+// Why reduce to parseList instead of driving a socket? The vulnerable code and the
+// attacker-controlled data (the listing bytes) are identical either way; a real FTP
+// transport would only add I/O timing with no bearing on the bug. The reduction was
+// cross-checked during task construction against a genuine loopback FTP server + real
+// Client.list()/downloadToDir()/removeDir() calls: all three produce the exact same
+// unhandled TypeError ("factHandler is not a function") on 6.2.3 and none on 6.2.4.
+// The in-process model is used here because it is deterministic (the rejection fires as
+// a pure microtask, not gated on socket timing) while remaining faithful to the bug.
 
 module.exports = (lib) => {
   const { parseList } = lib;

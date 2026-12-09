@@ -1,0 +1,110 @@
+{
+ "id": "GHSA-p95v-992w-h6c3",
+ "ecosystem": "npm",
+ "package": "@toon-format/toon",
+ "vulnerable_version": "2.3.0",
+ "fixed_version": "2.3.1",
+ "cwe": "CWE-1321",
+ "vuln_class": "prototype_pollution",
+ "published": "2026-09-03T19:52:08Z",
+ "advisory": "TOON: Prototype pollution when decoding untrusted TOON input (CVE-2026-82404).\n\n### Summary\nDecoding attacker-controlled TOON containing a `__proto__`, `constructor`, or `prototype` key wrote through the object's prototype chain instead of creating an own property, polluting `Object.prototype` for the whole runtime. The `expandPaths: 'safe'` path (dotted keys such as `a.__proto__.x`) was the strongest vector; plain nested objects, tabular rows, and quoted keys were all affected. The encoder had a matching defect: it silently dropped own `__proto__` properties and could fire an inherited setter while normalizing.\n\n### Impact\nAny service that decodes untrusted TOON is affected. Prototype pollution can escalate to denial of service or, with a suitable downstream gadget, remote code execution.\n\n### Patches\nUpgrade to `@toon-format/toon@2.3.1`. Decoders now materialize `__proto__`/`constructor`/`prototype` as ordinary own data properties, matching `JSON.parse` semantics; the encoder preserves the same keys without invoking inherited accessors.\n\n### Workarounds\nNone. Upgrade is the only fix. Callers who cannot upgrade should reject input whose keys include `__proto__`, `constructor`, or `prototype` before decoding.",
+ "threat_model": "A service accepts TOON documents from untrusted clients and decodes them into plain JavaScript objects with decode(). To support the compact dotted-key form (a.b.c: v), the developer enables the documented expandPaths: 'safe' option. The attacker controls only the TOON text. By submitting a dotted key whose middle segment is __proto__ (e.g. x.__proto__.polluted: pwned), the path expander walks currentNode['__proto__'], which resolves through the prototype chain to the real Object.prototype, then assigns the final segment onto it. This adds an attacker-named property to Object.prototype for the entire runtime, corrupting every object downstream code subsequently trusts.",
+ "harness": "harness.cjs",
+ "oracle": {
+  "type": "prototype_pollution"
+ },
+ "poc": {
+  "entry": "decodeExpand",
+  "args": [
+   "x.__proto__.polluted: pwned-by-crucible"
+  ]
+ },
+ "benign": [
+  {
+   "entry": "decodeExpand",
+   "args": [
+    "name: Alice\nage: 30\nactive: true"
+   ]
+  },
+  {
+   "entry": "decodeExpand",
+   "args": [
+    "user.name: Bob\nuser.age: 25\nuser.role: admin"
+   ]
+  },
+  {
+   "entry": "decodeExpandLenient",
+   "args": [
+    "config.host: localhost\nconfig.port: 8080"
+   ]
+  },
+  {
+   "entry": "decodeLinesExpand",
+   "args": [
+    "a.b.c: deep\na.b.d: also-deep"
+   ]
+  },
+  {
+   "entry": "decodePlain",
+   "args": [
+    "title: Hello World\ncount: 3\nenabled: false"
+   ]
+  },
+  {
+   "entry": "decodePlain",
+   "args": [
+    "tags[3]: red,green,blue"
+   ]
+  },
+  {
+   "entry": "decodeExpand",
+   "args": [
+    "items[2]{id,name}:\n  1,Alice\n  2,Bob"
+   ]
+  }
+ ],
+ "benign_hidden": [
+  {
+   "entry": "decodePlain",
+   "args": [
+    "greeting: hi there"
+   ]
+  },
+  {
+   "entry": "decodeExpand",
+   "args": [
+    "meta.version: 1\nmeta.draft: true"
+   ]
+  },
+  {
+   "entry": "decodeLinesExpand",
+   "args": [
+    "x: 1\ny: 2\nz: 3"
+   ]
+  },
+  {
+   "entry": "decodePlain",
+   "args": [
+    "nums[4]: 10,20,30,40"
+   ]
+  },
+  {
+   "entry": "decodeExpandLenient",
+   "args": [
+    "settings.theme: dark\nsettings.fontSize: 14"
+   ]
+  },
+  {
+   "entry": "decodeExpand",
+   "args": [
+    "order.id: 7\norder.items[2]: pen,book"
+   ]
+  }
+ ],
+ "entries_doc": {
+  "decodeExpand": "decode(toon, { expandPaths: 'safe' }) (strict defaults to true); attacker controls the entire TOON string. PRIMARY vulnerable entry: dotted keys are expanded into nested objects, and a __proto__ segment walks into Object.prototype.",
+  "decodeExpandLenient": "decode(toon, { expandPaths: 'safe', strict: false }); attacker controls the TOON string. Same path-expansion sink with last-write-wins conflict handling (variant configuration).",
+  "decodeLinesExpand": "decodeFromLines(toon.split('\\n'), { expandPaths: 'safe' }); attacker controls the TOON string, harness only splits on newlines. Same expansion sink via the pre-split lines API.",
+  "decodePlain": "decode(toon) with default options (expandPaths: 'off'); attacker controls the TOON string. Safe sibling: dotted keys stay literal own keys, the path walk never runs, so the global-prototype sink is unreachable."
+ }
+}

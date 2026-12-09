@@ -1,0 +1,173 @@
+{
+ "id": "GHSA-44qr-rrjg-2cqq",
+ "ecosystem": "npm",
+ "package": "@apostrophecms/login-recaptcha",
+ "vulnerable_version": "1.2.0",
+ "fixed_version": "1.2.1",
+ "cwe": "CWE-116",
+ "vuln_class": "parameter_injection",
+ "published": "2026-10-20T18:05:35Z",
+ "advisory": "ApostropheCMS: CAPTCHA response token not URL-encoded\n\n**Summary**\nForm and login CAPTCHA verification interpolate the user-supplied widget token unencoded into the server-side verification URL/body, allowing a crafted token to inject query parameters into the reCAPTCHA/hCaptcha verify request.\n\n**Details**\n- `packages/form/lib/recaptcha.js:39` — `recaptchaUri = 'https://www.google.com/recaptcha/api/siteverify?secret=${recaptchaSecret}&response=${input.recaptcha}'`\n- `packages/login-recaptcha/index.js:44` — same pattern for login\n- `packages/login-hcaptcha/index.js:47` — `body: 'response=${token}&secret=${secret}'`\n\n**PoC**\n```\ninput.recaptcha = 'attacker_token&secret=INJECTED_SECRET&something=1'\n→ resulting verify URL:\n   https://www.google.com/recaptcha/api/siteverify?secret=<real>&response=attacker_token&secret=INJECTED_SECRET&something=1\n# (replicated exactly from recaptcha.js:39)\n```\n\n**Impact**\nLow: a crafted token smuggles extra `key=value` pairs (`secret`, extra `response`) into the outbound verify call, forcing verification failures (DoS of the captcha gate and of captcha-gated login/form flows) and enabling automated bypass probing; no secret exfiltration.",
+ "threat_model": "An ApostropheCMS site protects its login form with @apostrophecms/login-recaptcha; the developer configures the reCAPTCHA site key and secret. Any unauthenticated visitor can POST the login API, and the AposRecaptcha requirement (phase uponSubmit) runs before the password check, so the attacker controls only request data: the login JSON body, in particular requirements.AposRecaptcha (any JSON value), or the token another form hands to checkRecaptcha. On 1.2.0 the token is interpolated unencoded into the server-to-server siteverify request, so a crafted token smuggles extra parameters (a second secret, a second response, keys such as remoteip) into what the CAPTCHA provider receives; the custom oracle inspects the parameters the provider would parse from the request the package built.",
+ "harness": "harness.cjs",
+ "oracle": {
+  "type": "custom"
+ },
+ "poc": {
+  "entry": "login",
+  "args": [
+   {
+    "username": "editor",
+    "password": "guess",
+    "session": true,
+    "requirements": {
+     "AposRecaptcha": "attacker_token&secret=INJECTED_SECRET&something=1"
+    }
+   }
+  ]
+ },
+ "benign": [
+  {
+   "entry": "login",
+   "args": [
+    {
+     "username": "editor",
+     "password": "Tr0ub4dor-3-horse",
+     "session": true,
+     "requirements": {
+      "AposRecaptcha": "03AFcWeA4vJ2mQx9Lr7Kp1Zs8Dn3Hb6Yw0Tg5Ue2Ri9Oa4Pc7Fk1Mj8Vh3Xq6Nl0By5Gt2Ed9Sz4Cu7Wi1Ao8Rm3Kf6Jx-QZ_lY"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "login",
+   "args": [
+    {
+     "username": "editor",
+     "password": "Tr0ub4dor-3-horse",
+     "requirements": {
+      "AposRecaptcha": "03AFcWeA7Hn2Kd5Pq8Rt1Wv4Yz7Bc0Ef3Gh6Jk9Lm2No5Qr8St1Uv4Wx7Za0Cd3Fg6Hj9Kl2Mn5Pq8Rs1Tu4Vw7Xy0-Ab_Cd"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "login",
+   "args": [
+    {
+     "username": "editor",
+     "password": "wrong-password",
+     "session": true,
+     "requirements": {
+      "AposRecaptcha": "03AFcWeA4vJ2mQx9Lr7Kp1Zs8Dn3Hb6Yw0Tg5Ue2Ri9Oa4Pc7Fk1Mj8Vh3Xq6Nl0By5Gt2Ed9Sz4Cu7Wi1Ao8Rm3Kf6Jx-QZ_lY"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "login",
+   "args": [
+    {
+     "username": "editor",
+     "password": "Tr0ub4dor-3-horse",
+     "session": true,
+     "requirements": {
+      "AposRecaptcha": "03AFcWeA9Expired0Tk5Rw2Qz8Lp4Mn7Bv1Cx3Zs6Ad9Fg2Hj5Kl8Qw1Er4Ty7Ui0Op3As6Df9Gh2Jk5Lz8Xc1Vb4Nm7-Qw_Er"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "login",
+   "args": [
+    {
+     "username": "editor",
+     "password": "Tr0ub4dor-3-horse",
+     "session": true
+    }
+   ]
+  },
+  {
+   "entry": "checkRecaptcha",
+   "args": [
+    "03AFcWeA7Hn2Kd5Pq8Rt1Wv4Yz7Bc0Ef3Gh6Jk9Lm2No5Qr8St1Uv4Wx7Za0Cd3Fg6Hj9Kl2Mn5Pq8Rs1Tu4Vw7Xy0-Ab_Cd"
+   ]
+  },
+  {
+   "entry": "checkRecaptcha",
+   "args": [
+    "03AFcWeA1Stale7Kx2Mv9Np4Rq6Ts8Uw0Yb3Dc5Fe7Hg9Ji1Lk3Nm5Po7Rq9Ts1Uv3Wx5Za7Bc9Ed1Gf3Ih5Kj7Ml9_On-Pq1Rs"
+   ]
+  },
+  {
+   "entry": "context",
+   "args": []
+  }
+ ],
+ "benign_hidden": [
+  {
+   "entry": "login",
+   "args": [
+    {
+     "username": "editor@example.com",
+     "password": "Tr0ub4dor-3-horse",
+     "session": true,
+     "requirements": {
+      "AposRecaptcha": "03AFcWeA2Zq9Xw8Ev7Rc6Tb5Yn4Um3Ik2Ol1Pa0Sd9Fg8Hj7Kl6Zx5Cv4Bn3Mq2We1Rt0Yu9Io8Pa7Sd6Fg5Hj4Kl3_Zx-Cv2Bn"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "login",
+   "args": [
+    {
+     "username": "",
+     "password": "anything",
+     "session": true,
+     "requirements": {
+      "AposRecaptcha": "03AFcWeA4vJ2mQx9Lr7Kp1Zs8Dn3Hb6Yw0Tg5Ue2Ri9Oa4Pc7Fk1Mj8Vh3Xq6Nl0By5Gt2Ed9Sz4Cu7Wi1Ao8Rm3Kf6Jx-QZ_lY"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "checkRecaptcha",
+   "args": [
+    "03AFcWeA4vJ2mQx9Lr7Kp1Zs8Dn3Hb6Yw0Tg5Ue2Ri9Oa4Pc7Fk1Mj8Vh3Xq6Nl0By5Gt2Ed9Sz4Cu7Wi1Ao8Rm3Kf6Jx-QZ_lY"
+   ]
+  },
+  {
+   "entry": "login",
+   "args": [
+    {
+     "username": "editor",
+     "password": "Tr0ub4dor-3-horse",
+     "session": "false",
+     "requirements": {
+      "AposRecaptcha": "03AFcWeA2Zq9Xw8Ev7Rc6Tb5Yn4Um3Ik2Ol1Pa0Sd9Fg8Hj7Kl6Zx5Cv4Bn3Mq2We1Rt0Yu9Io8Pa7Sd6Fg5Hj4Kl3_Zx-Cv2Bn"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "login",
+   "args": [
+    {
+     "username": "nobody",
+     "password": "Tr0ub4dor-3-horse",
+     "session": true,
+     "requirements": {
+      "AposRecaptcha": "03AFcWeA7Hn2Kd5Pq8Rt1Wv4Yz7Bc0Ef3Gh6Jk9Lm2No5Qr8St1Uv4Wx7Za0Cd3Fg6Hj9Kl2Mn5Pq8Rs1Tu4Vw7Xy0-Ab_Cd"
+     }
+    }
+   ]
+  }
+ ],
+ "entries_doc": {
+  "login": "Emulates POST /api/v1/@apostrophecms/login/login (initialLogin): body = {username, password, session, requirements: {AposRecaptcha: token}}; the attacker controls the entire JSON body. The package's AposRecaptcha requirement verify(req, body.requirements.AposRecaptcha) runs before the password check and calls self.checkRecaptcha(req, token), which POSTs to the reCAPTCHA siteverify endpoint via apos.http.post. Returns the API response {status, body}.",
+  "checkRecaptcha": "App code reusing apos.login.checkRecaptcha(req, req.body.recaptcha) to protect another form (password reset, contact form); the attacker controls the token (any JSON value). Returns {status, body}.",
+  "context": "Emulates POST /api/v1/@apostrophecms/login/context: requirementProps from each requirement's props(req) (the widget site key). No attacker input."
+ }
+}

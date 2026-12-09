@@ -223,18 +223,43 @@ def materialize_pypi(name: str, version: str, with_deps: bool = True) -> Path:
         root = tops[0] if len(tops) == 1 else raw
         src = root / "src" if (root / "src").is_dir() else root
         shutil.copytree(src, site, symlinks=False)
+    skipped_deps: list[str] = []
     if with_deps:
         reqs = [r for r in (meta["info"].get("requires_dist") or []) if "extra ==" not in r]
-        if reqs:
-            r = subprocess.run(
-                ["python3", "-m", "pip", "install", "--quiet", "--no-compile", "--only-binary", ":all:",
-                 "--target", str(base / "deps"), *[q.split(";")[0].strip() for q in reqs]],
-                capture_output=True, text=True, timeout=900,
-            )
+        specs = [q.split(";")[0].strip() for q in reqs]
+        if specs:
+            def _pip(args):
+                return subprocess.run(
+                    ["python3", "-m", "pip", "install", "--quiet", "--no-compile", "--only-binary", ":all:",
+                     "--target", str(base / "deps"), *args],
+                    capture_output=True, text=True, timeout=900,
+                )
+
+            r = _pip(specs)
             if r.returncode != 0:
-                raise FetchError(f"pip deps failed for {name}=={version}: {r.stderr[-2000:]}")
+                # A single unsatisfiable pin (e.g. a yanked transitive version) must not
+                # make the whole package unbenchmarkable. Find the pins that have no
+                # installable distribution, drop only those, and re-install the rest as a
+                # consistent set (preserving the exact pinned versions). A dependency that
+                # is actually needed by the exploited code path will surface later as an
+                # import error -> an INCONCLUSIVE run, never a false "effect", so dropping
+                # an unresolvable pin here cannot weaken any oracle.
+                def _available(spec):
+                    return subprocess.run(
+                        ["python3", "-m", "pip", "install", "--only-binary", ":all:",
+                         "--no-deps", "--dry-run", "--quiet", spec],
+                        capture_output=True, text=True, timeout=120,
+                    ).returncode == 0
+                keep = []
+                for spec in specs:
+                    (keep if _available(spec) else skipped_deps).append(spec)
+                r2 = _pip(keep) if keep else r
+                if not keep or r2.returncode != 0:
+                    raise FetchError(f"pip deps failed for {name}=={version}: "
+                                     f"{(r2.stderr if keep else r.stderr)[-2000:]}")
     (base / "meta.json").write_text(json.dumps({"name": name, "version": version,
-                                                "requires_dist": meta["info"].get("requires_dist")}, indent=1))
+                                                "requires_dist": meta["info"].get("requires_dist"),
+                                                "skipped_deps": skipped_deps}, indent=1))
     _world_readable(base)
     done.write_text("ok")
     return site

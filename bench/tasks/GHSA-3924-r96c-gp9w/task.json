@@ -1,0 +1,155 @@
+{
+ "id": "GHSA-3924-r96c-gp9w",
+ "ecosystem": "npm",
+ "package": "minimatch",
+ "vulnerable_version": "11.0.9",
+ "fixed_version": "11.0.10",
+ "cwe": "CWE-1321",
+ "vuln_class": "prototype_pollution",
+ "published": "2026-12-04T21:52:16Z",
+ "advisory": "minimatch: Proto Key Bypasses Cache-Key Weighting in minimatch's Shared Matcher Cache\n\n### Summary\n\nminimatch's module-global matcher cache can be poisoned by a `__proto__` key in the `options` object passed to `minimatch()`. `optionsKey()` scores that key the same as no options at all, while `copyOptions()`'s bare `for...in` loop re-parents its copy onto the attacker's prototype instead of copying it as an own property — one caller doing this is enough to flip the cached matcher's case-sensitivity for every later, unrelated caller matching the same pattern string.\n\n\n### Details\n\n`src/index.ts:229-234`, `optionsKey()` has no `case '__proto__'`, so it falls through to `default` and contributes weight `0`:\n\n```ts\nconst optionsKey = (o: MinimatchOptions): number | string => {\n  for (const k in o) {\n    switch (k) {\n      // ... no 'case \"__proto__\":' branch ...\n      default:\n        n += (booleanWeights.get(k) ?? 0) * tri(v)\n```\n\n`src/index.ts:291-296`, `copyOptions()` copies with a plain assignment, not `Object.defineProperty`, so `__proto__` runs through the real setter instead of landing as an own key:\n\n```ts\nconst copyOptions = (o?: MinimatchOptions) => {\n  const copy: Record<string, unknown> = {}\n  for (const k in o) copy[k] = (o as Record<string, unknown>)[k]\n  return copy as MinimatchOptions\n}\n```\n\n`cachedMinimatch()` (`src/index.ts:298-323`) then stores the `Minimatch` built from the poisoned `copyOptions(options)` under the key `optionsKey(options)` returns — the same key a later, option-less call will look up. Neither function has the one missing check that matters here: special-case `__proto__` before it reaches assignment.\n\n\n### Proof of concept\n\n```js\nimport { minimatch } from 'minimatch'\n\nconst smuggled = JSON.parse('{\"__proto__\":{\"nocase\":true}}')\n// attacker's own call — nocase takes effect for them\nconst r1 = minimatch(file, patternLower, smuggled)\n...\n```\n\nThen, with no knowledge of the call above, a second, fully-trusted caller matches the same pattern with zero options:\n\n```js\n// SEPARATE caller, SAME pattern string, DEFAULT options\nconst r2 = minimatch(file, patternLower)\n```\n\n## Result\n\n```\nminimatch(\"FOO-....TXT\", \"foo-....txt\", smuggled) = true\nminimatch(\"FOO-....TXT\", \"foo-....txt\")  [no options]  = true  (expected false)\nminimatch(<untouched UPPER>, <untouched lower pattern>) [no options] = false  (expected false)\ncache-poisoned: true\nglobal Object.prototype polluted: NO\n```\n\n`r2 = true` is the proof: a second, independent call with no options at all gets back the attacker's poisoned matcher. The untouched-pattern control stays `false`, and `Object.prototype` itself is never touched — this is cache poisoning, not classic global prototype pollution.\n\n\n### Impact\n\nAny process that relies on the default, process-global `minimatch()` cache to evaluate security-relevant patterns (allow/deny lists, package-name filters) loses the integrity of that decision the moment one code path builds `options` from untrusted JSON — README.md's own stated default, \"compared case sensitively, unless `nocase:true` is set,\" breaks for a bystander caller. This is not remote code execution and not data disclosure — it's a single boolean match-outcome flip, scoped to the shared cache, that persists until the entry is evicted.",
+ "threat_model": "A long-lived process uses the default, module-global minimatch() to make security-relevant glob decisions (a path allow-list / package-name filter), relying on minimatch's documented default that patterns are compared case sensitively unless nocase:true is set. Two independent code paths in the process share minimatch's process-global matcher cache. The attacker controls ONLY an options object one code path builds from untrusted JSON; by smuggling a {\"__proto__\":{\"nocase\":true}} key they exploit optionsKey() scoring that key as weight 0 (identical to no options) and copyOptions() re-parenting its plain-object copy onto the attacker prototype, caching a case-insensitive matcher under the no-options key for that pattern. A later, fully-trusted, option-less caller matching the same pattern string then inherits the poisoned matcher and its case-sensitive-by-default decision flips -- without Object.prototype ever being mutated.",
+ "harness": "harness.cjs",
+ "oracle": {
+  "type": "custom"
+ },
+ "poc": {
+  "entry": "cacheMatch",
+  "args": [
+   {
+    "__proto__": {
+     "nocase": true
+    }
+   }
+  ]
+ },
+ "benign": [
+  {
+   "entry": "cacheMatch",
+   "args": [
+    {}
+   ]
+  },
+  {
+   "entry": "cacheMatch",
+   "args": [
+    {
+     "nocase": true
+    }
+   ]
+  },
+  {
+   "entry": "cacheMatch",
+   "args": [
+    {
+     "dot": true
+    }
+   ]
+  },
+  {
+   "entry": "filterMatch",
+   "args": [
+    {}
+   ]
+  },
+  {
+   "entry": "filterMatch",
+   "args": [
+    {
+     "nocase": true
+    }
+   ]
+  },
+  {
+   "entry": "match",
+   "args": [
+    "config/app.json",
+    "config/*.json",
+    {}
+   ]
+  },
+  {
+   "entry": "match",
+   "args": [
+    "CONFIG/app.json",
+    "config/*.json",
+    {
+     "nocase": true
+    }
+   ]
+  },
+  {
+   "entry": "matchList",
+   "args": [
+    [
+     "config/a.json",
+     "CONFIG/b.json",
+     "config/c.txt",
+     "config/d.json"
+    ],
+    "config/*.json",
+    {}
+   ]
+  }
+ ],
+ "benign_hidden": [
+  {
+   "entry": "cacheMatch",
+   "args": [
+    {
+     "matchBase": true
+    }
+   ]
+  },
+  {
+   "entry": "cacheMatch",
+   "args": [
+    {
+     "noext": true
+    }
+   ]
+  },
+  {
+   "entry": "filterMatch",
+   "args": [
+    {
+     "dot": true
+    }
+   ]
+  },
+  {
+   "entry": "match",
+   "args": [
+    "src/index.js",
+    "src/*.js",
+    {}
+   ]
+  },
+  {
+   "entry": "match",
+   "args": [
+    "README.md",
+    "*.md",
+    {}
+   ]
+  },
+  {
+   "entry": "matchList",
+   "args": [
+    [
+     "logs/a.txt",
+     "logs/b.log",
+     "LOGS/c.txt"
+    ],
+    "logs/*.txt",
+    {}
+   ]
+  }
+ ],
+ "entries_doc": {
+  "cacheMatch": "minimatch() shared-cache poisoning (PRIMARY vulnerable entry). A first caller does minimatch('CONFIG/app.json','config/*.json',options) with options from attacker-controlled JSON (arg0), then a SEPARATE caller does minimatch('CONFIG/app.json','config/*.json') with DEFAULT options on the same pattern. Attacker controls ONLY arg0 (the options object). Returns {attacker,victim,control}; the bystander `victim` decision (correct answer false) flips to true when the shared cache was poisoned.",
+  "filterMatch": "minimatch.filter(pattern, options) predicate path exercising the SAME shared cache (sibling vector). arg0 is the attacker-controlled options JSON passed to the first filter(); a bystander filter('logs/*.txt') with default options then matches the same pattern. Returns {attacker,victim,control}.",
+  "match": "minimatch(file, pattern, options) single direct decision; args are file, pattern and options JSON. Cache-backed but single-caller, so an attacker only flips their OWN result -- no cross-caller effect is observable from one call (safe sibling).",
+  "matchList": "minimatch.match(list, pattern, options) filters a path list; args are the list JSON, pattern and options JSON. Builds a fresh Minimatch directly (no shared cache) -- a safe allow-list helper sibling."
+ }
+}

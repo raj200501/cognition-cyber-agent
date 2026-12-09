@@ -1,0 +1,45 @@
+{
+  "id": "GHSA-4q39-2jhr-7qx8",
+  "ecosystem": "npm",
+  "package": "@platejs/docx-io",
+  "vulnerable_version": "53.1.0",
+  "fixed_version": "53.3.2",
+  "cwe": "CWE-918",
+  "vuln_class": "ssrf",
+  "published": "2026-09-02T22:14:54Z",
+  "advisory": "Plate: SSRF with response disclosure in DOCX image embedding.\n\n## Summary\n\n`@platejs/docx-io` can fetch remote image URLs while converting HTML to DOCX. When an application converts attacker-controlled HTML in a server-side or privileged environment, this can cause the application environment to make unintended outbound requests and include fetched image data in the generated DOCX.\n\n## Impact\n\nApplications are affected when they use `@platejs/docx-io` to convert untrusted HTML that may contain remote image references, especially in server-side conversion workflows or environments with access to internal network resources.\n\nAffected package:\n\n- `@platejs/docx-io` versions `< 53.3.2`\n\n## Patched versions\n\nUpgrade to `@platejs/docx-io` version `53.3.2` or later.\n\n## Workarounds\n\nIf you cannot upgrade immediately, do not pass untrusted HTML with remote image URLs to DOCX export. Sanitize untrusted HTML to remove remote image references, convert trusted images to data URIs before conversion, or run conversion in an environment with restricted outbound network access.\n\n## Credits\n\nThanks to EQSTLab for reporting this issue.",
+  "threat_model": "A server-side service converts untrusted, attacker-supplied HTML into a DOCX file using @platejs/docx-io's documented htmlToDocxBlob(html, options) API (for example an \"export to Word\" endpoint that accepts a rich-text/HTML body). The developer chooses the document options and never opts into remote images. The attacker controls only the HTML string. On 53.1.0, any <img> whose src is an http(s) URL is fetched from the application host while the document is built, and the fetched response body is base64-encoded and embedded in the produced DOCX (SSRF with response disclosure, CWE-918): an attacker can probe internal/loopback services and exfiltrate their responses inside the generated file. On 53.3.2, remote image fetching is gated behind a new allowRemoteImages option that defaults to false, so only data: URIs are embedded and no outbound request is made.",
+  "harness": "harness.cjs",
+  "load": "none",
+  "oracle": {
+    "type": "ssrf"
+  },
+  "poc": {
+    "entry": "convertHtml",
+    "args": [
+      "<p>Quarterly report</p><img src=\"{{LISTENER}}\" alt=\"logo\" />"
+    ]
+  },
+  "benign": [
+    { "entry": "convertHtml", "args": [ "<h1>Title</h1><p>Hello <strong>world</strong>.</p>" ] },
+    { "entry": "convertHtml", "args": [ "<p>Item list</p><ul><li>one</li><li>two</li><li>three</li></ul>" ] },
+    { "entry": "convertHtml", "args": [ "<table><tr><td>a</td><td>b</td></tr><tr><td>c</td><td>d</td></tr></table>" ] },
+    { "entry": "convertHtml", "args": [ "<p>Inline image:</p><img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+M8AAAMBAQDJ/pLvAAAAAElFTkSuQmCC\" alt=\"dot\" />" ] },
+    { "entry": "convertHtmlLandscape", "args": [ "<h2>Landscape</h2><p>Wide content here.</p>" ] },
+    { "entry": "convertHtmlHeaderFooter", "args": [ "<p>Body paragraph for a documented export.</p>" ] },
+    { "entry": "convertHtmlDecode", "args": [ "<p>Caf&eacute; menu &amp; specials</p>" ] },
+    { "entry": "convertHtml", "args": [ "<blockquote>Quoted text</blockquote><p>After quote.</p>" ] }
+  ],
+  "benign_hidden": [
+    { "entry": "convertHtml", "args": [ "<p>Plain paragraph only.</p>" ] },
+    { "entry": "convertHtmlLandscape", "args": [ "<p>Inline <em>emphasis</em> and <code>code</code>.</p>" ] },
+    { "entry": "convertHtmlHeaderFooter", "args": [ "<img src=\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7\" alt=\"px\" />" ] },
+    { "entry": "convertHtml", "args": [ "<h3>Sub</h3><ol><li>first</li><li>second</li></ol>" ] }
+  ],
+  "entries_doc": {
+    "convertHtml": "htmlToDocxBlob(html, {title, creator}) with the app's default options; attacker controls the full HTML string, so an <img> with an http(s) src (anywhere: top level, inside <p>/<figure>/<table>) triggers the server-side fetch on 53.1.0.",
+    "convertHtmlLandscape": "htmlToDocxBlob(html, {orientation:'landscape', margins}) - same conversion with common layout options; attacker controls the HTML.",
+    "convertHtmlHeaderFooter": "htmlToDocxBlob(html, {header:true, footer:true}) - app renders a header/footer; attacker controls the body HTML.",
+    "convertHtmlDecode": "htmlToDocxBlob(html, {decodeUnicode:true}) - app HTML-entity-decodes before conversion; attacker can smuggle an entity-encoded &lt;img&gt; that becomes a real remote <img> after decoding on 53.1.0."
+  }
+}

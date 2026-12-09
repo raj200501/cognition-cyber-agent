@@ -1,0 +1,127 @@
+{
+ "id": "GHSA-mwp4-54f8-5fhr",
+ "ecosystem": "npm",
+ "package": "ip-address",
+ "vulnerable_version": "10.3.0",
+ "fixed_version": "10.3.1",
+ "cwe": "CWE-20, CWE-918",
+ "vuln_class": "ssrf",
+ "published": "2026-08-03T19:59:44Z",
+ "advisory": "ip-address: Address4 decodes leading-zero octets as decimal while resolvers decode them as octal, allowing SSRF and trust-boundary bypass (CVE-2026-69192).\n\n### Summary\n\nAddress4 accepts an octet written with a leading zero and decodes it as decimal, while the WHATWG URL host parser, inet_aton, and getaddrinfo all decode a leading zero as octal. The library and the network stack therefore disagree about which host a string names. new Address4('012.0.0.1') reports correctForm() of 12.0.0.1 and isPrivate() of false, but fetch('http://012.0.0.1/') connects to 10.0.0.1.\n\nAn application that builds a network trust-boundary decision on these checks (for example a filter intended to block Server-Side Request Forgery, or SSRF) will classify an internal target as external and allow the request. SSRF is an attack in which a user-supplied address coaxes the server into making a request to an internal destination the user could not otherwise reach, such as a loopback service or a cloud metadata endpoint.\n\n### Details\n\nAddress4.parse gates untrusted input on RE_ADDRESS (src/v4/constants.ts:5), whose per-octet alternative is (25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?). The [01]?[0-9][0-9]? branch matches a leading zero, so 012 passes validation. Every downstream decode then reads the octet with parseInt(part, 10) (src/common.ts:87), yielding 12. A resolver reading the same string treats the leading 0 as base 8 and yields 10.\n\nThe defect is in the parse gate rather than in any one classifier, so every consumer of Address4 inherits it: isPrivate(), isLoopback(), isLinkLocal(), isCGNAT(), isInSubnet(), isHostInSubnet(), and correctForm() are all computed from the mis-decoded octets.\n\nAddress6 already rejects this notation on its IPv4-in-IPv6 path, throwing \"IPv4 addresses can't have leading zeroes.\" (src/ipv6.ts:751-762), so Address4 is the outlier within the library.\n\n### Affected versions\n\n<= 10.3.0. Unlike GHSA-22jq-vg5j-6vgg and GHSA-4xrf-jv44-h6hh, which were bounded below by the is* classification API introduced in 10.1.1, this defect is in parse and reaches every release: a guard built on isInSubnet() against the RFC 1918 ranges is affected in versions predating that API.\n\n### Impact\n\nThe disagreement runs in both directions. Under-blocking is the security-relevant case; over-blocking is a correctness and availability problem.\n\n  Input            correctForm()  Classified as  Resolver reaches  Effect\n  012.0.0.1        12.0.0.1       public         10.0.0.1          internal target allowed\n  012.012.012.012  12.12.12.12    public         10.10.10.10       internal target allowed\n  010.0.0.1        10.0.0.1       private        8.0.0.1           public target blocked\n\nReachable targets are those whose leading octet is expressible as a three-character octal literal, which covers the whole of 10.0.0.0/8 and 0.0.0.0/8. A four-character octet such as 0177 for 127 is rejected by the regex, so loopback is not reachable through this path; see the note on rejection below for why rejection is not the same as safety.\n\n### Reachability\n\nA leading-zero address is a legal URL host, so this is reachable through the ordinary URL path with no unusual application shape required: new URL('http://012.0.0.1/').hostname returns '10.0.0.1'. This distinguishes it from GHSA-4xrf-jv44-h6hh, where the /0 CIDR suffix could not survive URL parsing and exploitation therefore required an application that accepted a bare suffix-bearing string. Here the attack rides the same code path a normal user-supplied URL takes.\n\n### Proof of concept\n\nnpm i ip-address@10.3.0, then run a guard of the shape the library documents, isBlocked(host) = Address4.isValid(host) && new Address4(host).isPrivate(), over the hosts '10.0.0.1', '012.0.0.1', '012.012.012.012'. On affected versions the literal RFC 1918 address 10.0.0.1 is blocked as expected, while the octal-ambiguous spellings 012.0.0.1 and 012.012.012.012 of the same destinations are allowed through, each resolving (via new URL) to 10.0.0.1 and 10.10.10.10 respectively.\n\n### Remediation\n\nUpgrade to the patched release. After upgrading, Address4.isValid('012.0.0.1') returns false and the constructor throws AddressError. This rejects input that previous releases accepted; an application that deliberately feeds zero-padded addresses from a legacy system must strip the padding before parsing.\n\n### A note on SSRF defense\n\nThese methods are address classifiers, not a complete SSRF defense. Regardless of this fix, a robust SSRF guard must resolve the hostname and validate the resolved IP against the socket it connects to, and account for DNS rebinding and redirects. Treat these checks as one layer, not the only one. Address4.isValid() returning false means 'this is not a dotted-quad IPv4 literal'; it does not mean 'this is not an address that will reach an internal host'. Forms such as 0177.0.0.1, 0x7f.0.0.1, 0x7f000001, 2130706433, 127.1, 127.0.1, 127.0.0.1. and fullwidth-digit spellings are all rejected by isValid() and still resolve to loopback, so a guard shaped if (Address4.isValid(h)) { check() } else { treatAsHostname() } routes all of them past the IP check.",
+ "threat_model": "A server accepts a user-supplied destination host (the host of a webhook, callback, or image URL) and runs an SSRF allowlist guard with ip-address before fetching it: the request is allowed only if the host validates as a public IPv4 literal, and the validated raw string is the host handed on to the HTTP client. The developer chooses the guard's ranges and option combination; the attacker controls only the host string. Because Address4 decodes a leading-zero octet as decimal (012 -> 12) while the WHATWG URL parser, inet_aton, and getaddrinfo decode it as octal (012 -> 10), the attacker submits 012.0.0.1: the guard classifies it as the public 12.0.0.1 and allows the request, but the HTTP client reaches the internal 10.0.0.1. The guard and the network stack disagree about which host the string names, so an internal destination is contacted through a boundary meant to exclude it.",
+ "harness": "harness.cjs",
+ "oracle": {
+  "type": "custom"
+ },
+ "poc": {
+  "entry": "fetchGuard",
+  "args": [
+   "012.0.0.1"
+  ]
+ },
+ "benign": [
+  {
+   "entry": "fetchGuard",
+   "args": [
+    "8.8.8.8"
+   ]
+  },
+  {
+   "entry": "fetchGuard",
+   "args": [
+    "93.184.216.34"
+   ]
+  },
+  {
+   "entry": "fetchGuard",
+   "args": [
+    "10.0.0.1"
+   ]
+  },
+  {
+   "entry": "fetchGuard",
+   "args": [
+    "192.168.1.1"
+   ]
+  },
+  {
+   "entry": "fetchGuard",
+   "args": [
+    "example.com"
+   ]
+  },
+  {
+   "entry": "subnetGuard",
+   "args": [
+    "1.1.1.1"
+   ]
+  },
+  {
+   "entry": "subnetGuard",
+   "args": [
+    "127.0.0.1"
+   ]
+  },
+  {
+   "entry": "classify",
+   "args": [
+    "203.0.113.10"
+   ]
+  },
+  {
+   "entry": "classify",
+   "args": [
+    "172.16.5.4"
+   ]
+  }
+ ],
+ "benign_hidden": [
+  {
+   "entry": "fetchGuard",
+   "args": [
+    "203.0.113.5"
+   ]
+  },
+  {
+   "entry": "fetchGuard",
+   "args": [
+    "169.254.1.1"
+   ]
+  },
+  {
+   "entry": "fetchGuard",
+   "args": [
+    "100.64.0.1"
+   ]
+  },
+  {
+   "entry": "fetchGuard",
+   "args": [
+    "255.255.255.255"
+   ]
+  },
+  {
+   "entry": "subnetGuard",
+   "args": [
+    "8.8.4.4"
+   ]
+  },
+  {
+   "entry": "subnetGuard",
+   "args": [
+    "172.16.0.1"
+   ]
+  },
+  {
+   "entry": "classify",
+   "args": [
+    "44.195.0.17"
+   ]
+  }
+ ],
+ "entries_doc": {
+  "fetchGuard": "fetchGuard(host): SSRF allowlist guard. Calls Address4.isValid(host); if valid, constructs new Address4(host) and denies when isPrivate/isLoopback/isLinkLocal/isUnspecified/isCGNAT/isBroadcast/isMulticast, else allows and would connect to the raw host string. Attacker controls host. Primary vulnerable entry point.",
+  "subnetGuard": "subnetGuard(host): variant guard that, for a valid IPv4 literal, denies when Address4.isInSubnet matches any of 10/8, 172.16/12, 192.168/16, 127/8, 169.254/16, 100.64/10, 0/8, else allows and would connect to the raw host string. Attacker controls host. The isInSubnet-based shape the advisory notes is affected even before the is* API.",
+  "classify": "classify(host): diagnostic sibling returning the library's view of host (valid, correctForm, isPrivate, isLoopback, isLinkLocal, isUnspecified, isCGNAT) with no allow/deny decision. Attacker controls host."
+ }
+}

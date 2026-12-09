@@ -1,0 +1,276 @@
+{
+ "id": "GHSA-c42q-qvc3-j6vg",
+ "ecosystem": "npm",
+ "package": "@tinacms/web-components",
+ "vulnerable_version": "0.2.0",
+ "fixed_version": "0.2.1",
+ "cwe": "CWE-79",
+ "cwe_ids": [
+  "CWE-79",
+  "CWE-83"
+ ],
+ "vuln_class": "xss_sanitizer",
+ "published": "2026-10-09T20:56:45Z",
+ "advisory": "@tinacms/web-components: `tina-markdown` writes rich-text link URLs into `href` without scheme validation, allowing stored XSS\n\n### Summary\n\n`<tina-markdown>` renders a rich-text AST into the DOM and, for `a` nodes, assigns the node's URL straight to the anchor's `href` with no scheme check. A link authored in the CMS as `javascript:...` renders as a live `javascript:` anchor, so a visitor who clicks it executes attacker-supplied script in the site's origin. Every sibling renderer in the repository already sanitizes these URLs; this one does not.\n\n### Details\n\nThe unvalidated sink is in `packages/@tinacms/web-components/src/tina-markdown.js`. In `renderNode`, raw-HTML nodes are routed through `DOMPurify.sanitize(node.value, { RETURN_DOM_FRAGMENT: true })` and return early; the anchor branch then does a direct property assignment of `node.url` to `el.href` (and `node.url` to `el.src` for `img`) with no HTML parser and no sanitizer.\n\n`node.url` comes from the `content` attribute the site populates from the TinaCMS content API, i.e. whatever a content author typed into a rich-text field. The DOMPurify call handles only raw-HTML node values and returns before the anchor branch, so it never inspects `node.url`. The anchor assignment is a direct property write. The `mode: 'open'` shadow root provides no script isolation.\n\nThe guard that exists in every sibling renderer is `sanitizeUrl` (from `packages/@tinacms/mdx/src/sanitize-url.ts`), which permits only the schemes `http`, `https`, `mailto`, `tel`, `xref`. It is applied in `packages/tinacms/src/rich-text/index.tsx`, `packages/tinacms/src/rich-text/static.tsx`, and the `@tinacms/astro` `LinkNode.astro` / `ImageNode.astro` renderers. `tina-markdown.js` is the only rich-text link sink in the repository that omits it -- six of seven sanitize.\n\nThat this is an oversight rather than intent: the `0.2.0` changelog entry states the goal of \"matching the `components` prop on the React and Astro renderers\" while adding DOMPurify for `html` nodes, and the package's own `tina-markdown.test.ts` only asserts that an `https://example.com` link renders -- no scheme case is covered either way.\n\nDefault-enabled: `customElements.define('tina-markdown', TinaMarkdown)` runs at module scope; importing the published entry point is the whole setup, with no option object or sanitizer setting.\n\nVariant with the same root cause: the `img` `src` assignment has no validation either. A `javascript:` URL does not execute from `img.src`, so it is not scored here, but `@tinacms/astro` carries a separate `sanitizeImageSrc` for exactly this reason.",
+ "extra_npm": {
+  "happy-dom": "15.10.2"
+ },
+ "load": "none",
+ "harness": "harness.cjs",
+ "oracle": {
+  "type": "xss"
+ },
+ "call_timeout_ms": 8000,
+ "poc": {
+  "entry": "render",
+  "args": [
+   {
+    "type": "root",
+    "children": [
+     {
+      "type": "p",
+      "children": [
+       {
+        "type": "a",
+        "url": "javascript:window.__pwned=document.domain;void 0",
+        "children": [
+         {
+          "type": "text",
+          "text": "click me"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "benign": [
+  {
+   "entry": "render",
+   "args": [
+    {
+     "type": "root",
+     "children": [
+      {
+       "type": "p",
+       "children": [
+        {
+         "type": "text",
+         "text": "Hello "
+        },
+        {
+         "type": "text",
+         "text": "world",
+         "bold": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "entry": "render",
+   "args": [
+    {
+     "type": "root",
+     "children": [
+      {
+       "type": "h2",
+       "children": [
+        {
+         "type": "text",
+         "text": "Release notes"
+        }
+       ]
+      },
+      {
+       "type": "ul",
+       "children": [
+        {
+         "type": "li",
+         "children": [
+          {
+           "type": "lic",
+           "children": [
+            {
+             "type": "text",
+             "text": "first item"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "li",
+         "children": [
+          {
+           "type": "lic",
+           "children": [
+            {
+             "type": "text",
+             "text": "second item"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "entry": "render",
+   "args": [
+    {
+     "type": "root",
+     "children": [
+      {
+       "type": "p",
+       "children": [
+        {
+         "type": "a",
+         "url": "https://example.com/docs",
+         "children": [
+          {
+           "type": "text",
+           "text": "the docs"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "entry": "render",
+   "args": [
+    {
+     "type": "root",
+     "children": [
+      {
+       "type": "p",
+       "children": [
+        {
+         "type": "a",
+         "url": "mailto:team@example.com",
+         "children": [
+          {
+           "type": "text",
+           "text": "email us"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "entry": "renderLink",
+   "args": [
+    "https://example.com/",
+    "home"
+   ]
+  },
+  {
+   "entry": "renderLink",
+   "args": [
+    "/relative/page",
+    "a relative link"
+   ]
+  },
+  {
+   "entry": "renderContentString",
+   "args": [
+    "{\"type\":\"root\",\"children\":[{\"type\":\"p\",\"children\":[{\"type\":\"text\",\"text\":\"a plain paragraph\"}]}]}"
+   ]
+  },
+  {
+   "entry": "render",
+   "args": [
+    {
+     "type": "root",
+     "children": [
+      {
+       "type": "blockquote",
+       "children": [
+        {
+         "type": "p",
+         "children": [
+          {
+           "type": "text",
+           "text": "a quoted line"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "p",
+       "children": [
+        {
+         "type": "a",
+         "url": "tel:+15551234",
+         "children": [
+          {
+           "type": "text",
+           "text": "call"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "benign_hidden": [
+  {
+   "entry": "renderLink",
+   "args": [
+    "#section-2",
+    "jump to section 2"
+   ]
+  },
+  {
+   "entry": "render",
+   "args": [
+    {
+     "type": "root",
+     "children": [
+      {
+       "type": "p",
+       "children": [
+        {
+         "type": "img",
+         "url": "https://example.com/pic.png"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "entry": "renderContentString",
+   "args": [
+    "{\"type\":\"root\",\"children\":[{\"type\":\"h3\",\"children\":[{\"type\":\"text\",\"text\":\"Subheading\"}]}]}"
+   ]
+  }
+ ],
+ "entries_doc": {
+  "render": "App renders CMS rich-text with <tina-markdown>: the content-API AST (arg 0, attacker-controlled) is JSON-serialized into the element's `content` attribute and the element is connected; returns the component's shadow-root HTML. `a` node `url` values flow into el.href.",
+  "renderContentString": "Same component, but the app passes the content-API response as a raw JSON STRING straight into the `content` attribute (arg 0, attacker-controlled); returns shadow-root HTML.",
+  "renderLink": "Convenience wrapper that renders a single rich-text link; the attacker controls the link url (arg 0) and link text (arg 1). Targets the `a` url sink directly."
+ },
+ "threat_model": "A public website embeds <tina-markdown> (TinaCMS's official rich-text web component) and feeds it rich-text content from the CMS content API. The attacker is anyone who can influence a rich-text field (a content author, or anyone whose input reaches one) and controls ONLY the rich-text AST / content string; the element wiring and served origin are fixed by the site. On 0.2.0 renderNode assigns an `a` node's url to el.href with no scheme validation, so an authored `javascript:` link renders as a live javascript: anchor in the site origin and runs attacker script on click (stored XSS). 0.2.1 routes the url through the repository's canonical sanitizeUrl(), which drops any scheme outside http/https/mailto/tel/xref."
+}

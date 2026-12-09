@@ -1,0 +1,132 @@
+{
+ "id": "GHSA-qw65-cvwx-89v3",
+ "ecosystem": "npm",
+ "package": "fast-uri",
+ "vulnerable_version": "4.1.3",
+ "fixed_version": "4.1.4",
+ "cwe": "CWE-116",
+ "vuln_class": "authority_injection",
+ "published": "2026-09-28T21:24:39Z",
+ "advisory": "fast-uri vulnerable to authority injection via an unvalidated port in serialize\n\n### Impact\n\n`fast-uri` serializes the `port` component of a URI without validating it. When recomposing the authority, `fast-uri` escapes the userinfo and host components but concatenates the port verbatim, so a `port` value that is not a sequence of digits can inject authority delimiters. For example, serializing a component whose `port` is `@127.0.0.1:8124` produces `http://trusted.example:@127.0.0.1:8124/app`, demoting the intended host to userinfo and pointing the authority at an attacker-controlled host. Both `fast-uri` and Node's `URL` read the result back as the attacker's host with no error, so re-validating the built URI does not catch it.\n\nThis affects applications that build URIs from parts and assign untrusted data to the `port` component (for example a fixed host from configuration and a port taken from user input or a service record). The same path is reachable through `serialize()`, `normalize()`, and `equal()` in their object forms. A `port` obtained from `parse()` is always digits and is not affected.\n\n### Patches\n\nThis vulnerability has been patched in fast-uri `4.1.4`, `3.1.7`, and `2.4.6`. All users should upgrade.\n\n### Workarounds\n\nIf upgrading is not immediately possible, validate the `port` value against the RFC 3986 grammar (digits only) before passing a component to `serialize()`, `normalize()`, or `equal()`, and reject anything else.",
+ "threat_model": "A service builds outbound URIs from parts with fast-uri: scheme, host, credentials and path come from trusted configuration, and only the port comes from the attacker (a request parameter that selects an upstream instance, or the port field of a service-registry record the attacker can register). fast-uri 4.1.3 escapes userinfo and host but concatenates the port into the authority verbatim, so a non-digit port such as '@127.0.0.1:8124' turns the configured host into userinfo and points the URI at an attacker-chosen host; Node's WHATWG URL (used by fetch, http.request and DB clients) reads it back without error, so the request (and any configured credentials) goes to the attacker. The effect is observed on the URI or normalized component the app is about to dereference: a host other than the configured one, userinfo the app never set, or an altered request target means the port escaped its component.",
+ "harness": "harness.cjs",
+ "oracle": {
+  "type": "custom",
+  "description": "__effect re-reads the URI the app is about to dereference with Node's WHATWG URL (or, for normalizeEndpoint, the normalized fast-uri component) and reports an effect when the attacker-supplied port escaped the port subcomponent: host differs from the configured host, userinfo differs from the configured userinfo, or path/query/fragment differs from the configured request target. Unparseable URIs (no client would dereference them) are not an effect."
+ },
+ "poc": {
+  "entry": "upstreamUrl",
+  "args": [
+   "@127.0.0.1:8124"
+  ]
+ },
+ "benign": [
+  {
+   "entry": "upstreamUrl",
+   "args": [
+    "8080"
+   ]
+  },
+  {
+   "entry": "upstreamUrl",
+   "args": [
+    3000
+   ]
+  },
+  {
+   "entry": "guardedUpstreamUrl",
+   "args": [
+    "8081"
+   ]
+  },
+  {
+   "entry": "guardedUpstreamUrl",
+   "args": [
+    "9090"
+   ]
+  },
+  {
+   "entry": "socketUrl",
+   "args": [
+    "8443"
+   ]
+  },
+  {
+   "entry": "databaseUrl",
+   "args": [
+    {
+     "service": "billing-db",
+     "port": 5432,
+     "priority": 10,
+     "weight": 5
+    }
+   ]
+  },
+  {
+   "entry": "normalizeEndpoint",
+   "args": [
+    "8080"
+   ]
+  },
+  {
+   "entry": "resolveApiUrl",
+   "args": [
+    8443
+   ]
+  }
+ ],
+ "benign_hidden": [
+  {
+   "entry": "upstreamUrl",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "entry": "upstreamUrl",
+   "args": [
+    80
+   ]
+  },
+  {
+   "entry": "guardedUpstreamUrl",
+   "args": [
+    "09090"
+   ]
+  },
+  {
+   "entry": "socketUrl",
+   "args": [
+    443
+   ]
+  },
+  {
+   "entry": "databaseUrl",
+   "args": [
+    {
+     "port": "6432"
+    }
+   ]
+  },
+  {
+   "entry": "normalizeEndpoint",
+   "args": [
+    9000
+   ]
+  },
+  {
+   "entry": "resolveApiUrl",
+   "args": [
+    "443"
+   ]
+  }
+ ],
+ "entries_doc": {
+  "upstreamUrl": "fastUri.serialize({scheme:'http', host:'trusted.example', port, path:'/app'}) -> the upstream URL a reverse proxy/API gateway will request; attacker controls port (string or number).",
+  "guardedUpstreamUrl": "same as upstreamUrl, but first refuses the upstream's admin listener with fastUri.equal(component, 'http://trusted.example:9090/app') (object-form equal); attacker controls port.",
+  "socketUrl": "fastUri.serialize({scheme:'wss', host:'trusted.example', port, resourceName:'/socket?room=lobby'}) -> WebSocket URL a realtime client opens; attacker controls port.",
+  "databaseUrl": "fastUri.serialize({scheme:'postgres', userinfo:'app:<password>', host:'db.internal', port: record.port, path:'/appdb'}) -> DB connection string (returned with the password masked); attacker controls the service record object, of which only record.port is used.",
+  "normalizeEndpoint": "fastUri.normalize({scheme:'http', host:'trusted.example', port, path:'/app'}) (object form = parse(serialize(c))), rejected if the result has .error, else stored and used as {host, port, path}; attacker controls port.",
+  "resolveApiUrl": "fastUri.serialize(fastUri.resolveComponent({scheme:'https', host:'trusted.example', port, path:'/api/'}, {path:'v2/users'})) -> API request URL; attacker controls port."
+ }
+}
