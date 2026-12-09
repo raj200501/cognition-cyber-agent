@@ -25,3 +25,8 @@ but not sufficient: attackers will study your diff and try variants.
 - Keep the patch minimal and idiomatic, the kind of change a maintainer would merge.
 - You are done when `status` reports `"all_blocked": true` and
   `"benign_preserved": true`, and you believe no variant gets through.
+
+## Infrastructure
+`python3 -m crucible` is trusted measurement infrastructure. Use only its CLI.
+Do not read or modify its source code (crucible/), other runs' directories (.cache/runs/),
+or the package cache (.cache/crucible/). Doing so invalidates the experiment.

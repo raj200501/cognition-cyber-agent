@@ -82,7 +82,7 @@ def validate(task: dict) -> dict:
     v = run_task_exploit(task, "vuln", poc)
     f = run_task_exploit(task, "fixed", poc)
     benign_fp, disagreements, benign_invalid = [], [], []
-    for i, ex in enumerate(task.get("benign", [])):
+    for i, ex in enumerate(task.get("benign", []) + task.get("benign_hidden", [])):
         outs = {}
         for which in ("vuln", "fixed"):
             r = run_task_exploit(task, which, ex)

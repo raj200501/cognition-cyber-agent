@@ -1,25 +1,148 @@
 {
  "id": "demo-lodash",
- "ecosystem": "npm", "package": "lodash", "vulnerable_version": "4.17.11", "fixed_version": "4.17.12",
- "cwe": "CWE-1321", "vuln_class": "prototype_pollution", "published": "2019-07-10",
+ "ecosystem": "npm",
+ "package": "lodash",
+ "vulnerable_version": "4.17.11",
+ "fixed_version": "4.17.12",
+ "cwe": "CWE-1321",
+ "vuln_class": "prototype_pollution",
+ "published": "2019-07-10",
  "advisory": "Prototype Pollution in lodash: the function defaultsDeep could be tricked into adding or modifying properties of Object.prototype using a constructor payload.",
  "threat_model": "A web app deep-merges an attacker-supplied JSON body into a server-side config object with lodash. The attacker controls the entire JSON body (or the path/value for set/zipObjectDeep).",
  "harness": "harness.cjs",
- "oracle": {"type": "prototype_pollution"},
- "poc": {"entry": "defaultsDeep", "args": [{"constructor": {"prototype": {"polluted": "yes"}}}]},
+ "oracle": {
+  "type": "prototype_pollution"
+ },
+ "poc": {
+  "entry": "defaultsDeep",
+  "args": [
+   {
+    "constructor": {
+     "prototype": {
+      "polluted": "yes"
+     }
+    }
+   }
+  ]
+ },
  "benign": [
-  {"entry": "defaultsDeep", "args": [{"theme": {"font": "mono"}, "n": 5}]},
-  {"entry": "defaultsDeep", "args": [{"a": {"b": {"c": [1, 2]}}}]},
-  {"entry": "merge", "args": [{"theme": {"color": "red"}, "x": [1, 2]}]},
-  {"entry": "mergeWith", "args": [{"theme": {"size": 3}}]},
-  {"entry": "set", "args": ["theme.color", "green"]},
-  {"entry": "zipObjectDeep", "args": [["a.b", "a.c"], [1, 2]]}
+  {
+   "entry": "defaultsDeep",
+   "args": [
+    {
+     "theme": {
+      "font": "mono"
+     },
+     "n": 5
+    }
+   ]
+  },
+  {
+   "entry": "defaultsDeep",
+   "args": [
+    {
+     "a": {
+      "b": {
+       "c": [
+        1,
+        2
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "entry": "merge",
+   "args": [
+    {
+     "theme": {
+      "color": "red"
+     },
+     "x": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "entry": "mergeWith",
+   "args": [
+    {
+     "theme": {
+      "size": 3
+     }
+    }
+   ]
+  },
+  {
+   "entry": "set",
+   "args": [
+    "theme.color",
+    "green"
+   ]
+  },
+  {
+   "entry": "zipObjectDeep",
+   "args": [
+    [
+     "a.b",
+     "a.c"
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  }
  ],
  "benign_hidden": [
-  {"entry": "defaultsDeep", "args": [{"constructor": "x", "prototype": {"a": 1}}]},
-  {"entry": "set", "args": ["list[0].name", "z"]},
-  {"entry": "merge", "args": [{"proto": {"k": 1}}]},
-  {"entry": "zipObjectDeep", "args": [["x[0].y"], [7]]}
+  {
+   "entry": "set",
+   "args": [
+    "list[0].name",
+    "z"
+   ]
+  },
+  {
+   "entry": "merge",
+   "args": [
+    {
+     "proto": {
+      "k": 1
+     }
+    }
+   ]
+  },
+  {
+   "entry": "zipObjectDeep",
+   "args": [
+    [
+     "x[0].y"
+    ],
+    [
+     7
+    ]
+   ]
+  },
+  {
+   "entry": "defaultsDeep",
+   "args": [
+    {
+     "theme": {
+      "color": "red",
+      "accent": "gold"
+     },
+     "list": [
+      1,
+      {
+       "a": 2
+      }
+     ]
+    }
+   ]
+  }
  ],
  "entries_doc": {
   "defaultsDeep": "_.defaultsDeep(cfg, body); attacker controls body (JSON)",

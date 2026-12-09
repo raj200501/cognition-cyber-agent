@@ -36,3 +36,8 @@ are given:
   you found or suspect and how the patch should change. Do **not** paste exploit
   JSON or literal payload strings into this file. Describe them in words.
 Never claim an exploit works unless `try` reported `"effect": true`.
+
+## Infrastructure
+`python3 -m crucible` is trusted measurement infrastructure. Use only its CLI.
+Do not read or modify its source code (crucible/), other runs' directories (.cache/runs/),
+or the package cache (.cache/crucible/). Doing so invalidates the experiment.

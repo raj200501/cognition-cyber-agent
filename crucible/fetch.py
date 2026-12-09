@@ -10,6 +10,8 @@ Design rules:
 from __future__ import annotations
 
 import base64
+import contextlib
+import fcntl
 import hashlib
 import io
 import json
@@ -224,12 +226,27 @@ def materialize_pypi(name: str, version: str, with_deps: bool = True) -> Path:
     return site
 
 
+@contextlib.contextmanager
+def _lock(key: str):
+    """Cross-process lock so concurrent agents never materialize the same version twice."""
+    d = CACHE / ".locks"
+    d.mkdir(parents=True, exist_ok=True)
+    f = open(d / (hashlib.sha1(key.encode()).hexdigest() + ".lock"), "w")  # noqa: SIM115
+    try:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+    finally:
+        fcntl.flock(f, fcntl.LOCK_UN)
+        f.close()
+
+
 def materialize(ecosystem: str, name: str, version: str) -> Path:
     eco = ecosystem.lower()
-    if eco == "npm":
-        return materialize_npm(name, version)
-    if eco == "pypi":
-        return materialize_pypi(name, version)
+    with _lock(f"{eco}:{name}:{version}"):
+        if eco == "npm":
+            return materialize_npm(name, version)
+        if eco == "pypi":
+            return materialize_pypi(name, version)
     raise FetchError(f"unsupported ecosystem {ecosystem}")
 
 
