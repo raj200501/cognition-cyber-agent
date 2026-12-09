@@ -181,7 +181,7 @@ function finalize() {
     for (const [rel, sig] of filesAfter) {
       if (filesBefore && filesBefore.get(rel) === sig) continue;
       if (rel === path.basename(job.out) || rel.startsWith(path.basename(job.out))) continue;
-      if (rel === 'job.json') continue;
+      if (rel === 'job.json' || rel.startsWith('.harness') || rel.startsWith('.pkg') || rel.startsWith('.dep')) continue;
       if (rel === 'PWNED') { obs.rce_canary = true; continue; }
       if (allowed.some((a) => rel.startsWith(a))) continue;
       obs.escape_writes.push(rel);

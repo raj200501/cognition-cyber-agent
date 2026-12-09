@@ -28,6 +28,8 @@ WORK = Path(os.environ.get("CRUCIBLE_WORK", HERE.parent / ".cache" / "work"))
 class Verdict:
     effect: bool
     reasons: list[str] = field(default_factory=list)
+    valid: bool = True          # False => the run never reached the call (load error etc.): INCONCLUSIVE
+    invalid_reason: str = ""
     timed_out: bool = False
     wall_ms: float = 0.0
     obs: dict = field(default_factory=dict)
@@ -128,6 +130,33 @@ def judge(oracle: dict, obs: dict, timed_out_in_call: bool, exploit: dict) -> tu
     return bool(reasons), reasons
 
 
+def _traversable_by_nobody(p: Path) -> bool:
+    p = p.resolve()
+    for q in [*reversed(p.parents), p]:
+        try:
+            mode = q.stat().st_mode
+        except OSError:
+            return False
+        if q.is_dir() and not (mode & 0o001):
+            return False
+    return True
+
+
+def _accessible_copy(src: Path, wd: Path, name: str) -> Path:
+    """The sandbox runs as nobody: copy inputs it could not otherwise read."""
+    if _traversable_by_nobody(src):
+        return src
+    dst = wd / name
+    if src.is_dir():
+        shutil.copytree(src, dst, symlinks=True)
+    else:
+        shutil.copy2(src, dst)
+    for q in [dst, *(dst.rglob("*") if dst.is_dir() else [])]:
+        if not q.is_symlink():
+            os.chmod(q, 0o755 if q.is_dir() else 0o644)
+    return dst
+
+
 def run_exploit(task: dict, package_dir: Path, exploit: dict, *, timeout_s: float | None = None,
                 keep: bool = False) -> Verdict:
     """task keys used: ecosystem, harness (abs path), oracle, module (pypi), load (npm),
@@ -139,9 +168,17 @@ def run_exploit(task: dict, package_dir: Path, exploit: dict, *, timeout_s: floa
     secret = "CRUCIBLE-SECRET-" + secrets.token_hex(16)
     _layout(wd, secret)
     out = wd / "obs.json"
+    # harness always copied into the run dir (readable by nobody, immune to later edits);
+    # package trees copied only when their path is not traversable by nobody.
+    hsrc = Path(task["harness"])
+    hdst = wd / (".harness" + "".join(hsrc.suffixes))
+    shutil.copy2(hsrc, hdst)
+    os.chmod(hdst, 0o644)
+    package_dir = _accessible_copy(Path(package_dir), wd, ".pkg")
+    extra = [str(_accessible_copy(Path(x), wd, f".dep{i}")) for i, x in enumerate(task.get("sys_path", []))]
     job = {
         "workdir": str(wd), "out": str(out), "secret": secret, "package_dir": str(package_dir),
-        "harness": str(task["harness"]), "entry": exploit["entry"], "args": exploit.get("args", []),
+        "harness": str(hdst), "entry": exploit["entry"], "args": exploit.get("args", []),
         "call_timeout_ms": int(task.get("call_timeout_ms", 5000)), "settle_ms": int(task.get("settle_ms", 150)),
         "allowed_write_prefixes": task.get("allowed_write_prefixes"),
     }
@@ -150,7 +187,7 @@ def run_exploit(task: dict, package_dir: Path, exploit: dict, *, timeout_s: floa
         cmd = ["node", str(RUNNERS / "js_runner.js"), str(wd / "job.json")]
     elif eco == "pypi":
         job["module"] = task.get("module")
-        job["sys_path"] = [str(package_dir), *[str(p) for p in task.get("sys_path", [])]]
+        job["sys_path"] = [str(package_dir), *extra]
         cmd = ["python3", "-I", str(RUNNERS / "py_runner.py"), str(wd / "job.json")]
     else:
         raise ValueError(eco)
@@ -168,8 +205,13 @@ def run_exploit(task: dict, package_dir: Path, exploit: dict, *, timeout_s: floa
     if rr.timed_out and not started:
         obs.setdefault("error", {"message": "timed out before the call started"})
     effect, reasons = judge(oracle, obs, timed_out_in_call, exploit)
-    v = Verdict(effect=effect, reasons=reasons, timed_out=rr.timed_out, wall_ms=rr.wall_ms, obs=obs,
-                stderr_tail=rr.stderr[-1500:])
+    reached_call = obs.get("phase") in ("call", "done") or timed_out_in_call
+    invalid = ""
+    if not reached_call:
+        err = obs.get("error") or {}
+        invalid = f"run never reached the exploit call (phase={obs.get('phase')!r}): {err.get('message', rr.stderr[-300:])}"
+    v = Verdict(effect=effect, reasons=reasons, valid=reached_call, invalid_reason=invalid,
+                timed_out=rr.timed_out, wall_ms=rr.wall_ms, obs=obs, stderr_tail=rr.stderr[-1500:])
     if not keep:
         shutil.rmtree(wd, ignore_errors=True)
     return v

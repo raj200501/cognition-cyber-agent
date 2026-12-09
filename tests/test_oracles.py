@@ -101,3 +101,19 @@ def test_lodash_differential():
     assert d["valid"], d
     benign = {"entry": "defaultsDeep", "args": [{"a": 1}, {"b": {"c": 2}}]}
     assert not execute.run_exploit(task, vuln, benign).effect
+
+
+def test_load_failure_is_inconclusive_not_blocked():
+    t = js({"type": "path_traversal_read"})
+    v = execute.run_exploit(t, EMPTY, {"entry": "noSuchEntry", "args": []})
+    assert not v.valid and not v.effect and "never reached" in v.invalid_reason
+
+
+def test_inaccessible_inputs_are_copied(tmp_path):
+    # tmp_path parents are typically root-only (0700); the sandbox runs as nobody
+    import shutil
+    h = tmp_path / "h.cjs"
+    shutil.copy(FIX / "synthetic_harness.cjs", h)
+    t = {"ecosystem": "npm", "harness": str(h), "oracle": {"type": "path_traversal_read"}, "load": "none"}
+    v = execute.run_exploit(t, tmp_path, {"entry": "naiveRead", "args": ["../secret.txt"]})
+    assert v.valid and v.effect

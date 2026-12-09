@@ -161,7 +161,7 @@ def main():
     allowed = job.get("allowed_write_prefixes") or ["public/uploads/", "out/", ".home/", "tmp/"]
     outbase = os.path.basename(job["out"])
     for rel, sig in after.items():
-        if before.get(rel) == sig or rel.startswith(outbase) or rel == "job.json":
+        if before.get(rel) == sig or rel.startswith(outbase) or rel == "job.json" or rel.startswith((".harness", ".pkg", ".dep")):
             continue
         if rel == "PWNED":
             obs["rce_canary"] = True
