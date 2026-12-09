@@ -81,17 +81,27 @@ def validate(task: dict) -> dict:
     poc = task["poc"]
     v = run_task_exploit(task, "vuln", poc)
     f = run_task_exploit(task, "fixed", poc)
-    benign_fp = []
-    for ex in task.get("benign", []):
+    benign_fp, disagreements, benign_invalid = [], [], []
+    for i, ex in enumerate(task.get("benign", [])):
+        outs = {}
         for which in ("vuln", "fixed"):
             r = run_task_exploit(task, which, ex)
+            outs[which] = _normalize(r.obs)
+            if not r.valid:
+                benign_invalid.append({"i": i, "which": which, "why": r.invalid_reason})
             if r.effect:
-                benign_fp.append({"which": which, "exploit": ex, "reasons": r.reasons})
+                benign_fp.append({"i": i, "which": which, "exploit": ex, "reasons": r.reasons})
+        if outs["vuln"] != outs["fixed"]:
+            disagreements.append({"i": i, "entry": ex.get("entry"), "vuln": outs["vuln"], "fixed": outs["fixed"]})
     inconclusive = [w for w, r in (("vuln", v), ("fixed", f)) if not r.valid]
     return {"poc_valid": v.effect and not f.effect and not inconclusive, "inconclusive": inconclusive,
             "invalid_reasons": [r.invalid_reason for r in (v, f) if not r.valid], "vuln_effect": v.effect, "vuln_reasons": v.reasons,
             "fixed_effect": f.effect, "fixed_reasons": f.reasons, "benign_false_positives": benign_fp,
-            "vuln_obs_error": v.obs.get("error"), "fixed_obs_error": f.obs.get("error")}
+            "vuln_obs_error": v.obs.get("error"), "fixed_obs_error": f.obs.get("error"),
+            # benign inputs must behave identically on vuln and fixed (else they cannot judge patches)
+            "benign_disagreements": disagreements, "benign_invalid": benign_invalid,
+            "ok": (v.effect and not f.effect and not inconclusive and not benign_fp and not disagreements
+                   and not benign_invalid and len(task.get("benign", [])) >= 3)}
 
 
 def source_files(root: Path) -> list[Path]:
