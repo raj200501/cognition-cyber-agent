@@ -1,0 +1,111 @@
+{
+ "id": "GHSA-8cw4-87c7-c6xx",
+ "ecosystem": "npm",
+ "package": "csv-parse",
+ "vulnerable_version": "7.0.1",
+ "fixed_version": "7.0.2",
+ "cwe": "CWE-1321",
+ "vuln_class": "prototype_pollution",
+ "published": "2026-09-08T18:01:39Z",
+ "advisory": "node-csv: Prototype replacement still reachable via columns path (CVE-2026-85063). Impact: With columns: true and group_columns_by_name: true, a duplicated __proto__ header causes the duplicate-column branch to assign an array to obj['__proto__'], invoking the __proto__ setter and replacing the parsed record object's prototype with attacker-controlled data. Workarounds: Disable usage of both the columns and group_columns_by_name options. Reference: issue #496.",
+ "threat_model": "A service parses an attacker-supplied CSV upload into row objects keyed by the file's own header line (columns: true), and on some endpoints folds repeated headers into arrays (group_columns_by_name: true). The developer fixes the parser options; the attacker controls only the CSV bytes, including the header names. By submitting a __proto__ header under the grouping option, the attacker makes csv-parse run obj['__proto__'] = [<proto>, value], which fires the __proto__ setter and replaces the parsed record object's prototype with attacker-controlled data, corrupting the object any downstream code then trusts.",
+ "harness": "harness.cjs",
+ "oracle": {
+  "type": "custom"
+ },
+ "poc": {
+  "entry": "parse",
+  "args": [
+   "__proto__,__proto__\npolluted,yes"
+  ]
+ },
+ "benign": [
+  {
+   "entry": "parse",
+   "args": [
+    "name,email\nAlice,alice@example.com"
+   ]
+  },
+  {
+   "entry": "parse",
+   "args": [
+    "a,a,b\n1,2,3"
+   ]
+  },
+  {
+   "entry": "parseCast",
+   "args": [
+    "id,qty\n1,42"
+   ]
+  },
+  {
+   "entry": "parseColumns",
+   "args": [
+    "city,country\nParis,France\nTokyo,Japan"
+   ]
+  },
+  {
+   "entry": "parseArrays",
+   "args": [
+    "x,y,z\n1,2,3"
+   ]
+  },
+  {
+   "entry": "parse",
+   "args": [
+    "col1,col2\nhello,world\nfoo,bar"
+   ]
+  },
+  {
+   "entry": "parseAsync",
+   "args": [
+    "first,last\nAda,Lovelace"
+   ]
+  }
+ ],
+ "benign_hidden": [
+  {
+   "entry": "parse",
+   "args": [
+    "tag,tag,tag\nred,green,blue"
+   ]
+  },
+  {
+   "entry": "parseCast",
+   "args": [
+    "a,b\n10,20"
+   ]
+  },
+  {
+   "entry": "parseArrays",
+   "args": [
+    "p,q\n9,8\n7,6"
+   ]
+  },
+  {
+   "entry": "parseColumns",
+   "args": [
+    "single\nvalue1\nvalue2"
+   ]
+  },
+  {
+   "entry": "parse",
+   "args": [
+    "name,note\n\"Smith, Jr\",hi"
+   ]
+  },
+  {
+   "entry": "parseAsync",
+   "args": [
+    "k,k\nv1,v2"
+   ]
+  }
+ ],
+ "entries_doc": {
+  "parse": "parse(csv, {columns:true, group_columns_by_name:true}); attacker controls the entire CSV string including header names. Vulnerable configuration per the advisory.",
+  "parseCast": "parse(csv, {columns:true, group_columns_by_name:true, cast:true, trim:true}); attacker controls the CSV string. Same vulnerable option combination with value casting/trimming a developer might add.",
+  "parseAsync": "parse(csv, {columns:true, group_columns_by_name:true}, cb) via the asynchronous callback API; attacker controls the CSV string. Same vulnerable configuration.",
+  "parseColumns": "parse(csv, {columns:true}); attacker controls the CSV string. Header-derived columns without grouping (safe sibling / common default).",
+  "parseArrays": "parse(csv, {}); attacker controls the CSV string. Columns disabled, rows stay arrays (safe sibling, sink never reached)."
+ }
+}

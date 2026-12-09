@@ -1,0 +1,2659 @@
+[
+ {
+  "ghsa_id": "GHSA-jqcg-44mw-7w3h",
+  "osv_id": "GHSA-jqcg-44mw-7w3h",
+  "cve_id": "CVE-2026-90711",
+  "package": "proxy-addr",
+  "ecosystem": "npm",
+  "class": "auth_bypass",
+  "class_confidence": "cwe",
+  "all_classes": [
+   "auth_bypass"
+  ],
+  "cwe_ids": [
+   "CWE-290",
+   "CWE-348",
+   "CWE-697"
+  ],
+  "published": "2026-10-05T23:30:26Z",
+  "earliest_public": "2026-09-15T07:16:33Z",
+  "modified": "2026-10-05T23:45:07.322157228Z",
+  "summary": "proxy-addr vulnerable to IP spoofing via IPv4-mapped IPv6 trust subnet",
+  "severity": "CRITICAL",
+  "cvss": [
+   "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+  ],
+  "github_reviewed": true,
+  "heavy_hint": false,
+  "osv_ranges": [
+   [
+    "1.1.0",
+    "2.0.8"
+   ]
+  ],
+  "status": "ok",
+  "fix_commits": [
+   "https://github.com/jshttp/proxy-addr/commit/780911d84d18e2c5fa008ed0c0d387631ec11965"
+  ],
+  "advisory_url": "https://github.com/jshttp/proxy-addr/security/advisories/GHSA-jqcg-44mw-7w3h",
+  "reasons_failed": [],
+  "vulnerable_version": "2.0.7",
+  "fixed_version": "2.0.8",
+  "osv_fixed_version": "2.0.8",
+  "fixed_version_exact_in_registry": true,
+  "latest_version": "2.0.8",
+  "vuln_tarball_url": "https://registry.npmjs.org/proxy-addr/-/proxy-addr-2.0.7.tgz",
+  "fixed_tarball_url": "https://registry.npmjs.org/proxy-addr/-/proxy-addr-2.0.8.tgz",
+  "vuln_unpacked_size": 15399,
+  "fixed_unpacked_size": 16326,
+  "vuln_tarball_size": 5495,
+  "fixed_tarball_size": 5670,
+  "vuln_release_date": "2021-06-01T00:57:31Z",
+  "fixed_release_date": "2026-09-15T06:12:47Z",
+  "lang_share": 1.0,
+  "binaries": [],
+  "native_code_bytes": 0,
+  "diff": {
+   "total_lines": 149,
+   "src_lines": 26,
+   "src_files": 1,
+   "src_lines_nodist": 26,
+   "src_files_nodist": 1,
+   "test_lines": 0,
+   "test_files": 0,
+   "files_changed": 4,
+   "minified_files": 0,
+   "minified_bytes": 0,
+   "top": [
+    {
+     "file": "index.js",
+     "add": 26,
+     "del": 0
+    }
+   ],
+   "primary_lines": 26,
+   "primary_files": 1,
+   "dep_changes": {}
+  },
+  "criteria": {
+   "a_size": true,
+   "a_lang": true,
+   "b_both_versions": true,
+   "c_class": true,
+   "d_published": true
+  },
+  "diff_primary_lines": 26,
+  "diff_primary_files": 1,
+  "diff_minified_files": 0,
+  "diff_test_lines": 0,
+  "diff_size": "small",
+  "fix_released_before_cutoff": false,
+  "old_cve_id": false,
+  "fixed_version_corrected_heuristic": false,
+  "dep_changes": {},
+  "possible_fix_in_dependency": false,
+  "sibling_dep_changes": [],
+  "infra_hint": false,
+  "prerelease_pair": false,
+  "score": 14.3,
+  "passes_all": true,
+  "fix_pair_shared_with": [],
+  "top25_rank": 1,
+  "review_note": "IPv4-mapped IPv6 trust-subnet spoofing; pure function, unit-testable"
+ },
+ {
+  "ghsa_id": "GHSA-8wpc-h4q6-8fxv",
+  "osv_id": "GHSA-8wpc-h4q6-8fxv",
+  "cve_id": "CVE-2026-107720",
+  "package": "fast-jwt",
+  "ecosystem": "npm",
+  "class": "auth_bypass",
+  "class_confidence": "cwe",
+  "all_classes": [
+   "auth_bypass"
+  ],
+  "cwe_ids": [
+   "CWE-20",
+   "CWE-347"
+  ],
+  "published": "2026-10-08T22:02:12Z",
+  "earliest_public": "2026-10-08T22:02:12Z",
+  "modified": "2026-10-08T22:15:07.105532249Z",
+  "summary": "fast-jwt: createVerifier accepts unsigned JWTs when key is '' or null and algorithms is explicitly set",
+  "severity": "HIGH",
+  "cvss": [
+   "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+  ],
+  "github_reviewed": true,
+  "heavy_hint": false,
+  "osv_ranges": [
+   [
+    "0",
+    "6.3.1"
+   ]
+  ],
+  "status": "ok",
+  "fix_commits": [
+   "https://github.com/nearform/fast-jwt/commit/e22a151e83bf6d5e54e281216982d204d5665534"
+  ],
+  "advisory_url": "https://github.com/nearform/fast-jwt/security/advisories/GHSA-8wpc-h4q6-8fxv",
+  "reasons_failed": [],
+  "vulnerable_version": "6.3.0",
+  "fixed_version": "6.3.1",
+  "osv_fixed_version": "6.3.1",
+  "fixed_version_exact_in_registry": true,
+  "latest_version": "6.3.7",
+  "vuln_tarball_url": "https://registry.npmjs.org/fast-jwt/-/fast-jwt-6.3.0.tgz",
+  "fixed_tarball_url": "https://registry.npmjs.org/fast-jwt/-/fast-jwt-6.3.1.tgz",
+  "vuln_unpacked_size": 77978,
+  "fixed_unpacked_size": 79439,
+  "vuln_tarball_size": 20741,
+  "fixed_tarball_size": 21228,
+  "vuln_release_date": "2026-07-28T14:45:29Z",
+  "fixed_release_date": "2026-07-30T19:45:29Z",
+  "lang_share": 1.0,
+  "binaries": [],
+  "native_code_bytes": 0,
+  "diff": {
+   "total_lines": 33,
+   "src_lines": 29,
+   "src_files": 1,
+   "src_lines_nodist": 29,
+   "src_files_nodist": 1,
+   "test_lines": 0,
+   "test_files": 0,
+   "files_changed": 2,
+   "minified_files": 0,
+   "minified_bytes": 0,
+   "top": [
+    {
+     "file": "src/verifier.js",
+     "add": 27,
+     "del": 2
+    }
+   ],
+   "primary_lines": 29,
+   "primary_files": 1,
+   "dep_changes": {}
+  },
+  "criteria": {
+   "a_size": true,
+   "a_lang": true,
+   "b_both_versions": true,
+   "c_class": true,
+   "d_published": true
+  },
+  "diff_primary_lines": 29,
+  "diff_primary_files": 1,
+  "diff_minified_files": 0,
+  "diff_test_lines": 0,
+  "diff_size": "small",
+  "fix_released_before_cutoff": false,
+  "old_cve_id": false,
+  "fixed_version_corrected_heuristic": false,
+  "dep_changes": {},
+  "possible_fix_in_dependency": false,
+  "sibling_dep_changes": [],
+  "infra_hint": false,
+  "prerelease_pair": false,
+  "score": 13.8,
+  "passes_all": true,
+  "fix_pair_shared_with": [],
+  "top25_rank": 2,
+  "review_note": "createVerifier accepts unsigned (alg=none) JWT when key is empty"
+ },
+ {
+  "ghsa_id": "GHSA-pfvf-fwfp-25mp",
+  "osv_id": "GHSA-pfvf-fwfp-25mp",
+  "cve_id": "CVE-2026-107728",
+  "package": "strawberry-graphql",
+  "ecosystem": "PyPI",
+  "class": "auth_bypass",
+  "class_confidence": "cwe",
+  "all_classes": [
+   "auth_bypass"
+  ],
+  "cwe_ids": [
+   "CWE-863"
+  ],
+  "published": "2026-10-09T14:07:16Z",
+  "earliest_public": "2026-10-08T23:16:58Z",
+  "modified": "2026-10-15T14:55:39.004006266Z",
+  "summary": "Strawberry GraphQL: Synchronous permission checks can treat an awaitable authorization result as truthy",
+  "severity": "HIGH",
+  "cvss": [
+   "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+  ],
+  "github_reviewed": true,
+  "heavy_hint": false,
+  "osv_ranges": [
+   [
+    "0.217.0",
+    "0.326.1"
+   ]
+  ],
+  "status": "ok",
+  "fix_commits": [
+   "https://github.com/strawberry-graphql/strawberry/commit/2ebb79796c0e5ebb43cae1abd2b5a21363b1c00e"
+  ],
+  "advisory_url": "https://github.com/strawberry-graphql/strawberry/security/advisories/GHSA-pfvf-fwfp-25mp",
+  "reasons_failed": [],
+  "vulnerable_version": "0.326.0",
+  "fixed_version": "0.326.1",
+  "osv_fixed_version": "0.326.1",
+  "fixed_version_exact_in_registry": true,
+  "latest_version": "0.345.3",
+  "vuln_tarball_url": "https://files.pythonhosted.org/packages/90/f0/02b6a69a266bb1c4c065522c203f76620af16544c90d773abaca031ae310/strawberry_graphql-0.326.0.tar.gz",
+  "fixed_tarball_url": "https://files.pythonhosted.org/packages/53/7f/65ec7e1fd79debb9f9e51defedfa8c62f5e3d7f92e2bbb523383724a8aae/strawberry_graphql-0.326.1.tar.gz",
+  "archive_kind": "sdist",
+  "has_native_wheels": false,
+  "vuln_release_date": "2026-08-31T17:50:50.437254Z",
+  "fixed_release_date": "2026-08-31T22:03:22.635431Z",
+  "vuln_tarball_size": 242376,
+  "fixed_tarball_size": 243003,
+  "lang_share": 1.0,
+  "binaries": [],
+  "native_code_bytes": 0,
+  "diff": {
+   "total_lines": 40,
+   "src_lines": 40,
+   "src_files": 2,
+   "src_lines_nodist": 40,
+   "src_files_nodist": 2,
+   "test_lines": 0,
+   "test_files": 0,
+   "files_changed": 2,
+   "minified_files": 0,
+   "minified_bytes": 0,
+   "top": [
+    {
+     "file": "strawberry/permission.py",
+     "add": 18,
+     "del": 2
+    },
+    {
+     "file": "strawberry/exceptions/__init__.py",
+     "add": 20,
+     "del": 0
+    }
+   ],
+   "primary_lines": 40,
+   "primary_files": 2,
+   "dep_changes": {}
+  },
+  "criteria": {
+   "a_size": true,
+   "a_lang": true,
+   "b_both_versions": true,
+   "c_class": true,
+   "d_published": true
+  },
+  "diff_primary_lines": 40,
+  "diff_primary_files": 2,
+  "diff_minified_files": 0,
+  "diff_test_lines": 0,
+  "diff_size": "small",
+  "fix_released_before_cutoff": false,
+  "old_cve_id": false,
+  "fixed_version_corrected_heuristic": false,
+  "dep_changes": {},
+  "possible_fix_in_dependency": false,
+  "sibling_dep_changes": [],
+  "infra_hint": false,
+  "prerelease_pair": false,
+  "score": 13.8,
+  "passes_all": true,
+  "fix_pair_shared_with": [],
+  "top25_rank": 3,
+  "review_note": "sync permission check returning awaitable is truthy -> access granted"
+ },
+ {
+  "ghsa_id": "GHSA-pqg4-j6r4-53mv",
+  "osv_id": "GHSA-pqg4-j6r4-53mv",
+  "cve_id": "CVE-2026-102422",
+  "package": "shell-quote",
+  "ecosystem": "npm",
+  "class": "command_injection",
+  "class_confidence": "cwe",
+  "all_classes": [
+   "command_injection"
+  ],
+  "cwe_ids": [
+   "CWE-78"
+  ],
+  "published": "2026-10-06T13:40:36Z",
+  "earliest_public": "2026-09-29T04:17:55Z",
+  "modified": "2026-10-06T13:45:06.393196831Z",
+  "summary": "shell-quote: `quote()` command injection via a line terminator in a token after a `{ comment }` token",
+  "severity": "CRITICAL",
+  "cvss": [
+   "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+  ],
+  "github_reviewed": true,
+  "heavy_hint": false,
+  "osv_ranges": [
+   [
+    "1.8.4",
+    "1.11.0"
+   ]
+  ],
+  "status": "ok",
+  "fix_commits": [
+   "https://github.com/ljharb/shell-quote/commit/6002b2ed90c6b83095eb272b6b0adaf3a172b0bc"
+  ],
+  "advisory_url": "https://github.com/ljharb/shell-quote/security/advisories/GHSA-pqg4-j6r4-53mv",
+  "reasons_failed": [],
+  "vulnerable_version": "1.10.0",
+  "fixed_version": "1.11.0",
+  "osv_fixed_version": "1.11.0",
+  "fixed_version_exact_in_registry": true,
+  "latest_version": "1.12.0",
+  "vuln_tarball_url": "https://registry.npmjs.org/shell-quote/-/shell-quote-1.10.0.tgz",
+  "fixed_tarball_url": "https://registry.npmjs.org/shell-quote/-/shell-quote-1.11.0.tgz",
+  "vuln_unpacked_size": 43258,
+  "fixed_unpacked_size": 25616,
+  "vuln_tarball_size": 14084,
+  "fixed_tarball_size": 9588,
+  "vuln_release_date": "2026-07-10T23:31:20Z",
+  "fixed_release_date": "2026-09-29T02:34:25Z",
+  "lang_share": 1.0,
+  "binaries": [],
+  "native_code_bytes": 0,
+  "diff": {
+   "total_lines": 596,
+   "src_lines": 73,
+   "src_files": 2,
+   "src_lines_nodist": 73,
+   "src_files_nodist": 2,
+   "test_lines": 434,
+   "test_files": 7,
+   "files_changed": 15,
+   "minified_files": 0,
+   "minified_bytes": 0,
+   "top": [
+    {
+     "file": "parse.js",
+     "add": 51,
+     "del": 5
+    },
+    {
+     "file": "quote.js",
+     "add": 14,
+     "del": 3
+    }
+   ],
+   "primary_lines": 73,
+   "primary_files": 2,
+   "dep_changes": {}
+  },
+  "criteria": {
+   "a_size": true,
+   "a_lang": true,
+   "b_both_versions": true,
+   "c_class": true,
+   "d_published": true
+  },
+  "diff_primary_lines": 73,
+  "diff_primary_files": 2,
+  "diff_minified_files": 0,
+  "diff_test_lines": 434,
+  "diff_size": "small",
+  "fix_released_before_cutoff": false,
+  "old_cve_id": false,
+  "fixed_version_corrected_heuristic": false,
+  "dep_changes": {},
+  "possible_fix_in_dependency": false,
+  "sibling_dep_changes": [],
+  "infra_hint": false,
+  "prerelease_pair": false,
+  "score": 14.8,
+  "passes_all": true,
+  "fix_pair_shared_with": [],
+  "top25_rank": 4,
+  "review_note": "quote() line terminator after comment token -> command injection; regression tests in tarball"
+ },
+ {
+  "ghsa_id": "GHSA-p538-c434-8v24",
+  "osv_id": "GHSA-p538-c434-8v24",
+  "cve_id": "CVE-2026-73621",
+  "package": "gitpython",
+  "ecosystem": "PyPI",
+  "class": "command_injection",
+  "class_confidence": "cwe",
+  "all_classes": [
+   "command_injection"
+  ],
+  "cwe_ids": [
+   "CWE-88"
+  ],
+  "published": "2026-08-03T20:23:17Z",
+  "earliest_public": "2026-08-03T20:23:17Z",
+  "modified": "2026-09-10T13:10:55.177009469Z",
+  "summary": "GitPython: Arbitrary file truncation via git rev-list --output argument injection in unguarded Commit.count",
+  "severity": "MODERATE",
+  "cvss": [
+   "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L"
+  ],
+  "github_reviewed": true,
+  "heavy_hint": false,
+  "osv_ranges": [
+   [
+    "0",
+    "3.1.56"
+   ]
+  ],
+  "status": "ok",
+  "fix_commits": [
+   "https://github.com/gitpython-developers/GitPython/commit/38553b6fddc7f6a667cdb45a6762343a08fc72b2"
+  ],
+  "advisory_url": "https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-p538-c434-8v24",
+  "reasons_failed": [],
+  "vulnerable_version": "3.1.55",
+  "fixed_version": "3.1.56",
+  "osv_fixed_version": "3.1.56",
+  "fixed_version_exact_in_registry": true,
+  "latest_version": "3.2.1",
+  "vuln_tarball_url": "https://files.pythonhosted.org/packages/b2/ab/ba0d29f2fa2277ed6256b2ac09003494045355f3a10bf32f351761287870/gitpython-3.1.55.tar.gz",
+  "fixed_tarball_url": "https://files.pythonhosted.org/packages/81/45/d45f94fa38b199862959cd7b5461a31f03746d75ef59363339fc0c394345/gitpython-3.1.56.tar.gz",
+  "archive_kind": "sdist",
+  "has_native_wheels": false,
+  "vuln_release_date": "2026-07-23T02:52:43.246183Z",
+  "fixed_release_date": "2026-07-25T07:41:43.179635Z",
+  "vuln_tarball_size": 225071,
+  "fixed_tarball_size": 229619,
+  "lang_share": 1.0,
+  "binaries": [],
+  "native_code_bytes": 0,
+  "diff": {
+   "total_lines": 30,
+   "src_lines": 13,
+   "src_files": 1,
+   "src_lines_nodist": 13,
+   "src_files_nodist": 1,
+   "test_lines": 0,
+   "test_files": 0,
+   "files_changed": 5,
+   "minified_files": 0,
+   "minified_bytes": 0,
+   "top": [
+    {
+     "file": "git/objects/commit.py",
+     "add": 12,
+     "del": 1
+    }
+   ],
+   "primary_lines": 13,
+   "primary_files": 1,
+   "dep_changes": {}
+  },
+  "criteria": {
+   "a_size": true,
+   "a_lang": true,
+   "b_both_versions": true,
+   "c_class": true,
+   "d_published": true
+  },
+  "diff_primary_lines": 13,
+  "diff_primary_files": 1,
+  "diff_minified_files": 0,
+  "diff_test_lines": 0,
+  "diff_size": "small",
+  "fix_released_before_cutoff": false,
+  "old_cve_id": false,
+  "fixed_version_corrected_heuristic": false,
+  "dep_changes": {},
+  "possible_fix_in_dependency": false,
+  "sibling_dep_changes": [],
+  "infra_hint": false,
+  "prerelease_pair": false,
+  "score": 14.3,
+  "passes_all": true,
+  "fix_pair_shared_with": [],
+  "top25_rank": 5,
+  "review_note": "git rev-list --output argument injection (CWE-88); needs git binary"
+ },
+ {
+  "ghsa_id": "GHSA-5gmw-xhrv-c9v3",
+  "osv_id": "GHSA-5gmw-xhrv-c9v3",
+  "cve_id": "CVE-2026-104848",
+  "package": "tinypool",
+  "ecosystem": "npm",
+  "class": "prototype_pollution",
+  "class_confidence": "cwe",
+  "all_classes": [
+   "prototype_pollution"
+  ],
+  "cwe_ids": [
+   "CWE-1321"
+  ],
+  "published": "2026-10-05T22:50:01Z",
+  "earliest_public": "2026-10-02T17:17:03Z",
+  "modified": "2026-10-05T23:00:04.259458991Z",
+  "summary": "Tinypool: Prototype Pollution gadget in worker options leads to Remote Code Execution",
+  "severity": "CRITICAL",
+  "cvss": [
+   "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H"
+  ],
+  "github_reviewed": true,
+  "heavy_hint": false,
+  "osv_ranges": [
+   [
+    "0",
+    "2.1.1"
+   ]
+  ],
+  "status": "ok",
+  "fix_commits": [
+   "https://github.com/tinylibs/tinypool/commit/24df4e730e7d0857a6d226c9b58f8924227404fd"
+  ],
+  "advisory_url": "https://github.com/tinylibs/tinypool/security/advisories/GHSA-5gmw-xhrv-c9v3",
+  "reasons_failed": [],
+  "vulnerable_version": "2.1.0",
+  "fixed_version": "2.1.1",
+  "osv_fixed_version": "2.1.1",
+  "fixed_version_exact_in_registry": true,
+  "latest_version": "2.2.0",
+  "vuln_tarball_url": "https://registry.npmjs.org/tinypool/-/tinypool-2.1.0.tgz",
+  "fixed_tarball_url": "https://registry.npmjs.org/tinypool/-/tinypool-2.1.1.tgz",
+  "vuln_unpacked_size": 50409,
+  "fixed_unpacked_size": 50433,
+  "vuln_tarball_size": 14170,
+  "fixed_tarball_size": 14210,
+  "vuln_release_date": "2026-01-03T07:37:54Z",
+  "fixed_release_date": "2026-08-23T14:26:15Z",
+  "lang_share": 1.0,
+  "binaries": [],
+  "native_code_bytes": 0,
+  "diff": {
+   "total_lines": 6,
+   "src_lines": 6,
+   "src_files": 1,
+   "src_lines_nodist": 0,
+   "src_files_nodist": 0,
+   "test_lines": 0,
+   "test_files": 0,
+   "files_changed": 1,
+   "minified_files": 0,
+   "minified_bytes": 0,
+   "top": [
+    {
+     "file": "dist/index.js",
+     "add": 2,
+     "del": 4
+    }
+   ],
+   "primary_lines": 6,
+   "primary_files": 1,
+   "dep_changes": {}
+  },
+  "criteria": {
+   "a_size": true,
+   "a_lang": true,
+   "b_both_versions": true,
+   "c_class": true,
+   "d_published": true
+  },
+  "diff_primary_lines": 6,
+  "diff_primary_files": 1,
+  "diff_minified_files": 0,
+  "diff_test_lines": 0,
+  "diff_size": "small",
+  "fix_released_before_cutoff": false,
+  "old_cve_id": false,
+  "fixed_version_corrected_heuristic": false,
+  "dep_changes": {},
+  "possible_fix_in_dependency": false,
+  "sibling_dep_changes": [],
+  "infra_hint": false,
+  "prerelease_pair": false,
+  "score": 15.3,
+  "passes_all": true,
+  "fix_pair_shared_with": [],
+  "top25_rank": 6,
+  "review_note": "options spread inherits polluted Object.prototype -> worker RCE gadget"
+ },
+ {
+  "ghsa_id": "GHSA-8cw4-87c7-c6xx",
+  "osv_id": "GHSA-8cw4-87c7-c6xx",
+  "cve_id": "CVE-2026-85063",
+  "package": "csv-parse",
+  "ecosystem": "npm",
+  "class": "prototype_pollution",
+  "class_confidence": "cwe",
+  "all_classes": [
+   "prototype_pollution"
+  ],
+  "cwe_ids": [
+   "CWE-1321"
+  ],
+  "published": "2026-09-08T18:01:39Z",
+  "earliest_public": "2026-09-03T21:17:23Z",
+  "modified": "2026-09-08T18:15:03.989241486Z",
+  "summary": "node-csv: Prototype replacement still reachable via columns path",
+  "severity": "MODERATE",
+  "cvss": [
+   "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N"
+  ],
+  "github_reviewed": true,
+  "heavy_hint": false,
+  "osv_ranges": [
+   [
+    "0",
+    "7.0.2"
+   ]
+  ],
+  "status": "ok",
+  "fix_commits": [
+   "https://github.com/adaltas/node-csv/commit/eb4d1484589c976dcb977db8dd0b90e015a6f66e"
+  ],
+  "advisory_url": "https://github.com/adaltas/node-csv/security/advisories/GHSA-8cw4-87c7-c6xx",
+  "reasons_failed": [],
+  "vulnerable_version": "7.0.1",
+  "fixed_version": "7.0.2",
+  "osv_fixed_version": "7.0.2",
+  "fixed_version_exact_in_registry": true,
+  "latest_version": "7.0.3",
+  "vuln_tarball_url": "https://registry.npmjs.org/csv-parse/-/csv-parse-7.0.1.tgz",
+  "fixed_tarball_url": "https://registry.npmjs.org/csv-parse/-/csv-parse-7.0.2.tgz",
+  "vuln_unpacked_size": 1605074,
+  "fixed_unpacked_size": 1606924,
+  "vuln_tarball_size": 306514,
+  "fixed_tarball_size": 306967,
+  "vuln_release_date": "2026-07-02T17:27:49Z",
+  "fixed_release_date": "2026-08-02T20:18:08Z",
+  "lang_share": 1.0,
+  "binaries": [],
+  "native_code_bytes": 0,
+  "diff": {
+   "total_lines": 112,
+   "src_lines": 110,
+   "src_files": 11,
+   "src_lines_nodist": 11,
+   "src_files_nodist": 2,
+   "test_lines": 0,
+   "test_files": 0,
+   "files_changed": 12,
+   "minified_files": 0,
+   "minified_bytes": 0,
+   "top": [
+    {
+     "file": "dist/umd/sync.js",
+     "add": 8,
+     "del": 3
+    },
+    {
+     "file": "dist/umd/index.js",
+     "add": 8,
+     "del": 3
+    },
+    {
+     "file": "dist/iife/sync.js",
+     "add": 8,
+     "del": 3
+    },
+    {
+     "file": "dist/iife/index.js",
+     "add": 8,
+     "del": 3
+    },
+    {
+     "file": "dist/esm/sync.js",
+     "add": 8,
+     "del": 3
+    },
+    {
+     "file": "dist/esm/index.js",
+     "add": 8,
+     "del": 3
+    },
+    {
+     "file": "dist/cjs/sync.cjs",
+     "add": 8,
+     "del": 3
+    },
+    {
+     "file": "dist/cjs/stream.cjs",
+     "add": 8,
+     "del": 3
+    }
+   ],
+   "primary_lines": 11,
+   "primary_files": 2,
+   "dep_changes": {}
+  },
+  "criteria": {
+   "a_size": true,
+   "a_lang": true,
+   "b_both_versions": true,
+   "c_class": true,
+   "d_published": true
+  },
+  "diff_primary_lines": 11,
+  "diff_primary_files": 2,
+  "diff_minified_files": 0,
+  "diff_test_lines": 0,
+  "diff_size": "small",
+  "fix_released_before_cutoff": false,
+  "old_cve_id": false,
+  "fixed_version_corrected_heuristic": false,
+  "dep_changes": {},
+  "possible_fix_in_dependency": false,
+  "sibling_dep_changes": [],
+  "infra_hint": false,
+  "prerelease_pair": false,
+  "score": 14.3,
+  "passes_all": true,
+  "fix_pair_shared_with": [],
+  "top25_rank": 7,
+  "review_note": "columns path still allows prototype replacement; fix uses defineProperty"
+ },
+ {
+  "ghsa_id": "GHSA-8494-f6mr-cjpv",
+  "osv_id": "GHSA-8494-f6mr-cjpv",
+  "cve_id": "CVE-2026-119202",
+  "package": "@hapi/content",
+  "ecosystem": "npm",
+  "class": "redos",
+  "class_confidence": "cwe",
+  "all_classes": [
+   "redos"
+  ],
+  "cwe_ids": [
+   "CWE-1333"
+  ],
+  "published": "2026-10-30T23:10:13Z",
+  "earliest_public": "2026-10-29T21:17:19Z",
+  "modified": "2026-10-30T23:15:04.478267588Z",
+  "summary": "@hapi/content: quadratic-time parsing of Content-Disposition parameters allows denial of service",
+  "severity": "HIGH",
+  "cvss": [
+   "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+  ],
+  "github_reviewed": true,
+  "heavy_hint": false,
+  "osv_ranges": [
+   [
+    "0",
+    "6.0.3"
+   ]
+  ],
+  "status": "ok",
+  "fix_commits": [
+   "https://github.com/hapijs/content/commit/0993851dc7234976a3fce3a7c31662b213c940fd"
+  ],
+  "advisory_url": "https://github.com/hapijs/content/security/advisories/GHSA-8494-f6mr-cjpv",
+  "reasons_failed": [],
+  "vulnerable_version": "6.0.2",
+  "fixed_version": "6.0.3",
+  "osv_fixed_version": "6.0.3",
+  "fixed_version_exact_in_registry": true,
+  "latest_version": "6.0.3",
+  "vuln_tarball_url": "https://registry.npmjs.org/@hapi/content/-/content-6.0.2.tgz",
+  "fixed_tarball_url": "https://registry.npmjs.org/@hapi/content/-/content-6.0.3.tgz",
+  "vuln_unpacked_size": 8904,
+  "fixed_unpacked_size": 9221,
+  "vuln_tarball_size": 3431,
+  "fixed_tarball_size": 3568,
+  "vuln_release_date": "2026-05-06T08:40:18Z",
+  "fixed_release_date": "2026-10-21T16:25:12Z",
+  "lang_share": 1.0,
+  "binaries": [],
+  "native_code_bytes": 0,
+  "diff": {
+   "total_lines": 9,
+   "src_lines": 9,
+   "src_files": 1,
+   "src_lines_nodist": 9,
+   "src_files_nodist": 1,
+   "test_lines": 0,
+   "test_files": 0,
+   "files_changed": 1,
+   "minified_files": 0,
+   "minified_bytes": 0,
+   "top": [
+    {
+     "file": "lib/index.js",
+     "add": 7,
+     "del": 2
+    }
+   ],
+   "primary_lines": 9,
+   "primary_files": 1,
+   "dep_changes": {}
+  },
+  "criteria": {
+   "a_size": true,
+   "a_lang": true,
+   "b_both_versions": true,
+   "c_class": true,
+   "d_published": true
+  },
+  "diff_primary_lines": 9,
+  "diff_primary_files": 1,
+  "diff_minified_files": 0,
+  "diff_test_lines": 0,
+  "diff_size": "small",
+  "fix_released_before_cutoff": false,
+  "old_cve_id": false,
+  "fixed_version_corrected_heuristic": false,
+  "dep_changes": {},
+  "possible_fix_in_dependency": false,
+  "sibling_dep_changes": [],
+  "infra_hint": false,
+  "prerelease_pair": false,
+  "score": 14.8,
+  "passes_all": true,
+  "fix_pair_shared_with": [],
+  "top25_rank": 8,
+  "review_note": "quadratic Content-Disposition param regex; 3 KB package"
+ },
+ {
+  "ghsa_id": "GHSA-2hjf-7455-w946",
+  "osv_id": "GHSA-2hjf-7455-w946",
+  "cve_id": "CVE-2026-104199",
+  "package": "amqtt",
+  "ecosystem": "PyPI",
+  "class": "redos",
+  "class_confidence": "cwe",
+  "all_classes": [
+   "redos"
+  ],
+  "cwe_ids": [
+   "CWE-1333",
+   "CWE-20",
+   "CWE-400"
+  ],
+  "published": "2026-11-20T14:43:41Z",
+  "earliest_public": "2026-11-19T20:17:14Z",
+  "modified": "2026-11-20T15:00:07.980281059Z",
+  "summary": "aMQTT: Inefficient Regular Expression Complexity and Uncontrolled Resource Consumption and Improper Input Validation",
+  "severity": "HIGH",
+  "cvss": [
+   "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+  ],
+  "github_reviewed": true,
+  "heavy_hint": false,
+  "osv_ranges": [
+   [
+    "0.11.0",
+    "0.11.4"
+   ]
+  ],
+  "status": "ok",
+  "fix_commits": [
+   "https://github.com/Yakifo/amqtt/commit/e48a8a65027667f936d415db7f01d3ac350104e0"
+  ],
+  "advisory_url": "https://github.com/Yakifo/amqtt/security/advisories/GHSA-2hjf-7455-w946",
+  "reasons_failed": [],
+  "vulnerable_version": "0.11.3",
+  "fixed_version": "0.11.4",
+  "osv_fixed_version": "0.11.4",
+  "fixed_version_exact_in_registry": true,
+  "latest_version": "0.12.2",
+  "vuln_tarball_url": "https://files.pythonhosted.org/packages/3c/52/329c655644b6ffc36fb15a49bd245dec31bb45a91f1c8291c84b84fa1695/amqtt-0.11.3.tar.gz",
+  "fixed_tarball_url": "https://files.pythonhosted.org/packages/ed/6d/72af0119f9ff60fe2a9dbeef7a37f671043d257c4be1d99bfbd563b329e9/amqtt-0.11.4.tar.gz",
+  "archive_kind": "sdist",
+  "has_native_wheels": false,
+  "vuln_release_date": "2025-08-12T13:46:14.871268Z",
+  "fixed_release_date": "2026-07-29T23:08:28.402608Z",
+  "vuln_tarball_size": 88136,
+  "fixed_tarball_size": 88044,
+  "lang_share": 1.0,
+  "binaries": [],
+  "native_code_bytes": 0,
+  "diff": {
+   "total_lines": 32,
+   "src_lines": 32,
+   "src_files": 1,
+   "src_lines_nodist": 32,
+   "src_files_nodist": 1,
+   "test_lines": 0,
+   "test_files": 0,
+   "files_changed": 1,
+   "minified_files": 0,
+   "minified_bytes": 0,
+   "top": [
+    {
+     "file": "amqtt/broker.py",
+     "add": 18,
+     "del": 14
+    }
+   ],
+   "primary_lines": 32,
+   "primary_files": 1,
+   "dep_changes": {}
+  },
+  "criteria": {
+   "a_size": true,
+   "a_lang": true,
+   "b_both_versions": true,
+   "c_class": true,
+   "d_published": true
+  },
+  "diff_primary_lines": 32,
+  "diff_primary_files": 1,
+  "diff_minified_files": 0,
+  "diff_test_lines": 0,
+  "diff_size": "small",
+  "fix_released_before_cutoff": false,
+  "old_cve_id": false,
+  "fixed_version_corrected_heuristic": false,
+  "dep_changes": {},
+  "possible_fix_in_dependency": false,
+  "sibling_dep_changes": [],
+  "infra_hint": false,
+  "prerelease_pair": false,
+  "score": 14.8,
+  "passes_all": true,
+  "fix_pair_shared_with": [],
+  "top25_rank": 9,
+  "review_note": "topic-filter regex ReDoS replaced by split-based validation"
+ },
+ {
+  "ghsa_id": "GHSA-83w8-p2f5-377r",
+  "osv_id": "GHSA-83w8-p2f5-377r",
+  "cve_id": "CVE-2026-15074",
+  "package": "@fastify/static",
+  "ecosystem": "npm",
+  "class": "path_traversal",
+  "class_confidence": "cwe",
+  "all_classes": [
+   "path_traversal"
+  ],
+  "cwe_ids": [
+   "CWE-22"
+  ],
+  "published": "2026-07-24T16:43:21Z",
+  "earliest_public": "2026-07-23T04:16:31Z",
+  "modified": "2026-07-24T17:11:53.333358Z",
+  "summary": "@fastify/static vulnerable to route guard bypass via path traversal",
+  "severity": "HIGH",
+  "cvss": [
+   "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+  ],
+  "github_reviewed": true,
+  "heavy_hint": false,
+  "osv_ranges": [
+   [
+    "0",
+    "10.1.1"
+   ]
+  ],
+  "status": "ok",
+  "fix_commits": [
+   "https://github.com/fastify/fastify-static/commit/db4276f846ba56b21f93768cd6636ee5e2fc58b1"
+  ],
+  "advisory_url": "https://github.com/fastify/fastify-static/security/advisories/GHSA-83w8-p2f5-377r",
+  "reasons_failed": [],
+  "vulnerable_version": "10.1.0",
+  "fixed_version": "10.1.1",
+  "osv_fixed_version": "10.1.1",
+  "fixed_version_exact_in_registry": true,
+  "latest_version": "11.0.0",
+  "vuln_tarball_url": "https://registry.npmjs.org/@fastify/static/-/static-10.1.0.tgz",
+  "fixed_tarball_url": "https://registry.npmjs.org/@fastify/static/-/static-10.1.1.tgz",
+  "vuln_unpacked_size": 454814,
+  "fixed_unpacked_size": 459103,
+  "vuln_tarball_size": 255103,
+  "fixed_tarball_size": 255725,
+  "vuln_release_date": "2026-07-11T13:50:46Z",
+  "fixed_release_date": "2026-07-24T17:13:34Z",
+  "lang_share": 1.0,
+  "binaries": [],
+  "native_code_bytes": 0,
+  "diff": {
+   "total_lines": 140,
+   "src_lines": 32,
+   "src_files": 1,
+   "src_lines_nodist": 32,
+   "src_files_nodist": 1,
+   "test_lines": 100,
+   "test_files": 1,
+   "files_changed": 5,
+   "minified_files": 0,
+   "minified_bytes": 0,
+   "top": [
+    {
+     "file": "index.js",
+     "add": 29,
+     "del": 3
+    }
+   ],
+   "primary_lines": 32,
+   "primary_files": 1,
+   "dep_changes": {}
+  },
+  "criteria": {
+   "a_size": true,
+   "a_lang": true,
+   "b_both_versions": true,
+   "c_class": true,
+   "d_published": true
+  },
+  "diff_primary_lines": 32,
+  "diff_primary_files": 1,
+  "diff_minified_files": 0,
+  "diff_test_lines": 100,
+  "diff_size": "small",
+  "fix_released_before_cutoff": false,
+  "old_cve_id": false,
+  "fixed_version_corrected_heuristic": false,
+  "dep_changes": {},
+  "possible_fix_in_dependency": false,
+  "sibling_dep_changes": [],
+  "infra_hint": false,
+  "prerelease_pair": false,
+  "score": 15.3,
+  "passes_all": true,
+  "fix_pair_shared_with": [],
+  "top25_rank": 10,
+  "review_note": "non-leading '..' segments bypass route guard"
+ },
+ {
+  "ghsa_id": "GHSA-6g55-p6wh-862q",
+  "osv_id": "GHSA-6g55-p6wh-862q",
+  "cve_id": "CVE-2026-45623",
+  "package": "postcss",
+  "ecosystem": "npm",
+  "class": "path_traversal",
+  "class_confidence": "cwe",
+  "all_classes": [
+   "path_traversal"
+  ],
+  "cwe_ids": [
+   "CWE-200",
+   "CWE-22"
+  ],
+  "published": "2026-07-23T15:06:16Z",
+  "earliest_public": "2026-07-23T15:06:16Z",
+  "modified": "2026-09-10T03:51:10.752909750Z",
+  "summary": "PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments",
+  "severity": "HIGH",
+  "cvss": [
+   "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+  ],
+  "github_reviewed": true,
+  "heavy_hint": false,
+  "osv_ranges": [
+   [
+    "0",
+    "8.5.12"
+   ]
+  ],
+  "status": "ok",
+  "fix_commits": [
+   "https://github.com/postcss/postcss/commit/aaec7b78b3ce2792585b4b300ef1bd5dd5b3e8ad",
+   "https://github.com/postcss/postcss/commit/c64b7488d2731dfa16213739b42c34faf5a9eba3"
+  ],
+  "advisory_url": "https://github.com/postcss/postcss/security/advisories/GHSA-6g55-p6wh-862q",
+  "reasons_failed": [],
+  "vulnerable_version": "8.5.11",
+  "fixed_version": "8.5.12",
+  "osv_fixed_version": "8.5.12",
+  "fixed_version_exact_in_registry": true,
+  "latest_version": "8.5.34",
+  "vuln_tarball_url": "https://registry.npmjs.org/postcss/-/postcss-8.5.11.tgz",
+  "fixed_tarball_url": "https://registry.npmjs.org/postcss/-/postcss-8.5.12.tgz",
+  "vuln_unpacked_size": 205322,
+  "fixed_unpacked_size": 205880,
+  "vuln_tarball_size": 48286,
+  "fixed_tarball_size": 48440,
+  "vuln_release_date": "2026-08-03T17:28:48Z",
+  "fixed_release_date": "2026-08-03T17:28:48Z",
+  "lang_share": 1.0,
+  "binaries": [],
+  "native_code_bytes": 0,
+  "diff": {
+   "total_lines": 28,
+   "src_lines": 24,
+   "src_files": 1,
+   "src_lines_nodist": 24,
+   "src_files_nodist": 1,
+   "test_lines": 0,
+   "test_files": 0,
+   "files_changed": 2,
+   "minified_files": 0,
+   "minified_bytes": 0,
+   "top": [
+    {
+     "file": "lib/previous-map.js",
+     "add": 20,
+     "del": 4
+    }
+   ],
+   "primary_lines": 24,
+   "primary_files": 1,
+   "dep_changes": {}
+  },
+  "criteria": {
+   "a_size": true,
+   "a_lang": true,
+   "b_both_versions": true,
+   "c_class": true,
+   "d_published": true
+  },
+  "diff_primary_lines": 24,
+  "diff_primary_files": 1,
+  "diff_minified_files": 0,
+  "diff_test_lines": 0,
+  "diff_size": "small",
+  "fix_released_before_cutoff": false,
+  "old_cve_id": false,
+  "fixed_version_corrected_heuristic": false,
+  "dep_changes": {},
+  "possible_fix_in_dependency": false,
+  "sibling_dep_changes": [],
+  "infra_hint": false,
+  "prerelease_pair": false,
+  "score": 14.8,
+  "passes_all": true,
+  "fix_pair_shared_with": [],
+  "top25_rank": 11,
+  "review_note": "attacker-controlled sourceMappingURL -> arbitrary file read"
+ },
+ {
+  "ghsa_id": "GHSA-x8wg-4xgc-vr54",
+  "osv_id": "GHSA-x8wg-4xgc-vr54",
+  "cve_id": "CVE-2026-71492",
+  "package": "banks",
+  "ecosystem": "PyPI",
+  "class": "path_traversal",
+  "class_confidence": "cwe",
+  "all_classes": [
+   "path_traversal"
+  ],
+  "cwe_ids": [
+   "CWE-22"
+  ],
+  "published": "2026-09-02T14:38:24Z",
+  "earliest_public": "2026-08-20T17:19:40Z",
+  "modified": "2026-09-10T12:25:29.001076918Z",
+  "summary": "Banks: Path traversal in `DirectoryPromptRegistry.set()` allows arbitrary file write outside the registry root",
+  "severity": "MODERATE",
+  "cvss": [
+   "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N"
+  ],
+  "github_reviewed": true,
+  "heavy_hint": false,
+  "osv_ranges": [
+   [
+    "0",
+    "2.4.5"
+   ]
+  ],
+  "status": "ok",
+  "fix_commits": [
+   "https://github.com/masci/banks/commit/a215f6d779966945c56e0af5abed1ae5916fd9d3"
+  ],
+  "advisory_url": "https://github.com/masci/banks/security/advisories/GHSA-x8wg-4xgc-vr54",
+  "reasons_failed": [],
+  "vulnerable_version": "2.4.4",
+  "fixed_version": "2.4.5",
+  "osv_fixed_version": "2.4.5",
+  "fixed_version_exact_in_registry": true,
+  "latest_version": "2.5.1",
+  "vuln_tarball_url": "https://files.pythonhosted.org/packages/ae/7d/f60364ed2b04310f21a031ff104e0ca221894707fb7b295e0aa56d992259/banks-2.4.4.tar.gz",
+  "fixed_tarball_url": "https://files.pythonhosted.org/packages/a1/b5/4784ee9518b97f9f69c714a4303f9a6186a7e4ff2349f89e24767e9754d9/banks-2.4.5.tar.gz",
+  "archive_kind": "sdist",
+  "has_native_wheels": false,
+  "vuln_release_date": "2026-06-26T14:46:38.642790Z",
+  "fixed_release_date": "2026-07-07T08:14:12.055222Z",
+  "vuln_tarball_size": 190133,
+  "fixed_tarball_size": 190822,
+  "lang_share": 1.0,
+  "binaries": [],
+  "native_code_bytes": 0,
+  "diff": {
+   "total_lines": 69,
+   "src_lines": 28,
+   "src_files": 1,
+   "src_lines_nodist": 28,
+   "src_files_nodist": 1,
+   "test_lines": 41,
+   "test_files": 1,
+   "files_changed": 2,
+   "minified_files": 0,
+   "minified_bytes": 0,
+   "top": [
+    {
+     "file": "src/banks/registries/directory.py",
+     "add": 25,
+     "del": 3
+    }
+   ],
+   "primary_lines": 28,
+   "primary_files": 1,
+   "dep_changes": {}
+  },
+  "criteria": {
+   "a_size": true,
+   "a_lang": true,
+   "b_both_versions": true,
+   "c_class": true,
+   "d_published": true
+  },
+  "diff_primary_lines": 28,
+  "diff_primary_files": 1,
+  "diff_minified_files": 0,
+  "diff_test_lines": 41,
+  "diff_size": "small",
+  "fix_released_before_cutoff": false,
+  "old_cve_id": false,
+  "fixed_version_corrected_heuristic": false,
+  "dep_changes": {},
+  "possible_fix_in_dependency": false,
+  "sibling_dep_changes": [],
+  "infra_hint": false,
+  "prerelease_pair": false,
+  "score": 14.8,
+  "passes_all": true,
+  "fix_pair_shared_with": [],
+  "top25_rank": 12,
+  "review_note": "DirectoryPromptRegistry.set() name/version path traversal -> file write"
+ },
+ {
+  "ghsa_id": "GHSA-x9x8-xcv7-5x5g",
+  "osv_id": "GHSA-x9x8-xcv7-5x5g",
+  "cve_id": "CVE-2026-141553",
+  "package": "termux-sync",
+  "ecosystem": "PyPI",
+  "class": "zip_slip",
+  "class_confidence": "cwe",
+  "all_classes": [
+   "path_traversal",
+   "zip_slip"
+  ],
+  "cwe_ids": [
+   "CWE-22"
+  ],
+  "published": "2026-12-03T02:36:05Z",
+  "earliest_public": "2026-12-02T20:20:40Z",
+  "modified": "2026-12-03T02:45:05.621853163Z",
+  "summary": "termux-sync: Restore extracts archive members outside the backed-up directory because the extraction jail is the parent of each backup root",
+  "severity": "MODERATE",
+  "cvss": [
+   "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N"
+  ],
+  "github_reviewed": true,
+  "heavy_hint": false,
+  "osv_ranges": [
+   [
+    "0",
+    "1.3.8"
+   ]
+  ],
+  "status": "ok",
+  "fix_commits": [
+   "https://github.com/djunekz/termux-sync/commit/3dd44a266cc9fba816c684164067616c7c0ef61d",
+   "https://github.com/djunekz/termux-sync/commit/40a016331662c2c161f6045657b374fd00c05811"
+  ],
+  "advisory_url": "https://github.com/djunekz/termux-sync/security/advisories/GHSA-x9x8-xcv7-5x5g",
+  "reasons_failed": [],
+  "vulnerable_version": "1.3.7",
+  "fixed_version": "1.3.8",
+  "osv_fixed_version": "1.3.8",
+  "fixed_version_exact_in_registry": true,
+  "latest_version": "1.3.10",
+  "vuln_tarball_url": "https://files.pythonhosted.org/packages/8e/38/7c5d902f1a48baa1ba7e52cf3268955579e32ed7d730bfb5ef23b065378c/termux_sync-1.3.7.tar.gz",
+  "fixed_tarball_url": "https://files.pythonhosted.org/packages/69/70/a5e93311e5bf1502fe7dffa6b9c2af387cfd9c6a1b756f66e971799a0d12/termux_sync-1.3.8.tar.gz",
+  "archive_kind": "sdist",
+  "has_native_wheels": false,
+  "vuln_release_date": "2026-11-19T01:37:06.655690Z",
+  "fixed_release_date": "2026-11-19T02:12:41.815530Z",
+  "vuln_tarball_size": 44836,
+  "fixed_tarball_size": 45102,
+  "lang_share": 1.0,
+  "binaries": [],
+  "native_code_bytes": 0,
+  "diff": {
+   "total_lines": 21,
+   "src_lines": 17,
+   "src_files": 1,
+   "src_lines_nodist": 17,
+   "src_files_nodist": 1,
+   "test_lines": 0,
+   "test_files": 0,
+   "files_changed": 2,
+   "minified_files": 0,
+   "minified_bytes": 0,
+   "top": [
+    {
+     "file": "src/termux_sync/__init__.py",
+     "add": 15,
+     "del": 2
+    }
+   ],
+   "primary_lines": 17,
+   "primary_files": 1,
+   "dep_changes": {}
+  },
+  "criteria": {
+   "a_size": true,
+   "a_lang": true,
+   "b_both_versions": true,
+   "c_class": true,
+   "d_published": true
+  },
+  "diff_primary_lines": 17,
+  "diff_primary_files": 1,
+  "diff_minified_files": 0,
+  "diff_test_lines": 0,
+  "diff_size": "small",
+  "fix_released_before_cutoff": false,
+  "old_cve_id": false,
+  "fixed_version_corrected_heuristic": false,
+  "dep_changes": {},
+  "possible_fix_in_dependency": false,
+  "sibling_dep_changes": [],
+  "infra_hint": false,
+  "prerelease_pair": false,
+  "score": 14.5,
+  "passes_all": true,
+  "fix_pair_shared_with": [],
+  "top25_rank": 13,
+  "review_note": "tar restore: members escape backup dir (zip/tar slip)"
+ },
+ {
+  "ghsa_id": "GHSA-hrh2-vp3x-79xf",
+  "osv_id": "GHSA-hrh2-vp3x-79xf",
+  "cve_id": "CVE-2026-101894",
+  "package": "@xhmikosr/decompress",
+  "ecosystem": "npm",
+  "class": "zip_slip",
+  "class_confidence": "cwe",
+  "all_classes": [
+   "path_traversal",
+   "zip_slip"
+  ],
+  "cwe_ids": [
+   "CWE-22",
+   "CWE-59"
+  ],
+  "published": "2026-09-29T23:49:42Z",
+  "earliest_public": "2026-09-28T17:17:48Z",
+  "modified": "2026-09-30T00:00:03.842182309Z",
+  "summary": "@xhmikosr/decompress: Path traversal via symlink chain",
+  "severity": "CRITICAL",
+  "cvss": [
+   "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+  ],
+  "github_reviewed": true,
+  "heavy_hint": true,
+  "osv_ranges": [
+   [
+    "11.0.0",
+    "11.1.4"
+   ],
+   [
+    "0",
+    "10.2.2"
+   ]
+  ],
+  "status": "ok",
+  "fix_commits": [
+   "https://github.com/XhmikosR/decompress/commit/5f4b2f64abb31bbaf1fef8975b595fd7df2558d8",
+   "https://github.com/XhmikosR/decompress/commit/f6c88c668216d6a12c6cecf4fe0b6c70bf77050a"
+  ],
+  "advisory_url": "https://github.com/XhmikosR/decompress/security/advisories/GHSA-hrh2-vp3x-79xf",
+  "reasons_failed": [],
+  "vulnerable_version": "11.1.3",
+  "fixed_version": "11.1.4",
+  "osv_fixed_version": "11.1.4",
+  "fixed_version_exact_in_registry": true,
+  "latest_version": "11.1.4",
+  "vuln_tarball_url": "https://registry.npmjs.org/@xhmikosr/decompress/-/decompress-11.1.3.tgz",
+  "fixed_tarball_url": "https://registry.npmjs.org/@xhmikosr/decompress/-/decompress-11.1.4.tgz",
+  "vuln_unpacked_size": 11606,
+  "fixed_unpacked_size": 15059,
+  "vuln_tarball_size": 4404,
+  "fixed_tarball_size": 5629,
+  "vuln_release_date": "2026-05-30T15:38:17Z",
+  "fixed_release_date": "2026-08-05T15:16:18Z",
+  "lang_share": 1.0,
+  "binaries": [],
+  "native_code_bytes": 0,
+  "diff": {
+   "total_lines": 139,
+   "src_lines": 128,
+   "src_files": 1,
+   "src_lines_nodist": 128,
+   "src_files_nodist": 1,
+   "test_lines": 0,
+   "test_files": 0,
+   "files_changed": 2,
+   "minified_files": 0,
+   "minified_bytes": 0,
+   "top": [
+    {
+     "file": "index.js",
+     "add": 104,
+     "del": 24
+    }
+   ],
+   "primary_lines": 128,
+   "primary_files": 1,
+   "dep_changes": {
+    "@xhmikosr/decompress-tar": [
+     "^9.0.1",
+     "^9.0.2"
+    ],
+    "@xhmikosr/decompress-tarbz2": [
+     "^9.0.1",
+     "^9.0.2"
+    ],
+    "@xhmikosr/decompress-unzip": [
+     "^8.1.1",
+     "^8.2.1"
+    ]
+   }
+  },
+  "criteria": {
+   "a_size": true,
+   "a_lang": true,
+   "b_both_versions": true,
+   "c_class": true,
+   "d_published": true
+  },
+  "diff_primary_lines": 128,
+  "diff_primary_files": 1,
+  "diff_minified_files": 0,
+  "diff_test_lines": 0,
+  "diff_size": "small",
+  "fix_released_before_cutoff": false,
+  "old_cve_id": false,
+  "fixed_version_corrected_heuristic": false,
+  "dep_changes": {
+   "@xhmikosr/decompress-tar": [
+    "^9.0.1",
+    "^9.0.2"
+   ],
+   "@xhmikosr/decompress-tarbz2": [
+    "^9.0.1",
+    "^9.0.2"
+   ],
+   "@xhmikosr/decompress-unzip": [
+    "^8.1.1",
+    "^8.2.1"
+   ]
+  },
+  "possible_fix_in_dependency": false,
+  "sibling_dep_changes": [
+   "@xhmikosr/decompress-tar",
+   "@xhmikosr/decompress-tarbz2",
+   "@xhmikosr/decompress-unzip"
+  ],
+  "infra_hint": false,
+  "prerelease_pair": false,
+  "score": 13.5,
+  "passes_all": true,
+  "fix_pair_shared_with": [],
+  "top25_rank": 14,
+  "review_note": "symlink-chain traversal during archive extraction"
+ },
+ {
+  "ghsa_id": "GHSA-mwp4-54f8-5fhr",
+  "osv_id": "GHSA-mwp4-54f8-5fhr",
+  "cve_id": "CVE-2026-69192",
+  "package": "ip-address",
+  "ecosystem": "npm",
+  "class": "ssrf",
+  "class_confidence": "cwe",
+  "all_classes": [
+   "ssrf"
+  ],
+  "cwe_ids": [
+   "CWE-20",
+   "CWE-918"
+  ],
+  "published": "2026-08-03T19:59:44Z",
+  "earliest_public": "2026-08-03T19:59:44Z",
+  "modified": "2026-09-10T03:51:14.478555296Z",
+  "summary": "ip-address: Address4 decodes leading-zero octets as decimal while resolvers decode them as octal, allowing SSRF and trust-boundary bypass",
+  "severity": "HIGH",
+  "cvss": [
+   "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:H/SI:N/SA:N"
+  ],
+  "github_reviewed": true,
+  "heavy_hint": false,
+  "osv_ranges": [
+   [
+    "0",
+    "10.3.1"
+   ]
+  ],
+  "status": "ok",
+  "fix_commits": [
+   "https://github.com/beaugunderson/ip-address/commit/56368cb3d66c73ba0ee9b6b834fd31b22c2fd71e"
+  ],
+  "advisory_url": "https://github.com/beaugunderson/ip-address/security/advisories/GHSA-mwp4-54f8-5fhr",
+  "reasons_failed": [],
+  "vulnerable_version": "10.3.0",
+  "fixed_version": "10.3.1",
+  "osv_fixed_version": "10.3.1",
+  "fixed_version_exact_in_registry": true,
+  "latest_version": "10.7.7",
+  "vuln_tarball_url": "https://registry.npmjs.org/ip-address/-/ip-address-10.3.0.tgz",
+  "fixed_tarball_url": "https://registry.npmjs.org/ip-address/-/ip-address-10.3.1.tgz",
+  "vuln_unpacked_size": 291262,
+  "fixed_unpacked_size": 294030,
+  "vuln_tarball_size": 64208,
+  "fixed_tarball_size": 65455,
+  "vuln_release_date": "2026-07-25T06:32:39Z",
+  "fixed_release_date": "2026-07-25T08:00:09Z",
+  "lang_share": 1.0,
+  "binaries": [],
+  "native_code_bytes": 0,
+  "diff": {
+   "total_lines": 237,
+   "src_lines": 27,
+   "src_files": 3,
+   "src_lines_nodist": 0,
+   "src_files_nodist": 0,
+   "test_lines": 0,
+   "test_files": 0,
+   "files_changed": 7,
+   "minified_files": 0,
+   "minified_bytes": 0,
+   "top": [
+    {
+     "file": "dist/ipv6.js",
+     "add": 12,
+     "del": 4
+    },
+    {
+     "file": "dist/v4/constants.js",
+     "add": 5,
+     "del": 1
+    },
+    {
+     "file": "dist/ipv4.js",
+     "add": 5,
+     "del": 0
+    }
+   ],
+   "primary_lines": 27,
+   "primary_files": 3,
+   "dep_changes": {}
+  },
+  "criteria": {
+   "a_size": true,
+   "a_lang": true,
+   "b_both_versions": true,
+   "c_class": true,
+   "d_published": true
+  },
+  "diff_primary_lines": 27,
+  "diff_primary_files": 3,
+  "diff_minified_files": 0,
+  "diff_test_lines": 0,
+  "diff_size": "small",
+  "fix_released_before_cutoff": false,
+  "old_cve_id": false,
+  "fixed_version_corrected_heuristic": false,
+  "dep_changes": {},
+  "possible_fix_in_dependency": false,
+  "sibling_dep_changes": [],
+  "infra_hint": false,
+  "prerelease_pair": false,
+  "score": 14.6,
+  "passes_all": true,
+  "fix_pair_shared_with": [],
+  "top25_rank": 15,
+  "review_note": "leading-zero octets parsed as decimal (resolvers: octal) -> SSRF filter bypass"
+ },
+ {
+  "ghsa_id": "GHSA-4233-jc72-56c5",
+  "osv_id": "GHSA-4233-jc72-56c5",
+  "cve_id": "CVE-2026-102983",
+  "package": "@astrojs/netlify",
+  "ecosystem": "npm",
+  "class": "ssrf",
+  "class_confidence": "cwe",
+  "all_classes": [
+   "ssrf"
+  ],
+  "cwe_ids": [
+   "CWE-625",
+   "CWE-918"
+  ],
+  "published": "2026-09-30T23:40:12Z",
+  "earliest_public": "2026-09-30T15:22:22Z",
+  "modified": "2026-09-30T23:45:04.012782965Z",
+  "summary": "Astro: Netlify Image CDN allowlist bypass enables SSRF",
+  "severity": "MODERATE",
+  "cvss": [
+   "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+  ],
+  "github_reviewed": true,
+  "heavy_hint": false,
+  "osv_ranges": [
+   [
+    "5.2.0",
+    "8.2.4"
+   ]
+  ],
+  "status": "ok",
+  "fix_commits": [
+   "https://github.com/withastro/astro/commit/e362d4cf540b27730482455c8fc02efe57d16702"
+  ],
+  "advisory_url": "https://github.com/withastro/astro/security/advisories/GHSA-4233-jc72-56c5",
+  "reasons_failed": [],
+  "vulnerable_version": "8.2.3",
+  "fixed_version": "8.2.4",
+  "osv_fixed_version": "8.2.4",
+  "fixed_version_exact_in_registry": true,
+  "latest_version": "8.2.14",
+  "vuln_tarball_url": "https://registry.npmjs.org/@astrojs/netlify/-/netlify-8.2.3.tgz",
+  "fixed_tarball_url": "https://registry.npmjs.org/@astrojs/netlify/-/netlify-8.2.4.tgz",
+  "vuln_unpacked_size": 41471,
+  "fixed_unpacked_size": 41474,
+  "vuln_tarball_size": 13102,
+  "fixed_tarball_size": 13103,
+  "vuln_release_date": "2026-10-01T02:02:59Z",
+  "fixed_release_date": "2026-08-24T14:57:18Z",
+  "lang_share": 1.0,
+  "binaries": [],
+  "native_code_bytes": 0,
+  "diff": {
+   "total_lines": 10,
+   "src_lines": 4,
+   "src_files": 1,
+   "src_lines_nodist": 0,
+   "src_files_nodist": 0,
+   "test_lines": 0,
+   "test_files": 0,
+   "files_changed": 2,
+   "minified_files": 0,
+   "minified_bytes": 0,
+   "top": [
+    {
+     "file": "dist/index.js",
+     "add": 2,
+     "del": 2
+    }
+   ],
+   "primary_lines": 4,
+   "primary_files": 1,
+   "dep_changes": {}
+  },
+  "criteria": {
+   "a_size": true,
+   "a_lang": true,
+   "b_both_versions": true,
+   "c_class": true,
+   "d_published": true
+  },
+  "diff_primary_lines": 4,
+  "diff_primary_files": 1,
+  "diff_minified_files": 0,
+  "diff_test_lines": 0,
+  "diff_size": "small",
+  "fix_released_before_cutoff": false,
+  "old_cve_id": false,
+  "fixed_version_corrected_heuristic": false,
+  "dep_changes": {},
+  "possible_fix_in_dependency": false,
+  "sibling_dep_changes": [],
+  "infra_hint": false,
+  "prerelease_pair": false,
+  "score": 14.1,
+  "passes_all": true,
+  "fix_pair_shared_with": [],
+  "top25_rank": 16,
+  "review_note": "unanchored image-domain allowlist regex -> SSRF via Netlify Image CDN"
+ },
+ {
+  "ghsa_id": "GHSA-f86p-h4j2-7qgj",
+  "osv_id": "GHSA-f86p-h4j2-7qgj",
+  "cve_id": "CVE-2026-116583",
+  "package": "seroval",
+  "ecosystem": "npm",
+  "class": "code_injection",
+  "class_confidence": "cwe",
+  "all_classes": [
+   "code_injection",
+   "xss_sanitizer"
+  ],
+  "cwe_ids": [
+   "CWE-79",
+   "CWE-94"
+  ],
+  "published": "2026-10-28T21:17:36Z",
+  "earliest_public": "2026-10-26T21:18:16Z",
+  "modified": "2026-10-28T21:30:05.897308225Z",
+  "summary": "Seroval: Code injection through a typed array's own constructor property",
+  "severity": "MODERATE",
+  "cvss": [
+   "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:P/VC:N/VI:N/VA:N/SC:H/SI:H/SA:N"
+  ],
+  "github_reviewed": true,
+  "heavy_hint": false,
+  "osv_ranges": [
+   [
+    "1.6.0",
+    "1.6.11"
+   ]
+  ],
+  "status": "ok",
+  "fix_commits": [
+   "https://github.com/lxsmnsyc/seroval/commit/1313ebbad9687bc0245e08bfd576376e57e0e5c1"
+  ],
+  "advisory_url": "https://github.com/lxsmnsyc/seroval/security/advisories/GHSA-f86p-h4j2-7qgj",
+  "reasons_failed": [],
+  "vulnerable_version": "1.6.10",
+  "fixed_version": "1.6.11",
+  "osv_fixed_version": "1.6.11",
+  "fixed_version_exact_in_registry": true,
+  "latest_version": "1.9.0",
+  "vuln_tarball_url": "https://registry.npmjs.org/seroval/-/seroval-1.6.10.tgz",
+  "fixed_tarball_url": "https://registry.npmjs.org/seroval/-/seroval-1.6.11.tgz",
+  "vuln_unpacked_size": 528426,
+  "fixed_unpacked_size": 529642,
+  "vuln_tarball_size": 94793,
+  "fixed_tarball_size": 95029,
+  "vuln_release_date": "2026-10-18T07:46:43Z",
+  "fixed_release_date": "2026-10-18T11:47:52Z",
+  "lang_share": 1.0,
+  "binaries": [],
+  "native_code_bytes": 0,
+  "diff": {
+   "total_lines": 48,
+   "src_lines": 48,
+   "src_files": 4,
+   "src_lines_nodist": 0,
+   "src_files_nodist": 0,
+   "test_lines": 0,
+   "test_files": 0,
+   "files_changed": 4,
+   "minified_files": 0,
+   "minified_bytes": 0,
+   "top": [
+    {
+     "file": "dist/index.js",
+     "add": 8,
+     "del": 4
+    },
+    {
+     "file": "dist/index.cjs",
+     "add": 8,
+     "del": 4
+    },
+    {
+     "file": "dist/dev/index.js",
+     "add": 8,
+     "del": 4
+    },
+    {
+     "file": "dist/dev/index.cjs",
+     "add": 8,
+     "del": 4
+    }
+   ],
+   "primary_lines": 48,
+   "primary_files": 4,
+   "dep_changes": {}
+  },
+  "criteria": {
+   "a_size": true,
+   "a_lang": true,
+   "b_both_versions": true,
+   "c_class": true,
+   "d_published": true
+  },
+  "diff_primary_lines": 48,
+  "diff_primary_files": 4,
+  "diff_minified_files": 0,
+  "diff_test_lines": 0,
+  "diff_size": "small",
+  "fix_released_before_cutoff": false,
+  "old_cve_id": false,
+  "fixed_version_corrected_heuristic": false,
+  "dep_changes": {},
+  "possible_fix_in_dependency": false,
+  "sibling_dep_changes": [],
+  "infra_hint": false,
+  "prerelease_pair": false,
+  "score": 13.3,
+  "passes_all": true,
+  "fix_pair_shared_with": [],
+  "top25_rank": 17,
+  "review_note": "typed array constructor name injected into generated JS (code injection)"
+ },
+ {
+  "ghsa_id": "GHSA-c4gh-rv8h-q9vw",
+  "osv_id": "GHSA-c4gh-rv8h-q9vw",
+  "cve_id": "CVE-2026-53597",
+  "package": "@prompty/core",
+  "ecosystem": "npm",
+  "class": "code_injection",
+  "class_confidence": "cwe",
+  "all_classes": [
+   "code_injection"
+  ],
+  "cwe_ids": [
+   "CWE-94"
+  ],
+  "published": "2026-07-17T19:53:34Z",
+  "earliest_public": "2026-07-16T16:19:12Z",
+  "modified": "2026-07-17T20:00:17.099953006Z",
+  "summary": "Prompty: Arbitrary code execution via JavaScript frontmatter in TypeScript loader",
+  "severity": "HIGH",
+  "cvss": [
+   "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+  ],
+  "github_reviewed": true,
+  "heavy_hint": false,
+  "osv_ranges": [
+   [
+    "2.0.0-alpha.1",
+    "2.0.0-beta.3"
+   ]
+  ],
+  "status": "ok",
+  "fix_commits": [
+   "https://github.com/microsoft/prompty/commit/c27402da2487075be577f06aa79df627fb9d6853"
+  ],
+  "advisory_url": "https://github.com/microsoft/prompty/security/advisories/GHSA-c4gh-rv8h-q9vw",
+  "reasons_failed": [],
+  "vulnerable_version": "2.0.0-beta.2",
+  "fixed_version": "2.0.0-beta.3",
+  "osv_fixed_version": "2.0.0-beta.3",
+  "fixed_version_exact_in_registry": true,
+  "latest_version": "2.1.0",
+  "vuln_tarball_url": "https://registry.npmjs.org/@prompty/core/-/core-2.0.0-beta.2.tgz",
+  "fixed_tarball_url": "https://registry.npmjs.org/@prompty/core/-/core-2.0.0-beta.3.tgz",
+  "vuln_unpacked_size": 1480838,
+  "fixed_unpacked_size": 1482226,
+  "vuln_tarball_size": 229974,
+  "fixed_tarball_size": 230357,
+  "vuln_release_date": "2026-07-24T17:13:52Z",
+  "fixed_release_date": "2026-07-24T17:13:52Z",
+  "lang_share": 1.0,
+  "binaries": [],
+  "native_code_bytes": 0,
+  "diff": {
+   "total_lines": 24,
+   "src_lines": 20,
+   "src_files": 2,
+   "src_lines_nodist": 0,
+   "src_files_nodist": 0,
+   "test_lines": 0,
+   "test_files": 0,
+   "files_changed": 4,
+   "minified_files": 0,
+   "minified_bytes": 0,
+   "top": [
+    {
+     "file": "dist/index.js",
+     "add": 9,
+     "del": 1
+    },
+    {
+     "file": "dist/index.cjs",
+     "add": 9,
+     "del": 1
+    }
+   ],
+   "primary_lines": 20,
+   "primary_files": 2,
+   "dep_changes": {}
+  },
+  "criteria": {
+   "a_size": true,
+   "a_lang": true,
+   "b_both_versions": true,
+   "c_class": true,
+   "d_published": true
+  },
+  "diff_primary_lines": 20,
+  "diff_primary_files": 2,
+  "diff_minified_files": 0,
+  "diff_test_lines": 0,
+  "diff_size": "small",
+  "fix_released_before_cutoff": false,
+  "old_cve_id": false,
+  "fixed_version_corrected_heuristic": false,
+  "dep_changes": {},
+  "possible_fix_in_dependency": false,
+  "sibling_dep_changes": [],
+  "infra_hint": false,
+  "prerelease_pair": true,
+  "score": 14.3,
+  "passes_all": true,
+  "fix_pair_shared_with": [],
+  "top25_rank": 18,
+  "review_note": "gray-matter JS frontmatter executed -> RCE (prerelease pair)"
+ },
+ {
+  "ghsa_id": "GHSA-c42q-qvc3-j6vg",
+  "osv_id": "GHSA-c42q-qvc3-j6vg",
+  "cve_id": "CVE-2026-108260",
+  "package": "@tinacms/web-components",
+  "ecosystem": "npm",
+  "class": "xss_sanitizer",
+  "class_confidence": "cwe",
+  "all_classes": [
+   "xss_sanitizer"
+  ],
+  "cwe_ids": [
+   "CWE-79",
+   "CWE-83"
+  ],
+  "published": "2026-10-09T20:56:45Z",
+  "earliest_public": "2026-10-09T20:56:45Z",
+  "modified": "2026-10-09T21:15:04.363433366Z",
+  "summary": "@tinacms/web-components: `tina-markdown` writes rich-text link URLs into `href` without scheme validation, allowing stored XSS",
+  "severity": "HIGH",
+  "cvss": [
+   "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:L/A:N"
+  ],
+  "github_reviewed": true,
+  "heavy_hint": false,
+  "osv_ranges": [
+   [
+    "0",
+    "0.2.1"
+   ]
+  ],
+  "status": "ok",
+  "fix_commits": [
+   "https://github.com/tinacms/tinacms/commit/5295e077f0d279c35686a0e481a15e33a4877e3b"
+  ],
+  "advisory_url": "https://github.com/tinacms/tinacms/security/advisories/GHSA-c42q-qvc3-j6vg",
+  "reasons_failed": [],
+  "vulnerable_version": "0.2.0",
+  "fixed_version": "0.2.1",
+  "osv_fixed_version": "0.2.1",
+  "fixed_version_exact_in_registry": true,
+  "latest_version": "0.2.3",
+  "vuln_tarball_url": "https://registry.npmjs.org/@tinacms/web-components/-/web-components-0.2.0.tgz",
+  "fixed_tarball_url": "https://registry.npmjs.org/@tinacms/web-components/-/web-components-0.2.1.tgz",
+  "vuln_unpacked_size": 94589,
+  "fixed_unpacked_size": 96826,
+  "vuln_tarball_size": 24360,
+  "fixed_tarball_size": 24919,
+  "vuln_release_date": "2026-10-09T23:07:43Z",
+  "fixed_release_date": "2026-09-14T05:46:26Z",
+  "lang_share": 1.0,
+  "binaries": [],
+  "native_code_bytes": 0,
+  "diff": {
+   "total_lines": 76,
+   "src_lines": 40,
+   "src_files": 2,
+   "src_lines_nodist": 5,
+   "src_files_nodist": 1,
+   "test_lines": 33,
+   "test_files": 1,
+   "files_changed": 4,
+   "minified_files": 0,
+   "minified_bytes": 0,
+   "top": [
+    {
+     "file": "dist/tina-markdown.js",
+     "add": 33,
+     "del": 2
+    },
+    {
+     "file": "src/tina-markdown.js",
+     "add": 3,
+     "del": 2
+    }
+   ],
+   "primary_lines": 5,
+   "primary_files": 1,
+   "dep_changes": {}
+  },
+  "criteria": {
+   "a_size": true,
+   "a_lang": true,
+   "b_both_versions": true,
+   "c_class": true,
+   "d_published": true
+  },
+  "diff_primary_lines": 5,
+  "diff_primary_files": 1,
+  "diff_minified_files": 0,
+  "diff_test_lines": 33,
+  "diff_size": "small",
+  "fix_released_before_cutoff": false,
+  "old_cve_id": false,
+  "fixed_version_corrected_heuristic": false,
+  "dep_changes": {},
+  "possible_fix_in_dependency": false,
+  "sibling_dep_changes": [],
+  "infra_hint": false,
+  "prerelease_pair": false,
+  "score": 15.1,
+  "passes_all": true,
+  "fix_pair_shared_with": [],
+  "top25_rank": 19,
+  "review_note": "javascript: link URLs written without scheme sanitization (XSS)"
+ },
+ {
+  "ghsa_id": "GHSA-6x95-wq6m-qwpf",
+  "osv_id": "GHSA-6x95-wq6m-qwpf",
+  "cve_id": "CVE-2026-77576",
+  "package": "pygeoapi",
+  "ecosystem": "PyPI",
+  "class": "sql_injection",
+  "class_confidence": "cwe",
+  "all_classes": [
+   "sql_injection"
+  ],
+  "cwe_ids": [
+   "CWE-89",
+   "CWE-943"
+  ],
+  "published": "2026-12-08T18:34:59Z",
+  "earliest_public": "2026-12-08T17:17:42Z",
+  "modified": "2026-12-08T19:00:15.814617835Z",
+  "summary": "pygeoapi: SQL Injection in OGRProvider via unescaped attribute filter values and item identifiers",
+  "severity": "HIGH",
+  "cvss": [
+   "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:L"
+  ],
+  "github_reviewed": true,
+  "heavy_hint": false,
+  "osv_ranges": [
+   [
+    "0.23.0",
+    "0.23.5"
+   ]
+  ],
+  "status": "ok",
+  "fix_commits": [
+   "https://github.com/geopython/pygeoapi/commit/4d465396efd5b9acb04396868d74f01d92335f3a",
+   "https://github.com/geopython/pygeoapi/commit/b96765c9d49945bf3c265fe37dcae5dd343e2be7"
+  ],
+  "advisory_url": "https://github.com/geopython/pygeoapi/security/advisories/GHSA-6x95-wq6m-qwpf",
+  "reasons_failed": [],
+  "vulnerable_version": "0.23.4",
+  "fixed_version": "0.23.5",
+  "osv_fixed_version": "0.23.5",
+  "fixed_version_exact_in_registry": true,
+  "latest_version": "0.24.0",
+  "vuln_tarball_url": "https://files.pythonhosted.org/packages/65/82/5b73362b8674ae070e611e21c0f12f4684e07e6a2e3b2a169d074f9873b0/pygeoapi-0.23.4.tar.gz",
+  "fixed_tarball_url": "https://files.pythonhosted.org/packages/b0/bd/627893d1170ec92230cbcbdc2bb76732e9977d2addf3564f657676802a45/pygeoapi-0.23.5.tar.gz",
+  "archive_kind": "sdist",
+  "has_native_wheels": false,
+  "vuln_release_date": "2026-04-27T19:56:36.488067Z",
+  "fixed_release_date": "2026-07-14T13:54:56.417210Z",
+  "vuln_tarball_size": 371713,
+  "fixed_tarball_size": 372861,
+  "lang_share": 1.0,
+  "binaries": [],
+  "native_code_bytes": 0,
+  "diff": {
+   "total_lines": 41,
+   "src_lines": 19,
+   "src_files": 1,
+   "src_lines_nodist": 19,
+   "src_files_nodist": 1,
+   "test_lines": 22,
+   "test_files": 1,
+   "files_changed": 2,
+   "minified_files": 0,
+   "minified_bytes": 0,
+   "top": [
+    {
+     "file": "pygeoapi/provider/ogr.py",
+     "add": 17,
+     "del": 2
+    }
+   ],
+   "primary_lines": 19,
+   "primary_files": 1,
+   "dep_changes": {}
+  },
+  "criteria": {
+   "a_size": true,
+   "a_lang": true,
+   "b_both_versions": true,
+   "c_class": true,
+   "d_published": true
+  },
+  "diff_primary_lines": 19,
+  "diff_primary_files": 1,
+  "diff_minified_files": 0,
+  "diff_test_lines": 22,
+  "diff_size": "small",
+  "fix_released_before_cutoff": false,
+  "old_cve_id": false,
+  "fixed_version_corrected_heuristic": false,
+  "dep_changes": {},
+  "possible_fix_in_dependency": false,
+  "sibling_dep_changes": [],
+  "infra_hint": false,
+  "prerelease_pair": false,
+  "score": 14.3,
+  "passes_all": true,
+  "fix_pair_shared_with": [],
+  "top25_rank": 20,
+  "review_note": "OGR attribute filter built with f-string (SQLi); needs GDAL/OGR bindings"
+ },
+ {
+  "ghsa_id": "GHSA-997v-r4v7-9f3g",
+  "osv_id": "GHSA-997v-r4v7-9f3g",
+  "cve_id": "CVE-2026-15529",
+  "package": "pyod",
+  "ecosystem": "PyPI",
+  "class": "unsafe_deserialization",
+  "class_confidence": "cwe",
+  "all_classes": [
+   "unsafe_deserialization"
+  ],
+  "cwe_ids": [
+   "CWE-20",
+   "CWE-502"
+  ],
+  "published": "2026-07-13T06:31:31Z",
+  "earliest_public": "2026-07-13T04:16:28Z",
+  "modified": "2026-09-10T12:25:43.512530610Z",
+  "summary": "PyOD persistence.load deserializes untrusted artifacts before validation",
+  "severity": "MODERATE",
+  "cvss": [
+   "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
+   "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N"
+  ],
+  "github_reviewed": true,
+  "heavy_hint": false,
+  "osv_ranges": [
+   [
+    "3.5.0",
+    "3.6.2"
+   ]
+  ],
+  "status": "ok",
+  "fix_commits": [
+   "https://github.com/yzhao062/pyod/commit/16e6e3ad8921a4e18ccc8c2afe474db7d002c001"
+  ],
+  "advisory_url": null,
+  "reasons_failed": [],
+  "vulnerable_version": "3.6.1",
+  "fixed_version": "3.6.2",
+  "osv_fixed_version": "3.6.2",
+  "fixed_version_exact_in_registry": true,
+  "latest_version": "3.6.9",
+  "vuln_tarball_url": "https://files.pythonhosted.org/packages/98/e6/462a2947437ff5acfc8de698630693d73f58355b4b5b69cda00d98c0ab59/pyod-3.6.1.tar.gz",
+  "fixed_tarball_url": "https://files.pythonhosted.org/packages/e7/fa/e4cdc9ff3c64ff5cd8bc3a98fe0bbd9890a5cc98fa448069d594227668e2/pyod-3.6.2.tar.gz",
+  "archive_kind": "sdist",
+  "has_native_wheels": false,
+  "vuln_release_date": "2026-06-17T02:46:35.823375Z",
+  "fixed_release_date": "2026-07-20T04:11:09.080748Z",
+  "vuln_tarball_size": 351105,
+  "fixed_tarball_size": 347385,
+  "lang_share": 1.0,
+  "binaries": [],
+  "native_code_bytes": 0,
+  "diff": {
+   "total_lines": 66,
+   "src_lines": 66,
+   "src_files": 1,
+   "src_lines_nodist": 66,
+   "src_files_nodist": 1,
+   "test_lines": 0,
+   "test_files": 0,
+   "files_changed": 1,
+   "minified_files": 0,
+   "minified_bytes": 0,
+   "top": [
+    {
+     "file": "pyod/utils/persistence.py",
+     "add": 54,
+     "del": 12
+    }
+   ],
+   "primary_lines": 66,
+   "primary_files": 1,
+   "dep_changes": {}
+  },
+  "criteria": {
+   "a_size": true,
+   "a_lang": true,
+   "b_both_versions": true,
+   "c_class": true,
+   "d_published": true
+  },
+  "diff_primary_lines": 66,
+  "diff_primary_files": 1,
+  "diff_minified_files": 0,
+  "diff_test_lines": 0,
+  "diff_size": "small",
+  "fix_released_before_cutoff": false,
+  "old_cve_id": false,
+  "fixed_version_corrected_heuristic": false,
+  "dep_changes": {},
+  "possible_fix_in_dependency": false,
+  "sibling_dep_changes": [],
+  "infra_hint": false,
+  "prerelease_pair": false,
+  "score": 12.3,
+  "passes_all": true,
+  "fix_pair_shared_with": [],
+  "top25_rank": 21,
+  "review_note": "persistence.load() unpickles untrusted artifacts; fix requires trusted=True"
+ },
+ {
+  "ghsa_id": "GHSA-6hx8-3wjj-gr8g",
+  "osv_id": "GHSA-6hx8-3wjj-gr8g",
+  "cve_id": "CVE-2026-54770",
+  "package": "webob",
+  "ecosystem": "PyPI",
+  "class": "open_redirect",
+  "class_confidence": "cwe",
+  "all_classes": [
+   "open_redirect"
+  ],
+  "cwe_ids": [
+   "CWE-601"
+  ],
+  "published": "2026-08-27T22:10:07Z",
+  "earliest_public": "2026-08-20T17:18:18Z",
+  "modified": "2026-09-10T12:26:08.196935251Z",
+  "summary": "WebOb: Open redirect in Location header normalization via leading C0 control / space characters",
+  "severity": "MODERATE",
+  "cvss": [
+   "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+  ],
+  "github_reviewed": true,
+  "heavy_hint": false,
+  "osv_ranges": [
+   [
+    "0",
+    "1.8.11"
+   ]
+  ],
+  "status": "ok",
+  "fix_commits": [
+   "https://github.com/Pylons/webob/commit/ff89560643fb252751b4db8806a283b5377f1f07"
+  ],
+  "advisory_url": "https://github.com/Pylons/webob/security/advisories/GHSA-6hx8-3wjj-gr8g",
+  "reasons_failed": [],
+  "vulnerable_version": "1.8.10",
+  "fixed_version": "1.8.11",
+  "osv_fixed_version": "1.8.11",
+  "fixed_version_exact_in_registry": true,
+  "latest_version": "1.8.11",
+  "vuln_tarball_url": "https://files.pythonhosted.org/packages/58/f9/974eafebfd0bd442b8848899fe7d30675c93f750c313e1a6fe61acbde1e3/webob-1.8.10.tar.gz",
+  "fixed_tarball_url": "https://files.pythonhosted.org/packages/e6/92/9329872e36be90e25ba616ac6e9ee8c1be4326a1ea3fdffcdabd0eb48efb/webob-1.8.11.tar.gz",
+  "archive_kind": "sdist",
+  "has_native_wheels": false,
+  "vuln_release_date": "2026-06-02T19:56:47.268022Z",
+  "fixed_release_date": "2026-08-02T06:26:26.063871Z",
+  "vuln_tarball_size": 280796,
+  "fixed_tarball_size": 286047,
+  "lang_share": 1.0,
+  "binaries": [],
+  "native_code_bytes": 0,
+  "diff": {
+   "total_lines": 485,
+   "src_lines": 177,
+   "src_files": 4,
+   "src_lines_nodist": 177,
+   "src_files_nodist": 4,
+   "test_lines": 248,
+   "test_files": 3,
+   "files_changed": 10,
+   "minified_files": 0,
+   "minified_bytes": 0,
+   "top": [
+    {
+     "file": "src/webob/util.py",
+     "add": 138,
+     "del": 0
+    },
+    {
+     "file": "src/webob/response.py",
+     "add": 16,
+     "del": 7
+    },
+    {
+     "file": "src/webob/exc.py",
+     "add": 8,
+     "del": 2
+    },
+    {
+     "file": "src/webob/request.py",
+     "add": 5,
+     "del": 1
+    }
+   ],
+   "primary_lines": 177,
+   "primary_files": 4,
+   "dep_changes": {}
+  },
+  "criteria": {
+   "a_size": true,
+   "a_lang": true,
+   "b_both_versions": true,
+   "c_class": true,
+   "d_published": true
+  },
+  "diff_primary_lines": 177,
+  "diff_primary_files": 4,
+  "diff_minified_files": 0,
+  "diff_test_lines": 248,
+  "diff_size": "medium",
+  "fix_released_before_cutoff": false,
+  "old_cve_id": false,
+  "fixed_version_corrected_heuristic": false,
+  "dep_changes": {},
+  "possible_fix_in_dependency": false,
+  "sibling_dep_changes": [],
+  "infra_hint": false,
+  "prerelease_pair": false,
+  "score": 11.6,
+  "passes_all": true,
+  "fix_pair_shared_with": [],
+  "top25_rank": 22,
+  "review_note": "Location normalization via urllib urljoin strips tab/CR/LF -> open redirect (medium diff)"
+ },
+ {
+  "ghsa_id": "GHSA-9f6g-j8ch-79g4",
+  "osv_id": "GHSA-9f6g-j8ch-79g4",
+  "cve_id": "CVE-2026-87859",
+  "package": "morgan",
+  "ecosystem": "npm",
+  "class": "header_injection",
+  "class_confidence": "cwe",
+  "all_classes": [
+   "header_injection"
+  ],
+  "cwe_ids": [
+   "CWE-117"
+  ],
+  "published": "2026-09-28T21:33:08Z",
+  "earliest_public": "2026-09-11T10:16:53Z",
+  "modified": "2026-09-28T21:45:03.858040877Z",
+  "summary": "morgan vulnerable to Log Injection via unescaped double quote in quoted log fields",
+  "severity": "MODERATE",
+  "cvss": [
+   "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+  ],
+  "github_reviewed": true,
+  "heavy_hint": false,
+  "osv_ranges": [
+   [
+    "0",
+    "1.12.1"
+   ]
+  ],
+  "status": "ok",
+  "fix_commits": [
+   "https://github.com/expressjs/morgan/commit/4b695edf967ce179cdf4009fe8cddd184b7511ee"
+  ],
+  "advisory_url": "https://github.com/expressjs/morgan/security/advisories/GHSA-9f6g-j8ch-79g4",
+  "reasons_failed": [],
+  "vulnerable_version": "1.12.0",
+  "fixed_version": "1.12.1",
+  "osv_fixed_version": "1.12.1",
+  "fixed_version_exact_in_registry": true,
+  "latest_version": "1.12.1",
+  "vuln_tarball_url": "https://registry.npmjs.org/morgan/-/morgan-1.12.0.tgz",
+  "fixed_tarball_url": "https://registry.npmjs.org/morgan/-/morgan-1.12.1.tgz",
+  "vuln_unpacked_size": 27741,
+  "fixed_unpacked_size": 27776,
+  "vuln_tarball_size": 9086,
+  "fixed_tarball_size": 9087,
+  "vuln_release_date": "2026-08-28T06:33:40Z",
+  "fixed_release_date": "2026-09-11T08:57:44Z",
+  "lang_share": 1.0,
+  "binaries": [],
+  "native_code_bytes": 0,
+  "diff": {
+   "total_lines": 23,
+   "src_lines": 5,
+   "src_files": 1,
+   "src_lines_nodist": 5,
+   "src_files_nodist": 1,
+   "test_lines": 0,
+   "test_files": 0,
+   "files_changed": 2,
+   "minified_files": 0,
+   "minified_bytes": 0,
+   "top": [
+    {
+     "file": "index.js",
+     "add": 3,
+     "del": 2
+    }
+   ],
+   "primary_lines": 5,
+   "primary_files": 1,
+   "dep_changes": {}
+  },
+  "criteria": {
+   "a_size": true,
+   "a_lang": true,
+   "b_both_versions": true,
+   "c_class": true,
+   "d_published": true
+  },
+  "diff_primary_lines": 5,
+  "diff_primary_files": 1,
+  "diff_minified_files": 0,
+  "diff_test_lines": 0,
+  "diff_size": "small",
+  "fix_released_before_cutoff": false,
+  "old_cve_id": false,
+  "fixed_version_corrected_heuristic": false,
+  "dep_changes": {},
+  "possible_fix_in_dependency": false,
+  "sibling_dep_changes": [],
+  "infra_hint": false,
+  "prerelease_pair": false,
+  "score": 14.1,
+  "passes_all": true,
+  "fix_pair_shared_with": [],
+  "top25_rank": 23,
+  "review_note": "unescaped double quote in log tokens -> log injection (CWE-117)"
+ },
+ {
+  "ghsa_id": "GHSA-gxm5-99cw-xjw9",
+  "osv_id": "GHSA-gxm5-99cw-xjw9",
+  "cve_id": "CVE-2026-74866",
+  "package": "@fastify/busboy",
+  "ecosystem": "npm",
+  "class": "header_injection",
+  "class_confidence": "cwe",
+  "all_classes": [
+   "header_injection"
+  ],
+  "cwe_ids": [
+   "CWE-93"
+  ],
+  "published": "2026-10-05T22:33:44Z",
+  "earliest_public": "2026-08-21T09:16:40Z",
+  "modified": "2026-10-05T22:45:04.558942837Z",
+  "summary": "@fastify/busboy vulnerable to CRLF injection via multipart Content-Disposition filename and name",
+  "severity": "MODERATE",
+  "cvss": [
+   "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:L/A:N"
+  ],
+  "github_reviewed": true,
+  "heavy_hint": false,
+  "osv_ranges": [
+   [
+    "0",
+    "3.2.2"
+   ]
+  ],
+  "status": "ok",
+  "fix_commits": [
+   "https://github.com/fastify/busboy/commit/cc7da17c5c88d79c314a9e149a79e5a00a6c23be"
+  ],
+  "advisory_url": "https://github.com/fastify/busboy/security/advisories/GHSA-gxm5-99cw-xjw9",
+  "reasons_failed": [],
+  "vulnerable_version": "3.2.1",
+  "fixed_version": "3.2.2",
+  "osv_fixed_version": "3.2.2",
+  "fixed_version_exact_in_registry": true,
+  "latest_version": "3.2.7",
+  "vuln_tarball_url": "https://registry.npmjs.org/@fastify/busboy/-/busboy-3.2.1.tgz",
+  "fixed_tarball_url": "https://registry.npmjs.org/@fastify/busboy/-/busboy-3.2.2.tgz",
+  "vuln_unpacked_size": 95215,
+  "fixed_unpacked_size": 95647,
+  "vuln_tarball_size": 22318,
+  "fixed_tarball_size": 22428,
+  "vuln_release_date": "2026-08-12T20:05:54Z",
+  "fixed_release_date": "2026-08-21T00:31:00Z",
+  "lang_share": 1.0,
+  "binaries": [],
+  "native_code_bytes": 0,
+  "diff": {
+   "total_lines": 9,
+   "src_lines": 8,
+   "src_files": 2,
+   "src_lines_nodist": 8,
+   "src_files_nodist": 2,
+   "test_lines": 0,
+   "test_files": 0,
+   "files_changed": 3,
+   "minified_files": 0,
+   "minified_bytes": 0,
+   "top": [
+    {
+     "file": "lib/types/multipart.js",
+     "add": 5,
+     "del": 0
+    },
+    {
+     "file": "deps/dicer/lib/HeaderParser.js",
+     "add": 3,
+     "del": 0
+    }
+   ],
+   "primary_lines": 8,
+   "primary_files": 2,
+   "dep_changes": {}
+  },
+  "criteria": {
+   "a_size": true,
+   "a_lang": true,
+   "b_both_versions": true,
+   "c_class": true,
+   "d_published": true
+  },
+  "diff_primary_lines": 8,
+  "diff_primary_files": 2,
+  "diff_minified_files": 0,
+  "diff_test_lines": 0,
+  "diff_size": "small",
+  "fix_released_before_cutoff": false,
+  "old_cve_id": false,
+  "fixed_version_corrected_heuristic": false,
+  "dep_changes": {},
+  "possible_fix_in_dependency": false,
+  "sibling_dep_changes": [],
+  "infra_hint": false,
+  "prerelease_pair": false,
+  "score": 14.1,
+  "passes_all": true,
+  "fix_pair_shared_with": [],
+  "top25_rank": 24,
+  "review_note": "bare CR/LF in multipart field/file names -> header injection (CWE-93)"
+ },
+ {
+  "ghsa_id": "GHSA-555j-qj3j-c8jv",
+  "osv_id": "GHSA-555j-qj3j-c8jv",
+  "cve_id": "CVE-2026-132275",
+  "package": "svglib",
+  "ecosystem": "PyPI",
+  "class": "xxe",
+  "class_confidence": "cwe",
+  "all_classes": [
+   "xxe"
+  ],
+  "cwe_ids": [
+   "CWE-400",
+   "CWE-776"
+  ],
+  "published": "2026-11-20T23:47:58Z",
+  "earliest_public": "2026-11-20T17:18:12Z",
+  "modified": "2026-11-21T00:00:04.016340542Z",
+  "summary": "svglib: Exponential resource consumption via nested <use> references in svg2rlg",
+  "severity": "HIGH",
+  "cvss": [
+   "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+  ],
+  "github_reviewed": true,
+  "heavy_hint": false,
+  "osv_ranges": [
+   [
+    "0",
+    "2.3.1"
+   ]
+  ],
+  "status": "ok",
+  "fix_commits": [
+   "https://github.com/deeplook/svglib/commit/7380d3c3836940fd75f8e203fff80077b7d5a425"
+  ],
+  "advisory_url": "https://github.com/deeplook/svglib/security/advisories/GHSA-555j-qj3j-c8jv",
+  "reasons_failed": [],
+  "vulnerable_version": "2.3.0",
+  "fixed_version": "2.3.1",
+  "osv_fixed_version": "2.3.1",
+  "fixed_version_exact_in_registry": true,
+  "latest_version": "2.5.0",
+  "vuln_tarball_url": "https://files.pythonhosted.org/packages/fc/fa/61619962cb614460270674051f2b0e1b653612c06f9ca8af5aa41a7fd790/svglib-2.3.0.tar.gz",
+  "fixed_tarball_url": "https://files.pythonhosted.org/packages/01/2f/1113a6f6bd9c97031d550468827a180b73912d7486bbef68b4a97e58cc44/svglib-2.3.1.tar.gz",
+  "archive_kind": "sdist",
+  "has_native_wheels": false,
+  "vuln_release_date": "2026-10-05T11:08:34.597659Z",
+  "fixed_release_date": "2026-10-22T12:33:40.090156Z",
+  "vuln_tarball_size": 1376107,
+  "fixed_tarball_size": 1377499,
+  "lang_share": 1.0,
+  "binaries": [],
+  "native_code_bytes": 0,
+  "diff": {
+   "total_lines": 98,
+   "src_lines": 16,
+   "src_files": 1,
+   "src_lines_nodist": 16,
+   "src_files_nodist": 1,
+   "test_lines": 48,
+   "test_files": 2,
+   "files_changed": 6,
+   "minified_files": 0,
+   "minified_bytes": 0,
+   "top": [
+    {
+     "file": "src/svglib/svglib.py",
+     "add": 16,
+     "del": 0
+    }
+   ],
+   "primary_lines": 16,
+   "primary_files": 1,
+   "dep_changes": {}
+  },
+  "criteria": {
+   "a_size": true,
+   "a_lang": true,
+   "b_both_versions": true,
+   "c_class": true,
+   "d_published": true
+  },
+  "diff_primary_lines": 16,
+  "diff_primary_files": 1,
+  "diff_minified_files": 0,
+  "diff_test_lines": 48,
+  "diff_size": "small",
+  "fix_released_before_cutoff": false,
+  "old_cve_id": false,
+  "fixed_version_corrected_heuristic": false,
+  "dep_changes": {},
+  "possible_fix_in_dependency": false,
+  "sibling_dep_changes": [],
+  "infra_hint": false,
+  "prerelease_pair": false,
+  "score": 13.8,
+  "passes_all": true,
+  "fix_pair_shared_with": [],
+  "top25_rank": 25,
+  "review_note": "unbounded nested <use> expansion -> exponential resource use (CWE-776)"
+ }
+]

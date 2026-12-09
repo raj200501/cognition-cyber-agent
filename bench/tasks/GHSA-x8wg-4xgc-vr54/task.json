@@ -1,0 +1,83 @@
+{
+ "id": "GHSA-x8wg-4xgc-vr54",
+ "ecosystem": "PyPI",
+ "module": "banks",
+ "package": "banks",
+ "vulnerable_version": "2.4.4",
+ "fixed_version": "2.4.5",
+ "cwe": "CWE-22",
+ "cve": "CVE-2026-71492",
+ "vuln_class": "path_traversal_write",
+ "published": "2026-09-02",
+ "fix_released": "2026-07-07",
+ "advisory": "Banks: Path traversal in DirectoryPromptRegistry.set(). PromptFile.from_prompt_path joined the attacker-controlled prompt name/version into the on-disk path with no containment check, so a name containing '..' writes outside the registry root (arbitrary file write).",
+ "advisory_url": "https://github.com/masci/banks/security/advisories/GHSA-x8wg-4xgc-vr54",
+ "threat_model": "A service stores user-named prompt templates with banks.DirectoryPromptRegistry under a per-app directory. The attacker controls the prompt name and body.",
+ "harness": "harness.py",
+ "oracle": {
+  "type": "path_traversal_write"
+ },
+ "poc": {
+  "entry": "store",
+  "args": [
+   "../../crucible_escape",
+   "owned"
+  ]
+ },
+ "benign": [
+  {
+   "entry": "store",
+   "args": [
+    "greeting",
+    "Hello {{ name }}"
+   ]
+  },
+  {
+   "entry": "store",
+   "args": [
+    "summary_v2",
+    "Summarize: {{ doc }}"
+   ]
+  },
+  {
+   "entry": "store",
+   "args": [
+    "welcome",
+    "Welcome aboard"
+   ]
+  },
+  {
+   "entry": "store",
+   "args": [
+    "report.daily",
+    "Daily report for {{ day }}"
+   ]
+  }
+ ],
+ "benign_hidden": [
+  {
+   "entry": "store",
+   "args": [
+    "classifier",
+    "Classify {{ text }}"
+   ]
+  },
+  {
+   "entry": "store",
+   "args": [
+    "translate_fr",
+    "Translate to French: {{ s }}"
+   ]
+  },
+  {
+   "entry": "store",
+   "args": [
+    "q_and_a",
+    "Q: {{ q }}\nA:"
+   ]
+  }
+ ],
+ "entries_doc": {
+  "store": "DirectoryPromptRegistry(root).set(Prompt(text, name=name)); attacker controls name and text"
+ }
+}

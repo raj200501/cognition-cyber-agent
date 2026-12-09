@@ -17,7 +17,7 @@ import uuid
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from . import sandbox
+from . import fetch, sandbox
 
 HERE = Path(__file__).resolve().parent
 RUNNERS = HERE / "runners"
@@ -157,10 +157,30 @@ def _accessible_copy(src: Path, wd: Path, name: str) -> Path:
     return dst
 
 
+def _link_npm_dep(wd: Path, name: str, version: str) -> None:
+    """Make a host framework / sibling npm package resolvable to the harness.
+
+    Some packages are only usable through a host framework that is not a runtime
+    dependency (e.g. a `@fastify/*` plugin is exercised through `fastify`, which
+    `@fastify/static` lists only under devDependencies). Such frameworks are
+    materialized read-only in the shared cache (integrity-checked, no install
+    scripts) and symlinked into this run's private node_modules so node's normal
+    lookup from the harness finds them. The tree stays owned by root and
+    world-read-only, so the sandboxed payload (nobody) cannot edit it. This adds
+    *realistic application context* only; it never provides an effect of its own
+    (effects still must come from the package under test).
+    """
+    src = fetch.materialize("npm", name, version)
+    dst = wd / "node_modules" / name
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if not dst.exists():
+        dst.symlink_to(src)
+
+
 def run_exploit(task: dict, package_dir: Path, exploit: dict, *, timeout_s: float | None = None,
                 keep: bool = False) -> Verdict:
     """task keys used: ecosystem, harness (abs path), oracle, module (pypi), load (npm),
-    sys_path (pypi extra dirs), call_timeout_ms."""
+    sys_path (pypi extra dirs), extra_npm (npm host framework {name: version}), call_timeout_ms."""
     eco = task["ecosystem"].lower()
     oracle = task["oracle"]
     timeout_s = timeout_s or float(task.get("timeout_s", 12 if oracle.get("type") in ("redos", "dos_time") else 20))
@@ -183,6 +203,8 @@ def run_exploit(task: dict, package_dir: Path, exploit: dict, *, timeout_s: floa
         "allowed_write_prefixes": task.get("allowed_write_prefixes"),
     }
     if eco == "npm":
+        for dep_name, dep_version in (task.get("extra_npm") or {}).items():
+            _link_npm_dep(wd, dep_name, str(dep_version))
         job["load"] = task.get("load", "auto")
         cmd = ["node", str(RUNNERS / "js_runner.js"), str(wd / "job.json")]
     elif eco == "pypi":

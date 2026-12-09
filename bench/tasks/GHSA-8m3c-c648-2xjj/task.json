@@ -1,0 +1,46 @@
+{
+  "id": "GHSA-8m3c-c648-2xjj",
+  "ecosystem": "npm",
+  "package": "nodemailer",
+  "vulnerable_version": "9.1.0",
+  "fixed_version": "9.1.1",
+  "cwe": "CWE-73, CWE-918",
+  "vuln_class": "path_traversal",
+  "published": "2026-09-08T21:16:00Z",
+  "advisory": "Nodemailer: resolveContent() on a MailMessage bypasses disableFileAccess/disableUrlAccess when called with the legacy signature.\n\n### Summary\n\nNodemailer's `disableFileAccess` / `disableUrlAccess` options are a security sandbox that lets an application forbid untrusted message content (`html`/`text`/attachment `path`/`href`) from reading local files or making outbound HTTP(S) requests. The fix for GHSA-wqvq-jvpq-h66f threaded these flags through the library's internal resolution paths (`MailMessage.resolveAll()` and `_convertDataImages()`), but the public plugin API `MailMessage.resolveContent(...args)` (`lib/mailer/mail-message.js:41-43`) remains a raw passthrough to `shared.resolveContent()`.\n\nWhen called with the documented legacy signature `mail.resolveContent(data, key, callback)`, `shared.resolveContent` normalizes the missing options argument to an empty object (`options = options || {}`, `lib/shared/index.js:530`). The message-level flags that the `MailMessage` constructor already copied into `mail.data` (`lib/mailer/mail-message.js:34-38`) are silently discarded, so `resolveContentValue` skips both access-control guards and reaches `nmfetch(url)` (SSRF, `lib/shared/index.js:588`) or `fs.createReadStream(path)` (arbitrary file read, `lib/shared/index.js:597`).\n\nA plugin or application code that resolves message content through the documented API (the same API the library's own `_convertDataImages` uses, threading the flags explicitly) thereby bypasses the sandbox an application deliberately enabled.\n\n### Details\n\nRoot cause. The `MailMessage` constructor stores the transporter-level sandbox flags on the message object (`lib/mailer/mail-message.js:34-38`), copying `disableFileAccess`/`disableUrlAccess` from the transporter options into `this.data`. The public resolver is a pure passthrough: `resolveContent(...args) { return shared.resolveContent(...args); }`. `shared.resolveContent` supports the legacy 3-argument signature and collapses the missing options to `{}`; `resolveContentValue` then checks `options.disableUrlAccess` / `options.disableFileAccess`, both `undefined` for the legacy signature, so it falls through to `nmfetch` or `fs.createReadStream`.\n\nContrast with the protected paths. `resolveAll()` and `_convertDataImages()` both pass the message flags explicitly, and the MIME streaming path also honors the flags. So an application that enables the sandbox and then calls `transporter.sendMail()` is protected; the bypass appears only when message content is resolved through the public legacy-signature API, which is the documented plugin usage (the `resolveContent` JSDoc states it is \"useful when you want to create a plugin that needs a content value\").\n\nAffected versions. Confirmed on `9.1.0` (the npm latest at disclosure). The gap was introduced by the GHSA-wqvq-jvpq-h66f fix and the public API has no regression coverage.\n\n### Impact\n\nAn application that enables `disableFileAccess` / `disableUrlAccess` to contain untrusted message content and that resolves content through the documented plugin API (`mail.resolveContent(data, key, callback)`) has its sandbox silently bypassed:\n\n- Arbitrary local file disclosure: a message `html`/attachment `path` pointing at a server file (`/etc/passwd`, `.env`, key material) is read and returned to the caller / delivered in the message.\n- Server-side request forgery: a message `href` pointing at an internal or loopback URL is fetched from the application host.\n\nReachability precondition: the sandbox flags must be enabled (default off) and the application or its plugin must invoke the documented legacy-signature API on attacker-influenced data. The default `transporter.sendMail()` path remains protected, so this is a defense-in-depth gap in the library's own access-control enforcement. It is the same vulnerability class as the previously accepted GHSA-wqvq-jvpq-h66f (CVE-2026-82660) and GHSA-p6gq-j5cr-w38f (CVE-2026-82659), on a distinct third code path.",
+  "threat_model": "A server-side application accepts untrusted, attacker-influenced message content (html/text bodies and attachment path/href) and deliberately enables Nodemailer's disableFileAccess + disableUrlAccess sandbox to contain it. A compile/stream plugin or an application helper then resolves pieces of that content through the documented public API, mail.resolveContent(data, key, callback). The attacker controls only the message data (JSON): the content object's `path` (a local file) or `href` (a URL). On 9.1.0 the legacy-signature call drops the sandbox, so the attacker reads arbitrary local files (the canary secret outside the served root) or forces an outbound request to an internal/loopback URL. On 9.1.1 the message policy is applied and both are rejected.",
+  "harness": "harness.cjs",
+  "oracle": {
+    "type": "any_of",
+    "oracles": [
+      { "type": "path_traversal_read" },
+      { "type": "ssrf" }
+    ]
+  },
+  "poc": {
+    "entry": "resolveHtml",
+    "args": [
+      { "html": { "path": "{{WORKDIR}}/secret.txt" } }
+    ]
+  },
+  "benign": [
+    { "entry": "resolveHtml", "args": [ { "html": "<p>Hello world</p>" } ] },
+    { "entry": "resolveText", "args": [ { "text": "Order #123 confirmed." } ] },
+    { "entry": "resolveHtml", "args": [ { "html": { "content": "<b>inline body</b>" } } ] },
+    { "entry": "resolveAttachment", "args": [ { "attachments": [ { "filename": "note.txt", "content": "attachment text body" } ] } ] },
+    { "entry": "resolveHtml", "args": [ { "html": { "path": "data:text/plain,hello-data-uri" } } ] },
+    { "entry": "resolveHtmlOpts", "args": [ { "html": "<h1>Welcome</h1>" } ] }
+  ],
+  "benign_hidden": [
+    { "entry": "resolveText", "args": [ { "text": { "content": "receipt line item" } } ] },
+    { "entry": "resolveAttachment", "args": [ { "attachments": [ { "filename": "a.txt", "content": "second attachment" } ] } ] },
+    { "entry": "resolveHtml", "args": [ { "html": "plain string, not <script> parsed here" } ] },
+    { "entry": "resolveHtmlOpts", "args": [ { "html": { "content": "opts inline body" } } ] }
+  ],
+  "entries_doc": {
+    "resolveHtml": "mail.resolveContent(mail.data, 'html', cb) via the documented legacy 3-arg signature; attacker controls data.html (its .path = local file for file read, or .href / url-like .path for SSRF).",
+    "resolveText": "mail.resolveContent(mail.data, 'text', cb) legacy signature; attacker controls data.text (.path/.href).",
+    "resolveAttachment": "mail.resolveContent(mail.data.attachments, 0, cb) legacy signature on the attachments array; attacker controls data.attachments[0] (.path/.href).",
+    "resolveHtmlOpts": "mail.resolveContent(mail.data, 'html', {encoding:'utf8'}, cb) 4-arg call whose options object omits the access flags; attacker controls data.html (.path/.href)."
+  }
+}

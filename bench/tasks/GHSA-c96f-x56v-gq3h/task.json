@@ -1,0 +1,116 @@
+{
+ "id": "GHSA-c96f-x56v-gq3h",
+ "ecosystem": "npm",
+ "package": "find-my-way",
+ "vulnerable_version": "9.6.0",
+ "fixed_version": "9.7.0",
+ "cwe": "CWE-1321",
+ "vuln_class": "prototype_pollution",
+ "published": "2026-07-23T19:33:15Z",
+ "advisory": "find-my-way: DDoS with HTTP2\n\n### Impact\nRemotely triggerable DoS in find-my-way when it is used with Node's HTTP/2 server.\n\nThe short version is that `lookup()` passes `req.method` into `find()`, and `find()` indexes `this.trees[method]`. Since `this.trees` is a normal object, HTTP/2 method values like constructor, `toString`, or `__proto__` can resolve inherited object properties instead of returning undefined. The code then treats that value like a router node and crashes when it reaches `currentNode.prefix.length`.\n\n### Patches\n\nUpgrade to v9.7.0.\n\n### Workarounds\n\nDo not use find-my-way with HTTP/2 servers, or validate that the http method is valid beforehand.",
+ "threat_model": "A Node app uses find-my-way as the request handler of an HTTP/2 server (`server.on('request', (req, res) => router.lookup(req, res))`, the canonical README setup). A remote, unauthenticated attacker controls only the request line -- the HTTP/2 `:method` pseudo-header (an arbitrary token over HTTP/2, unlike HTTP/1 where Node rejects unknown methods) and the `:path`. By sending a method that names an Object.prototype member (e.g. `constructor`, `toString`, `__proto__`), the attacker makes `find()` index an inherited value out of the plain-object route table, bypass the undefined guard, and throw while reading `node.prefix.length`. The throw escapes the server's request handler uncaught and crashes the whole Node process -- a one-request remote denial of service.",
+ "harness": "harness.cjs",
+ "oracle": {
+  "type": "crash"
+ },
+ "poc": {
+  "entry": "lookup",
+  "args": [
+   "constructor",
+   "/"
+  ]
+ },
+ "benign": [
+  {
+   "entry": "lookup",
+   "args": [
+    "GET",
+    "/"
+   ]
+  },
+  {
+   "entry": "lookup",
+   "args": [
+    "GET",
+    "/users/42"
+   ]
+  },
+  {
+   "entry": "lookup",
+   "args": [
+    "POST",
+    "/users"
+   ]
+  },
+  {
+   "entry": "lookup",
+   "args": [
+    "GET",
+    "/nope"
+   ]
+  },
+  {
+   "entry": "lookup",
+   "args": [
+    "DELETE",
+    "/"
+   ]
+  },
+  {
+   "entry": "find",
+   "args": [
+    "GET",
+    "/users/7"
+   ]
+  }
+ ],
+ "benign_hidden": [
+  {
+   "entry": "lookup",
+   "args": [
+    "GET",
+    "/files/a/b/c"
+   ]
+  },
+  {
+   "entry": "lookup",
+   "args": [
+    "OPTIONS",
+    "/"
+   ]
+  },
+  {
+   "entry": "lookupHttp1",
+   "args": [
+    "GET",
+    "/"
+   ]
+  },
+  {
+   "entry": "lookupHttp1",
+   "args": [
+    "POST",
+    "/users"
+   ]
+  },
+  {
+   "entry": "find",
+   "args": [
+    "GET",
+    "/nope"
+   ]
+  },
+  {
+   "entry": "find",
+   "args": [
+    "GET",
+    "/"
+   ]
+  }
+ ],
+ "entries_doc": {
+  "lookup": "router.lookup(req, res) as an HTTP/2 server request handler; args are the attacker-controlled HTTP method and path (req.method, req.url). Primary vulnerable entry: a method naming an Object.prototype member crashes find() and the uncaught throw kills the server process.",
+  "lookupHttp1": "router.lookup(req, res) as an HTTP/1 server request handler; args are the attacker-controlled method and path. Node's HTTP/1 parser rejects unknown method tokens, so the polluting values never reach the handler (sibling, not independently exploitable).",
+  "find": "router.find(method, path) called directly; args are the attacker-controlled method and path. Returns {found, params}. Exercises the same root cause as a plain function call (a direct throw here is catchable; the DoS arises specifically from the uncaught throw in the server dispatch path)."
+ }
+}

@@ -1,0 +1,205 @@
+{
+ "id": "GHSA-wmpw-j6qv-mw88",
+ "ecosystem": "npm",
+ "package": "@quasar/icongenie",
+ "vulnerable_version": "6.1.0",
+ "fixed_version": "6.1.1",
+ "cwe": "CWE-22",
+ "vuln_class": "path_traversal",
+ "published": "2026-10-07T16:14:14Z",
+ "advisory": "Quasar Framework: Path Traversal / Arbitrary File Write via crafted Icon Genie profile\n\n## Vulnerability Details\n\n**File**: `icongenie/lib/utils/get-assets-files.js` (line 35, `absoluteName: join(appDir, asset.folder, asset.name)`)\n**Validation gap**: `icongenie/lib/utils/validate-profile-object.js` (`assetsSchema`) — `folder`/`name` only checked with `Joi.string().required().min(1)`, no restriction on `..` sequences or absolute paths\n**Entry point**: `icongenie/lib/runner/generate.js` (`generate(argv)`) — `profile.assets = userProfile.assets`, loaded verbatim from a user-supplied JSON file via `--profile <file>`\n\n### Root Cause\n`icongenie generate --profile <file>` loads a JSON \"profile\" describing icon/splashscreen assets to generate, where each asset entry has a `folder`/`name` describing where the generated file should be written relative to the Quasar project directory (`appDir`). `getAssetsFiles()` builds the write target with `join(appDir, asset.folder, asset.name)`. Node's `path.join` normalizes `..` segments arithmetically and does not clamp the result to stay inside `appDir`. The only validation before this (`validateProfileObject` → Joi `assetsSchema`) checks that `folder`/`name` are non-empty strings, with no `..` rejection and no containment check against `appDir`.\n\nA profile setting `folder: \"../../../../../../tmp/pwned-by-icongenie\"` sails through validation unmodified, and the generator writes attacker-influenced icon/splashscreen content to that path via a direct `writeFile`/`sharp().toFile()` call.\n\n### Attack Scenario\n1. Attacker publishes a \"ready-made Icon Genie profile\" (gist, starter-kit repo, support forum attachment) that looks like a normal icon-generation config but includes an asset entry with a traversal `folder`.\n2. A developer working on a Quasar project runs `icongenie generate --profile malicious-profile.json` (a normal, documented workflow) inside their project.\n3. `getAssetsFiles()` resolves the write target outside the project directory; the generator writes attacker-controlled content to that path — e.g. planting/overwriting shell startup files, cron entries, or CI/build scripts.\n\n### Impact\n- **Type**: CWE-22 Path Traversal / Arbitrary File Write\n- **Auth required**: No network auth — local CLI trust; requires the developer to run icongenie against a profile they didn't fully author/audit themselves\n- **Consequence**: Arbitrary file write/overwrite at any path the running user can write to, scoped by the number of `..` segments — can lead to persistence (cron/shell rc file) or supply-chain-style code execution if the written file is later executed/sourced.\n\n### Vulnerable Code (`icongenie/lib/utils/get-assets-files.js`)\n```js\nexport function getAssetsFiles(assets) {\n  ...\n  return list.map(({ tag, ...asset }) => {\n    const file = {\n      ...asset,\n      relativeName: join(asset.folder, asset.name),\n      absoluteName: join(appDir, asset.folder, asset.name)   // no containment check\n    }\n    ...\n  })\n}\n```",
+ "harness": "harness.cjs",
+ "call_timeout_ms": 15000,
+ "timeout_s": 45,
+ "oracle": {
+  "type": "path_traversal_write"
+ },
+ "poc": {
+  "entry": "generate",
+  "args": [
+   [
+    {
+     "generator": "png",
+     "name": "pwned-by-icongenie.png",
+     "folder": "../../..",
+     "sizes": [
+      64
+     ]
+    }
+   ]
+  ]
+ },
+ "benign": [
+  {
+   "entry": "generate",
+   "args": [
+    [
+     {
+      "generator": "png",
+      "name": "favicon-{size}x{size}.png",
+      "folder": "icons",
+      "sizes": [
+       64
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "entry": "generate",
+   "args": [
+    [
+     {
+      "generator": "png",
+      "name": "icon-{size}.png",
+      "folder": "public/icons",
+      "sizes": [
+       32
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "entry": "generate",
+   "args": [
+    [
+     {
+      "generator": "svg",
+      "name": "safari-pinned-tab.svg",
+      "folder": "public"
+     }
+    ]
+   ]
+  },
+  {
+   "entry": "generate",
+   "args": [
+    [
+     {
+      "generator": "png",
+      "name": "app-icon.png",
+      "folder": "assets/icons",
+      "sizes": [
+       48
+      ],
+      "background": true
+     }
+    ]
+   ]
+  },
+  {
+   "entry": "generate",
+   "args": [
+    [
+     {
+      "generator": "png",
+      "name": "logo-{size}.png",
+      "folder": "icons",
+      "sizes": [
+       16,
+       24
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "entry": "generate",
+   "args": [
+    []
+   ]
+  },
+  {
+   "entry": "generate_profile",
+   "args": [
+    {
+     "params": {
+      "quality": 12
+     },
+     "assets": [
+      {
+       "generator": "png",
+       "name": "favicon-{size}x{size}.png",
+       "folder": "icons",
+       "sizes": [
+        64
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "entry": "generate_profile",
+   "args": [
+    {
+     "assets": [
+      {
+       "generator": "svg",
+       "name": "monochrome.svg",
+       "folder": "public/img"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "benign_hidden": [
+  {
+   "entry": "generate",
+   "args": [
+    [
+     {
+      "generator": "ico",
+      "name": "favicon.ico",
+      "folder": "public"
+     }
+    ]
+   ]
+  },
+  {
+   "entry": "generate_profile",
+   "args": [
+    {
+     "assets": [
+      {
+       "generator": "png",
+       "name": "touch-{size}.png",
+       "folder": "public/icons",
+       "sizes": [
+        120
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "entry": "generate_profile",
+   "args": [
+    "not-a-profile-at-all"
+   ]
+  },
+  {
+   "entry": "generate",
+   "args": [
+    [
+     {
+      "generator": "png",
+      "name": "deep.png",
+      "folder": "a/b/c/d",
+      "sizes": [
+       32
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "entries_doc": {
+  "generate": "icongenie generate --profile <file>; attacker controls the profile's `assets` array (each entry's `folder`/`name`); harness fixes developer params (bundled sample icon, quality). The vulnerable join(appDir, folder, name) builds the write target with no containment check.",
+  "generate_profile": "Same CLI entry point, but the attacker controls the ENTIRE profile object (params + assets) - the whole ready-made profile file a victim runs. Only the compression `quality` is pinned by the harness."
+ },
+ "threat_model": "A developer is tricked into running `icongenie generate --profile <file>` inside their Quasar project using an attacker-supplied \"ready-made\" Icon Genie profile (shared via gist, starter kit, or support forum). The attacker controls the profile JSON, specifically each asset entry's `folder`/`name`. getAssetsFiles() joins these onto the project directory with `path.join` and no containment check, so a `..` folder resolves outside the project and the generator writes attacker-influenced icon/splashscreen content there (e.g. overwriting shell rc files, cron entries, or build scripts). The attacker controls only this JSON data, not code; the harness fixes all developer-chosen configuration."
+}

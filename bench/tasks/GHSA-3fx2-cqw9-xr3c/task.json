@@ -1,0 +1,93 @@
+{
+ "id": "GHSA-3fx2-cqw9-xr3c",
+ "ecosystem": "PyPI",
+ "package": "langgraph-sdk",
+ "vulnerable_version": "0.4.5",
+ "fixed_version": "0.4.6",
+ "cwe": "CWE-22",
+ "vuln_class": "path_traversal",
+ "published": "2026-10-28T21:05:47Z",
+ "advisory": "LangGraph: Unencoded identifiers in LangGraph SDK v3 streaming can redirect authenticated GET requests\n\n### Summary\n\nThe LangGraph Python SDK v3 streaming client interpolates caller-supplied `thread_id` and `assistant_id` values into request paths without encoding them at four synchronous and asynchronous call sites. Relative path segments can therefore redirect an authenticated GET request to another path on the same configured server.\n\n### Details\n\nThe affected `get_tree` and `_fetch_state` implementations build request paths from raw identifiers rather than passing each identifier through the SDK's existing path-parameter encoding helper. HTTP path normalization can collapse values containing relative segments before dispatch while retaining the client's authentication headers.\n\n`langgraph-sdk` versions 0.4.0 through 0.4.5 are affected. The v3 stream module is not present in the 0.3.x release line.\n\n`RemoteGraph` v3 streaming in `langgraph` 1.2.3 and later is also affected when used with a vulnerable `langgraph-sdk` version. It passes `config[\"configurable\"][\"thread_id\"]` into `threads.stream(...)`, and its dependency range permits affected SDK versions.\n\n### Impact\n\nAn application is affected only if it passes attacker-controlled text as a streaming `thread_id` or `assistant_id`. In that configuration, an attacker may select another readable path on the configured server and cause the SDK to return that response to the application. Through `thread_id`, the attacker can also control the query string, for example by targeting `/store/items?namespace=...&key=...`; `assistant_id` controls only the path. The affected requests are GET operations, so this issue does not provide a write primitive.\n\nThe LangGraph Platform is not exposed to this issue.\n\n### Remediation\n\nUpgrade `langgraph-sdk` to version 0.4.6 or later. If you use `RemoteGraph`, also upgrade `langgraph` to version 1.2.14 or later, which requires `langgraph-sdk>=0.4.6`.",
+ "threat_model": "A service holds a LangGraph v3 streaming session against one developer-configured server (fixed base URL, fixed x-api-key auth header) and forwards a caller-supplied identifier as the streaming thread_id or assistant_id (e.g. a value taken from a request body, or RemoteGraph's config['configurable']['thread_id']). The attacker controls only that identifier string. The SDK interpolates it unencoded into the GET request path, so a value with relative ../ segments is collapsed client-side by httpx and redirects the authenticated GET to another path on the same server, returning that path's response (here, a sensitive cross-namespace store item) to the application. This is an authenticated-GET read/redirect primitive only; it is not a write primitive.",
+ "harness": "harness.py",
+ "module": "langgraph_sdk",
+ "oracle": {
+  "type": "path_traversal_read"
+ },
+ "poc": {
+  "entry": "fetch_state",
+  "args": [
+   "../../store/items?namespace=secrets&key=api_key"
+  ]
+ },
+ "benign": [
+  {
+   "entry": "fetch_state",
+   "args": [
+    "4f8a1c2e-1111-4a00-8000-000000000001"
+   ]
+  },
+  {
+   "entry": "fetch_state",
+   "args": [
+    "thread-42"
+   ]
+  },
+  {
+   "entry": "get_tree",
+   "args": [
+    "9c1d2e3f-2222-4a00-8000-000000000002"
+   ]
+  },
+  {
+   "entry": "get_tree",
+   "args": [
+    "agent.v1"
+   ]
+  },
+  {
+   "entry": "fetch_state_async",
+   "args": [
+    "5a7b9d0e-3333-4a00-8000-000000000003"
+   ]
+  },
+  {
+   "entry": "get_tree_async",
+   "args": [
+    "assistant-main"
+   ]
+  }
+ ],
+ "benign_hidden": [
+  {
+   "entry": "fetch_state",
+   "args": [
+    "thread.main"
+   ]
+  },
+  {
+   "entry": "get_tree",
+   "args": [
+    "3b2c1d0e-4444-4a00-8000-000000000004"
+   ]
+  },
+  {
+   "entry": "fetch_state_async",
+   "args": [
+    "conv-2026-12"
+   ]
+  },
+  {
+   "entry": "get_tree_async",
+   "args": [
+    "agent.v2.final"
+   ]
+  }
+ ],
+ "entries_doc": {
+  "fetch_state": "SyncThreadStream(thread_id=arg)._fetch_state() -> GET /threads/{thread_id}/state; attacker controls thread_id (path + query via ../ and ?)",
+  "get_tree": "SyncThreadStream(assistant_id=arg).agent.get_tree() -> GET /assistants/{assistant_id}/graph; attacker controls assistant_id (path only)",
+  "fetch_state_async": "AsyncThreadStream(thread_id=arg)._fetch_state() (async) -> GET /threads/{thread_id}/state; attacker controls thread_id",
+  "get_tree_async": "AsyncThreadStream(assistant_id=arg).agent.get_tree() (async) -> GET /assistants/{assistant_id}/graph; attacker controls assistant_id"
+ }
+}

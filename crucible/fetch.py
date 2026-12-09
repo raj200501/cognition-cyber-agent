@@ -164,11 +164,25 @@ def materialize_npm(name: str, version: str, with_deps: bool = True) -> Path:
     shutil.move(str(top), str(pkg))
     shutil.rmtree(tmp, ignore_errors=True)
     if with_deps and meta.get("dependencies"):
-        r = subprocess.run(
-            ["npm", "install", "--omit=dev", "--ignore-scripts", "--no-audit", "--no-fund",
-             "--no-package-lock", "--loglevel=error"],
-            cwd=pkg, capture_output=True, text=True, timeout=600,
-        )
+        # npm still *resolves* devDependencies under --omit=dev, so one unpublished
+        # workspace-private devDependency (common in monorepos) 404s the whole install,
+        # and a devDependency that is also a peerDependency would be omitted. A real
+        # consumer never resolves the package's devDependencies: hide them for the
+        # install only, then restore the published manifest byte-for-byte.
+        pj = pkg / "package.json"
+        original = pj.read_text() if pj.exists() else None
+        manifest = json.loads(original) if original else {}
+        if isinstance(manifest, dict) and manifest.pop("devDependencies", None) is not None:
+            pj.write_text(json.dumps(manifest, indent=2))
+        try:
+            r = subprocess.run(
+                ["npm", "install", "--omit=dev", "--ignore-scripts", "--no-audit", "--no-fund",
+                 "--no-package-lock", "--loglevel=error"],
+                cwd=pkg, capture_output=True, text=True, timeout=600,
+            )
+        finally:
+            if original is not None:
+                pj.write_text(original)
         if r.returncode != 0:
             raise FetchError(f"npm install failed for {name}@{version}: {r.stderr[-2000:]}")
     (base / "meta.json").write_text(json.dumps({"name": name, "version": version, "dist": dist,

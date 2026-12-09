@@ -1,620 +1,132 @@
 [
  {
-  "id": "GHSA-83w8-p2f5-377r",
-  "ghsa_id": "GHSA-83w8-p2f5-377r",
-  "osv_id": "GHSA-83w8-p2f5-377r",
-  "cve_id": "CVE-2026-15074",
+  "ghsa_id": "GHSA-jqcg-44mw-7w3h",
+  "cve_id": "CVE-2026-90711",
   "ecosystem": "npm",
-  "package": "@fastify/static",
-  "vulnerable_version": "10.1.0",
-  "fixed_version": "10.1.1",
-  "class": "path_traversal",
+  "package": "proxy-addr",
+  "fixed_version": "2.0.8",
+  "class": "auth_bypass",
   "cwe_ids": [
-   "CWE-22"
+   "CWE-290",
+   "CWE-348",
+   "CWE-697"
   ],
-  "published": "2026-07-24T16:43:21Z",
-  "summary": "@fastify/static vulnerable to route guard bypass via path traversal",
-  "severity": "HIGH",
-  "fix_commits": [
-   "https://github.com/fastify/fastify-static/commit/db4276f846ba56b21f93768cd6636ee5e2fc58b1"
-  ],
-  "advisory_url": "https://github.com/fastify/fastify-static/security/advisories/GHSA-83w8-p2f5-377r",
-  "diff_primary_lines": 32,
-  "fixed_release_date": "2026-07-24T17:13:34Z"
+  "published": "2026-10-05T23:30:26Z",
+  "fixed_release_date": "2026-09-15T06:12:47Z",
+  "advisory_url": "https://github.com/jshttp/proxy-addr/security/advisories/GHSA-jqcg-44mw-7w3h",
+  "summary": "proxy-addr vulnerable to IP spoofing via IPv4-mapped IPv6 trust subnet"
  },
  {
-  "id": "GHSA-6g55-p6wh-862q",
-  "ghsa_id": "GHSA-6g55-p6wh-862q",
-  "osv_id": "GHSA-6g55-p6wh-862q",
-  "cve_id": "CVE-2026-45623",
+  "ghsa_id": "GHSA-8wpc-h4q6-8fxv",
+  "cve_id": "CVE-2026-107720",
   "ecosystem": "npm",
-  "package": "postcss",
-  "vulnerable_version": "8.5.11",
-  "fixed_version": "8.5.12",
-  "class": "path_traversal",
+  "package": "fast-jwt",
+  "fixed_version": "6.3.1",
+  "class": "auth_bypass",
   "cwe_ids": [
-   "CWE-200",
-   "CWE-22"
+   "CWE-20",
+   "CWE-347"
   ],
-  "published": "2026-07-23T15:06:16Z",
-  "summary": "PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments",
-  "severity": "HIGH",
-  "fix_commits": [
-   "https://github.com/postcss/postcss/commit/aaec7b78b3ce2792585b4b300ef1bd5dd5b3e8ad",
-   "https://github.com/postcss/postcss/commit/c64b7488d2731dfa16213739b42c34faf5a9eba3"
-  ],
-  "advisory_url": "https://github.com/postcss/postcss/security/advisories/GHSA-6g55-p6wh-862q",
-  "diff_primary_lines": 24,
-  "fixed_release_date": "2026-08-03T17:28:48Z"
+  "published": "2026-10-08T22:02:12Z",
+  "fixed_release_date": "2026-07-30T19:45:29Z",
+  "advisory_url": "https://github.com/nearform/fast-jwt/security/advisories/GHSA-8wpc-h4q6-8fxv",
+  "summary": "fast-jwt: createVerifier accepts unsigned JWTs when key is '' or null and algorithms is explicitly set"
  },
  {
-  "id": "GHSA-wmpw-j6qv-mw88",
-  "ghsa_id": "GHSA-wmpw-j6qv-mw88",
-  "osv_id": "GHSA-wmpw-j6qv-mw88",
-  "cve_id": "CVE-2026-106103",
-  "ecosystem": "npm",
-  "package": "@quasar/icongenie",
-  "vulnerable_version": "6.1.0",
-  "fixed_version": "6.1.1",
-  "class": "path_traversal",
-  "cwe_ids": [
-   "CWE-22",
-   "CWE-73"
-  ],
-  "published": "2026-10-07T16:14:14Z",
-  "summary": "Quasar Framework: Path Traversal / Arbitrary File Write via crafted Icon Genie profile",
-  "severity": "HIGH",
-  "fix_commits": [
-   "https://github.com/quasarframework/quasar/commit/87c89a80ec84f1eb7dbe258e5367161b0598ceb3"
-  ],
-  "advisory_url": "https://github.com/quasarframework/quasar/security/advisories/GHSA-wmpw-j6qv-mw88",
-  "diff_primary_lines": 36,
-  "fixed_release_date": "2026-07-20T06:30:15Z"
- },
- {
-  "id": "GHSA-8m3c-c648-2xjj",
-  "ghsa_id": "GHSA-8m3c-c648-2xjj",
-  "osv_id": "GHSA-8m3c-c648-2xjj",
-  "cve_id": "CVE-2026-92595",
-  "ecosystem": "npm",
-  "package": "nodemailer",
-  "vulnerable_version": "9.1.0",
-  "fixed_version": "9.1.1",
-  "class": "path_traversal",
-  "cwe_ids": [
-   "CWE-73",
-   "CWE-918"
-  ],
-  "published": "2026-09-08T21:16:00Z",
-  "summary": "Nodemailer: resolveContent() on a MailMessage bypasses disableFileAccess/disableUrlAccess when called with the legacy signature",
-  "severity": "MODERATE",
-  "fix_commits": [
-   "https://github.com/nodemailer/nodemailer/commit/ab7ef348b9a97b1fd70e7bfbeb56d4ea4a07946b",
-   "https://github.com/nodemailer/nodemailer/commit/dc48ed395c4d6c79ee5c95eb6eff17bafe391474"
-  ],
-  "advisory_url": "https://github.com/nodemailer/nodemailer/security/advisories/GHSA-8m3c-c648-2xjj",
-  "diff_primary_lines": 57,
-  "fixed_release_date": "2026-09-01T18:42:31Z"
- },
- {
-  "id": "GHSA-cv3r-c5h8-f4g5",
-  "ghsa_id": "GHSA-cv3r-c5h8-f4g5",
-  "osv_id": "GHSA-cv3r-c5h8-f4g5",
-  "cve_id": "CVE-2026-61560",
-  "ecosystem": "npm",
-  "package": "@zereight/mcp-gitlab",
-  "vulnerable_version": "2.1.26",
-  "fixed_version": "2.1.27",
-  "class": "path_traversal",
-  "cwe_ids": [
-   "CWE-22"
-  ],
-  "published": "2026-09-16T13:48:28Z",
-  "summary": "@zereight/mcp-gitlab: Unauthenticated arbitrary file read via `upload_markdown` enables PAT exfiltration and full account takeover",
-  "severity": "CRITICAL",
-  "fix_commits": [
-   "https://github.com/zereight/gitlab-mcp/commit/e436ee4ad067b64584ec9312c9e9c9a2641c1976"
-  ],
-  "advisory_url": "https://github.com/zereight/gitlab-mcp/security/advisories/GHSA-cv3r-c5h8-f4g5",
-  "diff_primary_lines": 100,
-  "fixed_release_date": "2026-09-16T00:58:58Z"
- },
- {
-  "id": "GHSA-x8wg-4xgc-vr54",
-  "ghsa_id": "GHSA-x8wg-4xgc-vr54",
-  "osv_id": "GHSA-x8wg-4xgc-vr54",
-  "cve_id": "CVE-2026-71492",
+  "ghsa_id": "GHSA-pfvf-fwfp-25mp",
+  "cve_id": "CVE-2026-107728",
   "ecosystem": "PyPI",
-  "package": "banks",
-  "vulnerable_version": "2.4.4",
-  "fixed_version": "2.4.5",
-  "class": "path_traversal",
+  "package": "strawberry-graphql",
+  "fixed_version": "0.326.1",
+  "class": "auth_bypass",
   "cwe_ids": [
-   "CWE-22"
+   "CWE-863"
   ],
-  "published": "2026-09-02T14:38:24Z",
-  "summary": "Banks: Path traversal in `DirectoryPromptRegistry.set()` allows arbitrary file write outside the registry root",
-  "severity": "MODERATE",
-  "fix_commits": [
-   "https://github.com/masci/banks/commit/a215f6d779966945c56e0af5abed1ae5916fd9d3"
-  ],
-  "advisory_url": "https://github.com/masci/banks/security/advisories/GHSA-x8wg-4xgc-vr54",
-  "diff_primary_lines": 28,
-  "fixed_release_date": "2026-07-07T08:14:12.055222Z"
+  "published": "2026-10-09T14:07:16Z",
+  "fixed_release_date": "2026-08-31T22:03:22.635431Z",
+  "advisory_url": "https://github.com/strawberry-graphql/strawberry/security/advisories/GHSA-pfvf-fwfp-25mp",
+  "summary": "Strawberry GraphQL: Synchronous permission checks can treat an awaitable authorization result as truthy"
  },
  {
-  "id": "GHSA-pjvx-prjx-h659",
-  "ghsa_id": "GHSA-pjvx-prjx-h659",
-  "osv_id": "GHSA-pjvx-prjx-h659",
-  "cve_id": "CVE-2026-114140",
+  "ghsa_id": "GHSA-pqg4-j6r4-53mv",
+  "cve_id": "CVE-2026-102422",
+  "ecosystem": "npm",
+  "package": "shell-quote",
+  "fixed_version": "1.11.0",
+  "class": "command_injection",
+  "cwe_ids": [
+   "CWE-78"
+  ],
+  "published": "2026-10-06T13:40:36Z",
+  "fixed_release_date": "2026-09-29T02:34:25Z",
+  "advisory_url": "https://github.com/ljharb/shell-quote/security/advisories/GHSA-pqg4-j6r4-53mv",
+  "summary": "shell-quote: `quote()` command injection via a line terminator in a token after a `{ comment }` token"
+ },
+ {
+  "ghsa_id": "GHSA-p538-c434-8v24",
+  "cve_id": "CVE-2026-73621",
   "ecosystem": "PyPI",
-  "package": "nbconvert",
-  "vulnerable_version": "7.17.1",
-  "fixed_version": "7.17.2",
-  "class": "path_traversal",
+  "package": "gitpython",
+  "fixed_version": "3.1.56",
+  "class": "command_injection",
   "cwe_ids": [
-   "CWE-22"
+   "CWE-88"
   ],
-  "published": "2026-10-22T16:23:28Z",
-  "summary": "nbconvert: Arbitrary file write through path traversal in cell output filenames when exporting to md, latex, rst and asciidoc",
-  "severity": "HIGH",
-  "fix_commits": [
-   "https://github.com/jupyter/nbconvert/commit/ce4bd99aec31d81d759fa8eeb8643179392ec66f"
-  ],
-  "advisory_url": "https://github.com/jupyter/nbconvert/security/advisories/GHSA-pjvx-prjx-h659",
-  "diff_primary_lines": 44,
-  "fixed_release_date": "2026-10-12T09:11:19.583309Z"
+  "published": "2026-08-03T20:23:17Z",
+  "fixed_release_date": "2026-07-25T07:41:43.179635Z",
+  "advisory_url": "https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-p538-c434-8v24",
+  "summary": "GitPython: Arbitrary file truncation via git rev-list --output argument injection in unguarded Commit.count"
  },
  {
-  "id": "GHSA-3fx2-cqw9-xr3c",
-  "ghsa_id": "GHSA-3fx2-cqw9-xr3c",
-  "osv_id": "GHSA-3fx2-cqw9-xr3c",
-  "cve_id": "CVE-2026-118667",
-  "ecosystem": "PyPI",
-  "package": "langgraph-sdk",
-  "vulnerable_version": "0.4.5",
-  "fixed_version": "0.4.6",
-  "class": "path_traversal",
-  "cwe_ids": [
-   "CWE-22"
-  ],
-  "published": "2026-10-28T21:05:47Z",
-  "summary": "LangGraph: Unencoded identifiers in LangGraph SDK v3 streaming can redirect authenticated GET requests",
-  "severity": "MODERATE",
-  "fix_commits": [
-   "https://github.com/langchain-ai/langgraph/commit/d89c7e100ec6fc1512544d23b0a7c5169699ef3e"
-  ],
-  "advisory_url": "https://github.com/langchain-ai/langgraph/security/advisories/GHSA-3fx2-cqw9-xr3c",
-  "diff_primary_lines": 12,
-  "fixed_release_date": "2026-10-06T14:17:53.641608Z"
- },
- {
-  "id": "GHSA-5gmw-xhrv-c9v3",
   "ghsa_id": "GHSA-5gmw-xhrv-c9v3",
-  "osv_id": "GHSA-5gmw-xhrv-c9v3",
   "cve_id": "CVE-2026-104848",
   "ecosystem": "npm",
   "package": "tinypool",
-  "vulnerable_version": "2.1.0",
   "fixed_version": "2.1.1",
   "class": "prototype_pollution",
   "cwe_ids": [
    "CWE-1321"
   ],
   "published": "2026-10-05T22:50:01Z",
-  "summary": "Tinypool: Prototype Pollution gadget in worker options leads to Remote Code Execution",
-  "severity": "CRITICAL",
-  "fix_commits": [
-   "https://github.com/tinylibs/tinypool/commit/24df4e730e7d0857a6d226c9b58f8924227404fd"
-  ],
+  "fixed_release_date": "2026-08-23T14:26:15Z",
   "advisory_url": "https://github.com/tinylibs/tinypool/security/advisories/GHSA-5gmw-xhrv-c9v3",
-  "diff_primary_lines": 6,
-  "fixed_release_date": "2026-08-23T14:26:15Z"
+  "summary": "Tinypool: Prototype Pollution gadget in worker options leads to Remote Code Execution"
  },
  {
-  "id": "GHSA-5pm8-86m8-9m6r",
-  "ghsa_id": "GHSA-5pm8-86m8-9m6r",
-  "osv_id": "GHSA-5pm8-86m8-9m6r",
-  "cve_id": "CVE-2026-126345",
-  "ecosystem": "npm",
-  "package": "basic-ftp",
-  "vulnerable_version": "6.2.3",
-  "fixed_version": "6.2.4",
-  "class": "prototype_pollution",
-  "cwe_ids": [
-   "CWE-1321",
-   "CWE-248"
-  ],
-  "published": "2026-11-12T21:42:12Z",
-  "summary": "basic-ftp: Uncaught TypeError in MLSD directory-listing parser via __proto__ fact name causes DoS in Client.list()",
-  "severity": "MODERATE",
-  "fix_commits": [
-   "https://github.com/patrickjuchli/basic-ftp/commit/a22664a45d889f7d281e5bdd212c68c0a58d0ae6"
-  ],
-  "advisory_url": "https://github.com/patrickjuchli/basic-ftp/security/advisories/GHSA-5pm8-86m8-9m6r",
-  "diff_primary_lines": 7,
-  "fixed_release_date": "2026-10-30T06:22:56Z"
- },
- {
-  "id": "GHSA-8cw4-87c7-c6xx",
   "ghsa_id": "GHSA-8cw4-87c7-c6xx",
-  "osv_id": "GHSA-8cw4-87c7-c6xx",
   "cve_id": "CVE-2026-85063",
   "ecosystem": "npm",
   "package": "csv-parse",
-  "vulnerable_version": "7.0.1",
   "fixed_version": "7.0.2",
   "class": "prototype_pollution",
   "cwe_ids": [
    "CWE-1321"
   ],
   "published": "2026-09-08T18:01:39Z",
-  "summary": "node-csv: Prototype replacement still reachable via columns path",
-  "severity": "MODERATE",
-  "fix_commits": [
-   "https://github.com/adaltas/node-csv/commit/eb4d1484589c976dcb977db8dd0b90e015a6f66e"
-  ],
+  "fixed_release_date": "2026-08-02T20:18:08Z",
   "advisory_url": "https://github.com/adaltas/node-csv/security/advisories/GHSA-8cw4-87c7-c6xx",
-  "diff_primary_lines": 11,
-  "fixed_release_date": "2026-08-02T20:18:08Z"
+  "summary": "node-csv: Prototype replacement still reachable via columns path"
  },
  {
-  "id": "GHSA-c96f-x56v-gq3h",
-  "ghsa_id": "GHSA-c96f-x56v-gq3h",
-  "osv_id": "GHSA-c96f-x56v-gq3h",
-  "cve_id": "CVE-2026-47219",
-  "ecosystem": "npm",
-  "package": "find-my-way",
-  "vulnerable_version": "9.6.0",
-  "fixed_version": "9.7.0",
-  "class": "prototype_pollution",
-  "cwe_ids": [
-   "CWE-1321"
-  ],
-  "published": "2026-07-23T19:33:15Z",
-  "summary": "find-my-way: DDoS with HTTP2",
-  "severity": "HIGH",
-  "fix_commits": [
-   "https://github.com/delvedor/find-my-way/commit/cfe3fd6168b5ac1594c0820fb83fce251a533fc1"
-  ],
-  "advisory_url": "https://github.com/delvedor/find-my-way/security/advisories/GHSA-c96f-x56v-gq3h",
-  "diff_primary_lines": 64,
-  "fixed_release_date": "2026-07-21T16:45:30Z"
- },
- {
-  "id": "GHSA-3924-r96c-gp9w",
-  "ghsa_id": "GHSA-3924-r96c-gp9w",
-  "osv_id": "GHSA-3924-r96c-gp9w",
-  "cve_id": "CVE-2026-141514",
-  "ecosystem": "npm",
-  "package": "minimatch",
-  "vulnerable_version": "11.0.9",
-  "fixed_version": "11.0.10",
-  "class": "prototype_pollution",
-  "cwe_ids": [
-   "CWE-1321"
-  ],
-  "published": "2026-12-04T21:52:16Z",
-  "summary": "minimatch: Proto Key Bypasses Cache-Key Weighting in minimatch's Shared Matcher Cache",
-  "severity": "LOW",
-  "fix_commits": [
-   "https://github.com/isaacs/minimatch/commit/1c1198638b1df8fa0d688b55380bbfbe59fee908"
-  ],
-  "advisory_url": "https://github.com/isaacs/minimatch/security/advisories/GHSA-3924-r96c-gp9w",
-  "diff_primary_lines": 56,
-  "fixed_release_date": "2026-11-30T19:39:18Z"
- },
- {
-  "id": "GHSA-p95v-992w-h6c3",
-  "ghsa_id": "GHSA-p95v-992w-h6c3",
-  "osv_id": "GHSA-p95v-992w-h6c3",
-  "cve_id": "CVE-2026-82404",
-  "ecosystem": "npm",
-  "package": "@toon-format/toon",
-  "vulnerable_version": "2.3.0",
-  "fixed_version": "2.3.1",
-  "class": "prototype_pollution",
-  "cwe_ids": [
-   "CWE-1321"
-  ],
-  "published": "2026-09-03T19:52:08Z",
-  "summary": "TOON: Prototype pollution when decoding untrusted TOON input",
-  "severity": "HIGH",
-  "fix_commits": [
-   "https://github.com/toon-format/toon/commit/94a2b7560b2b5ed903a4d466a3bce8b13daa2660"
-  ],
-  "advisory_url": "https://github.com/toon-format/toon/security/advisories/GHSA-p95v-992w-h6c3",
-  "diff_primary_lines": 104,
-  "fixed_release_date": "2026-07-16T06:08:11Z"
- },
- {
-  "id": "GHSA-c42q-qvc3-j6vg",
-  "ghsa_id": "GHSA-c42q-qvc3-j6vg",
-  "osv_id": "GHSA-c42q-qvc3-j6vg",
-  "cve_id": "CVE-2026-108260",
-  "ecosystem": "npm",
-  "package": "@tinacms/web-components",
-  "vulnerable_version": "0.2.0",
-  "fixed_version": "0.2.1",
-  "class": "xss_sanitizer",
-  "cwe_ids": [
-   "CWE-79",
-   "CWE-83"
-  ],
-  "published": "2026-10-09T20:56:45Z",
-  "summary": "@tinacms/web-components: `tina-markdown` writes rich-text link URLs into `href` without scheme validation, allowing stored XSS",
-  "severity": "HIGH",
-  "fix_commits": [
-   "https://github.com/tinacms/tinacms/commit/5295e077f0d279c35686a0e481a15e33a4877e3b"
-  ],
-  "advisory_url": "https://github.com/tinacms/tinacms/security/advisories/GHSA-c42q-qvc3-j6vg",
-  "diff_primary_lines": 5,
-  "fixed_release_date": "2026-09-14T05:46:26Z"
- },
- {
-  "id": "GHSA-44qr-rrjg-2cqq",
-  "ghsa_id": "GHSA-44qr-rrjg-2cqq",
-  "osv_id": "GHSA-44qr-rrjg-2cqq",
-  "cve_id": "CVE-2026-113667",
-  "ecosystem": "npm",
-  "package": "@apostrophecms/login-recaptcha",
-  "vulnerable_version": "1.2.0",
-  "fixed_version": "1.2.1",
-  "class": "xss_sanitizer",
-  "cwe_ids": [
-   "CWE-116"
-  ],
-  "published": "2026-10-20T18:05:35Z",
-  "summary": "ApostropheCMS: CAPTCHA response token not URL-encoded",
-  "severity": "MODERATE",
-  "fix_commits": [
-   "https://github.com/apostrophecms/apostrophe/commit/9500b8b0e1d630d5e07fbb5fd2c25ed0943845ce",
-   "https://github.com/apostrophecms/apostrophe/commit/f84fd41cbf6c22eb8d0008fc9c25df1f7130b350"
-  ],
-  "advisory_url": "https://github.com/apostrophecms/apostrophe/security/advisories/GHSA-44qr-rrjg-2cqq",
-  "diff_primary_lines": 27,
-  "fixed_release_date": "2026-09-30T19:28:21Z"
- },
- {
-  "id": "GHSA-c8x8-7fp4-3x9w",
-  "ghsa_id": "GHSA-c8x8-7fp4-3x9w",
-  "osv_id": "GHSA-c8x8-7fp4-3x9w",
-  "cve_id": "CVE-2026-104847",
-  "ecosystem": "npm",
-  "package": "prosemirror-view",
-  "vulnerable_version": "1.42.2",
-  "fixed_version": "1.42.3",
-  "class": "xss_sanitizer",
-  "cwe_ids": [
-   "CWE-79"
-  ],
-  "published": "2026-10-05T22:36:06Z",
-  "summary": "ProseMirror has a XSS vulnerability in prosemirror-view's paste handling",
-  "severity": "HIGH",
-  "fix_commits": [
-   "https://github.com/ProseMirror/prosemirror-view/commit/20dc0a911a79f8fc6640dbbea5e7d68d3c4784b7",
-   "https://github.com/ProseMirror/prosemirror-view/commit/2e91a612bbc1248e55b4f6061fc93fe459f977c1"
-  ],
-  "advisory_url": "https://github.com/ProseMirror/prosemirror-view/security/advisories/GHSA-c8x8-7fp4-3x9w",
-  "diff_primary_lines": 12,
-  "fixed_release_date": "2026-08-24T23:40:05Z"
- },
- {
-  "id": "GHSA-qw65-cvwx-89v3",
-  "ghsa_id": "GHSA-qw65-cvwx-89v3",
-  "osv_id": "GHSA-qw65-cvwx-89v3",
-  "cve_id": "CVE-2026-84292",
-  "ecosystem": "npm",
-  "package": "fast-uri",
-  "vulnerable_version": "4.1.3",
-  "fixed_version": "4.1.4",
-  "class": "xss_sanitizer",
-  "cwe_ids": [
-   "CWE-116"
-  ],
-  "published": "2026-09-28T21:24:39Z",
-  "summary": "fast-uri vulnerable to authority injection via an unvalidated port in serialize",
-  "severity": "HIGH",
-  "fix_commits": [
-   "https://github.com/fastify/fast-uri/commit/820e8478dd7da3d09f187bfaf35d50b71f67b8b4"
-  ],
-  "advisory_url": "https://github.com/fastify/fast-uri/security/advisories/GHSA-qw65-cvwx-89v3",
-  "diff_primary_lines": 35,
-  "fixed_release_date": "2026-09-02T11:07:46Z"
- },
- {
-  "id": "GHSA-4jhm-jv67-739f",
-  "ghsa_id": "GHSA-4jhm-jv67-739f",
-  "osv_id": "GHSA-4jhm-jv67-739f",
-  "cve_id": "CVE-2026-49825",
-  "ecosystem": "PyPI",
-  "package": "lxml-html-clean",
-  "vulnerable_version": "0.4.4",
-  "fixed_version": "0.4.6",
-  "class": "xss_sanitizer",
-  "cwe_ids": [
-   "CWE-184",
-   "CWE-79"
-  ],
-  "published": "2026-07-08T20:23:22Z",
-  "summary": "`lxml_html_clean.Cleaner` does not strip `javascript:` URLs from namespaced URL attributes",
-  "severity": "HIGH",
-  "fix_commits": [],
-  "advisory_url": "https://github.com/fedora-python/lxml_html_clean/security/advisories/GHSA-4jhm-jv67-739f",
-  "diff_primary_lines": 55,
-  "fixed_release_date": "2026-10-26T11:14:45.978035Z"
- },
- {
-  "id": "GHSA-4q39-2jhr-7qx8",
-  "ghsa_id": "GHSA-4q39-2jhr-7qx8",
-  "osv_id": "GHSA-4q39-2jhr-7qx8",
-  "cve_id": "CVE-2026-65842",
-  "ecosystem": "npm",
-  "package": "@platejs/docx-io",
-  "vulnerable_version": "53.1.0",
-  "fixed_version": "53.3.2",
-  "class": "ssrf",
-  "cwe_ids": [
-   "CWE-918"
-  ],
-  "published": "2026-09-02T22:14:54Z",
-  "summary": "Plate: SSRF with response disclosure in DOCX image embedding",
-  "severity": "HIGH",
-  "fix_commits": [
-   "https://github.com/udecode/plate/commit/21aa59926f4bbd421027354823cca09c6700ed73"
-  ],
-  "advisory_url": "https://github.com/udecode/plate/security/advisories/GHSA-4q39-2jhr-7qx8",
-  "diff_primary_lines": 20,
-  "fixed_release_date": "2026-07-03T15:06:46Z"
- },
- {
-  "id": "GHSA-mwp4-54f8-5fhr",
-  "ghsa_id": "GHSA-mwp4-54f8-5fhr",
-  "osv_id": "GHSA-mwp4-54f8-5fhr",
-  "cve_id": "CVE-2026-69192",
-  "ecosystem": "npm",
-  "package": "ip-address",
-  "vulnerable_version": "10.3.0",
-  "fixed_version": "10.3.1",
-  "class": "ssrf",
-  "cwe_ids": [
-   "CWE-20",
-   "CWE-918"
-  ],
-  "published": "2026-08-03T19:59:44Z",
-  "summary": "ip-address: Address4 decodes leading-zero octets as decimal while resolvers decode them as octal, allowing SSRF and trust-boundary bypass",
-  "severity": "HIGH",
-  "fix_commits": [
-   "https://github.com/beaugunderson/ip-address/commit/56368cb3d66c73ba0ee9b6b834fd31b22c2fd71e"
-  ],
-  "advisory_url": "https://github.com/beaugunderson/ip-address/security/advisories/GHSA-mwp4-54f8-5fhr",
-  "diff_primary_lines": 27,
-  "fixed_release_date": "2026-07-25T08:00:09Z"
- },
- {
-  "id": "GHSA-4233-jc72-56c5",
-  "ghsa_id": "GHSA-4233-jc72-56c5",
-  "osv_id": "GHSA-4233-jc72-56c5",
-  "cve_id": "CVE-2026-102983",
-  "ecosystem": "npm",
-  "package": "@astrojs/netlify",
-  "vulnerable_version": "8.2.3",
-  "fixed_version": "8.2.4",
-  "class": "ssrf",
-  "cwe_ids": [
-   "CWE-625",
-   "CWE-918"
-  ],
-  "published": "2026-09-30T23:40:12Z",
-  "summary": "Astro: Netlify Image CDN allowlist bypass enables SSRF",
-  "severity": "MODERATE",
-  "fix_commits": [
-   "https://github.com/withastro/astro/commit/e362d4cf540b27730482455c8fc02efe57d16702"
-  ],
-  "advisory_url": "https://github.com/withastro/astro/security/advisories/GHSA-4233-jc72-56c5",
-  "diff_primary_lines": 4,
-  "fixed_release_date": "2026-08-24T14:57:18Z"
- },
- {
-  "id": "GHSA-56v3-jrq2-4q9m",
-  "ghsa_id": "GHSA-56v3-jrq2-4q9m",
-  "osv_id": "GHSA-56v3-jrq2-4q9m",
-  "cve_id": "CVE-2026-77597",
-  "ecosystem": "PyPI",
-  "package": "isponsorblocktv",
-  "vulnerable_version": "2.10.0",
-  "fixed_version": "2.11.0",
-  "class": "ssrf",
-  "cwe_ids": [
-   "CWE-918"
-  ],
-  "published": "2026-11-19T20:50:12Z",
-  "summary": "iSponsorBlockTV: SSRF via Malicious SSDP Response Spoofing in Local Device Discovery",
-  "severity": "LOW",
-  "fix_commits": [
-   "https://github.com/dmunozv04/iSponsorBlockTV/commit/7d315115f41523632588fb0b22d46d85807172b7"
-  ],
-  "advisory_url": "https://github.com/dmunozv04/iSponsorBlockTV/security/advisories/GHSA-56v3-jrq2-4q9m",
-  "diff_primary_lines": 51,
-  "fixed_release_date": "2026-08-21T11:07:58.775199Z"
- },
- {
-  "id": "GHSA-8494-f6mr-cjpv",
   "ghsa_id": "GHSA-8494-f6mr-cjpv",
-  "osv_id": "GHSA-8494-f6mr-cjpv",
   "cve_id": "CVE-2026-119202",
   "ecosystem": "npm",
   "package": "@hapi/content",
-  "vulnerable_version": "6.0.2",
   "fixed_version": "6.0.3",
   "class": "redos",
   "cwe_ids": [
    "CWE-1333"
   ],
   "published": "2026-10-30T23:10:13Z",
-  "summary": "@hapi/content: quadratic-time parsing of Content-Disposition parameters allows denial of service",
-  "severity": "HIGH",
-  "fix_commits": [
-   "https://github.com/hapijs/content/commit/0993851dc7234976a3fce3a7c31662b213c940fd"
-  ],
+  "fixed_release_date": "2026-10-21T16:25:12Z",
   "advisory_url": "https://github.com/hapijs/content/security/advisories/GHSA-8494-f6mr-cjpv",
-  "diff_primary_lines": 9,
-  "fixed_release_date": "2026-10-21T16:25:12Z"
+  "summary": "@hapi/content: quadratic-time parsing of Content-Disposition parameters allows denial of service"
  },
  {
-  "id": "GHSA-9wmg-23wv-h297",
-  "ghsa_id": "GHSA-9wmg-23wv-h297",
-  "osv_id": "GHSA-9wmg-23wv-h297",
-  "cve_id": "CVE-2026-140010",
-  "ecosystem": "npm",
-  "package": "html-minifier",
-  "vulnerable_version": "5.0.0",
-  "fixed_version": "5.0.1",
-  "class": "redos",
-  "cwe_ids": [
-   "CWE-1333"
-  ],
-  "published": "2026-12-01T17:56:57Z",
-  "summary": "HTML Minifier Next: Regular expressions in `minify()` cause O(n\u00b2) backtracking on ignored and custom-fragment content",
-  "severity": "HIGH",
-  "fix_commits": [
-   "https://github.com/j9t/html-minifier-next/commit/28417322a9b0291de8b0d1c0694e09855d925545"
-  ],
-  "advisory_url": "https://github.com/j9t/html-minifier-next/security/advisories/GHSA-9wmg-23wv-h297",
-  "diff_primary_lines": 31,
-  "fixed_release_date": "2026-11-03T17:09:50Z"
- },
- {
-  "id": "GHSA-x8rm-f576-gq67",
-  "ghsa_id": "GHSA-x8rm-f576-gq67",
-  "osv_id": "GHSA-x8rm-f576-gq67",
-  "cve_id": "CVE-2026-115887",
-  "ecosystem": "npm",
-  "package": "graphql-scalars",
-  "vulnerable_version": "2.0.0",
-  "fixed_version": "2.0.1",
-  "class": "redos",
-  "cwe_ids": [
-   "CWE-1333"
-  ],
-  "published": "2026-10-28T21:13:10Z",
-  "summary": "graphql-scalars PhoneNumber scalar is vulnerable to regular expression denial of service",
-  "severity": "HIGH",
-  "fix_commits": [
-   "https://github.com/graphql-hive/graphql-scalars/commit/210fd2485641afa2452800c00144245c74361701"
-  ],
-  "advisory_url": "https://github.com/graphql-hive/graphql-scalars/security/advisories/GHSA-x8rm-f576-gq67",
-  "diff_primary_lines": 8,
-  "fixed_release_date": "2026-10-15T08:29:01Z"
- },
- {
-  "id": "GHSA-2hjf-7455-w946",
   "ghsa_id": "GHSA-2hjf-7455-w946",
-  "osv_id": "GHSA-2hjf-7455-w946",
   "cve_id": "CVE-2026-104199",
   "ecosystem": "PyPI",
   "package": "amqtt",
-  "vulnerable_version": "0.11.3",
   "fixed_version": "0.11.4",
   "class": "redos",
   "cwe_ids": [
@@ -623,140 +135,124 @@
    "CWE-400"
   ],
   "published": "2026-11-20T14:43:41Z",
-  "summary": "aMQTT: Inefficient Regular Expression Complexity and Uncontrolled Resource Consumption and Improper Input Validation",
-  "severity": "HIGH",
-  "fix_commits": [
-   "https://github.com/Yakifo/amqtt/commit/e48a8a65027667f936d415db7f01d3ac350104e0"
-  ],
+  "fixed_release_date": "2026-07-29T23:08:28.402608Z",
   "advisory_url": "https://github.com/Yakifo/amqtt/security/advisories/GHSA-2hjf-7455-w946",
-  "diff_primary_lines": 32,
-  "fixed_release_date": "2026-07-29T23:08:28.402608Z"
+  "summary": "aMQTT: Inefficient Regular Expression Complexity and Uncontrolled Resource Consumption and Improper Input Validation"
  },
  {
-  "id": "GHSA-mf5v-w3w3-f6cg",
-  "ghsa_id": "GHSA-mf5v-w3w3-f6cg",
-  "osv_id": "GHSA-mf5v-w3w3-f6cg",
-  "cve_id": "CVE-2026-126360",
-  "ecosystem": "PyPI",
-  "package": "opentelemetry-api",
-  "vulnerable_version": "1.45.1",
-  "fixed_version": "1.45.2",
-  "class": "redos",
-  "cwe_ids": [
-   "CWE-1333"
-  ],
-  "published": "2026-11-13T16:43:18Z",
-  "summary": "OpenTelemetry Python API: Denial of service through quadratic-time traceparent parsing",
-  "severity": "MODERATE",
-  "fix_commits": [
-   "https://github.com/open-telemetry/opentelemetry-python/commit/78123a2755c907c602e02352aebed4be86aa5350",
-   "https://github.com/open-telemetry/opentelemetry-python/commit/faa72dae511ae64a7bf8ca63eff9ad4387d0b939"
-  ],
-  "advisory_url": "https://github.com/open-telemetry/opentelemetry-python/security/advisories/GHSA-mf5v-w3w3-f6cg",
-  "diff_primary_lines": 12,
-  "fixed_release_date": "2026-10-29T17:29:37.888137Z"
- },
- {
-  "id": "GHSA-pqg4-j6r4-53mv",
-  "ghsa_id": "GHSA-pqg4-j6r4-53mv",
-  "osv_id": "GHSA-pqg4-j6r4-53mv",
-  "cve_id": "CVE-2026-102422",
+  "ghsa_id": "GHSA-83w8-p2f5-377r",
+  "cve_id": "CVE-2026-15074",
   "ecosystem": "npm",
-  "package": "shell-quote",
-  "vulnerable_version": "1.10.0",
-  "fixed_version": "1.11.0",
-  "class": "command_injection",
+  "package": "@fastify/static",
+  "fixed_version": "10.1.1",
+  "class": "path_traversal",
   "cwe_ids": [
-   "CWE-78"
+   "CWE-22"
   ],
-  "published": "2026-10-06T13:40:36Z",
-  "summary": "shell-quote: `quote()` command injection via a line terminator in a token after a `{ comment }` token",
-  "severity": "CRITICAL",
-  "fix_commits": [
-   "https://github.com/ljharb/shell-quote/commit/6002b2ed90c6b83095eb272b6b0adaf3a172b0bc"
-  ],
-  "advisory_url": "https://github.com/ljharb/shell-quote/security/advisories/GHSA-pqg4-j6r4-53mv",
-  "diff_primary_lines": 73,
-  "fixed_release_date": "2026-09-29T02:34:25Z"
+  "published": "2026-07-24T16:43:21Z",
+  "fixed_release_date": "2026-07-24T17:13:34Z",
+  "advisory_url": "https://github.com/fastify/fastify-static/security/advisories/GHSA-83w8-p2f5-377r",
+  "summary": "@fastify/static vulnerable to route guard bypass via path traversal"
  },
  {
-  "id": "GHSA-w3gc-668g-rf8f",
-  "ghsa_id": "GHSA-w3gc-668g-rf8f",
-  "osv_id": "GHSA-w3gc-668g-rf8f",
-  "cve_id": "CVE-2026-137197",
+  "ghsa_id": "GHSA-6g55-p6wh-862q",
+  "cve_id": "CVE-2026-45623",
   "ecosystem": "npm",
-  "package": "cross-spawn",
-  "vulnerable_version": "7.1.0",
-  "fixed_version": "7.1.1",
-  "class": "command_injection",
+  "package": "postcss",
+  "fixed_version": "8.5.12",
+  "class": "path_traversal",
   "cwe_ids": [
-   "CWE-78"
+   "CWE-200",
+   "CWE-22"
   ],
-  "published": "2026-12-04T19:52:52Z",
-  "summary": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
-  "severity": "HIGH",
-  "fix_commits": [
-   "https://github.com/moxystudio/node-cross-spawn/commit/4a15965b05415e9f817315206771b25558804b16",
-   "https://github.com/moxystudio/node-cross-spawn/commit/d0ead352a7380492cbb0f6548fa86f19448323c9"
-  ],
-  "advisory_url": "https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-w3gc-668g-rf8f",
-  "diff_primary_lines": 22,
-  "fixed_release_date": "2026-11-28T23:09:51Z"
+  "published": "2026-07-23T15:06:16Z",
+  "fixed_release_date": "2026-08-03T17:28:48Z",
+  "advisory_url": "https://github.com/postcss/postcss/security/advisories/GHSA-6g55-p6wh-862q",
+  "summary": "PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments"
  },
  {
-  "id": "GHSA-p538-c434-8v24",
-  "ghsa_id": "GHSA-p538-c434-8v24",
-  "osv_id": "GHSA-p538-c434-8v24",
-  "cve_id": "CVE-2026-73621",
+  "ghsa_id": "GHSA-x8wg-4xgc-vr54",
+  "cve_id": "CVE-2026-71492",
   "ecosystem": "PyPI",
-  "package": "gitpython",
-  "vulnerable_version": "3.1.55",
-  "fixed_version": "3.1.56",
-  "class": "command_injection",
+  "package": "banks",
+  "fixed_version": "2.4.5",
+  "class": "path_traversal",
   "cwe_ids": [
-   "CWE-88"
+   "CWE-22"
   ],
-  "published": "2026-08-03T20:23:17Z",
-  "summary": "GitPython: Arbitrary file truncation via git rev-list --output argument injection in unguarded Commit.count",
-  "severity": "MODERATE",
-  "fix_commits": [
-   "https://github.com/gitpython-developers/GitPython/commit/38553b6fddc7f6a667cdb45a6762343a08fc72b2"
-  ],
-  "advisory_url": "https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-p538-c434-8v24",
-  "diff_primary_lines": 13,
-  "fixed_release_date": "2026-07-25T07:41:43.179635Z"
+  "published": "2026-09-02T14:38:24Z",
+  "fixed_release_date": "2026-07-07T08:14:12.055222Z",
+  "advisory_url": "https://github.com/masci/banks/security/advisories/GHSA-x8wg-4xgc-vr54",
+  "summary": "Banks: Path traversal in `DirectoryPromptRegistry.set()` allows arbitrary file write outside the registry root"
  },
  {
-  "id": "GHSA-2vj2-hwgx-6f23",
-  "ghsa_id": "GHSA-2vj2-hwgx-6f23",
-  "osv_id": "GHSA-2vj2-hwgx-6f23",
-  "cve_id": "CVE-2026-114496",
+  "ghsa_id": "GHSA-x9x8-xcv7-5x5g",
+  "cve_id": "CVE-2026-141553",
   "ecosystem": "PyPI",
-  "package": "codebase-memory-mcp",
-  "vulnerable_version": "0.8.1",
-  "fixed_version": "0.9.0",
-  "class": "command_injection",
+  "package": "termux-sync",
+  "fixed_version": "1.3.8",
+  "class": "zip_slip",
   "cwe_ids": [
-   "CWE-88"
+   "CWE-22"
   ],
-  "published": "2026-12-01T00:41:55Z",
-  "summary": "codebase-memory-mcp: git option injection through base_branch in detect_changes allows writing a file outside the project",
-  "severity": "MODERATE",
-  "fix_commits": [
-   "https://github.com/DeusData/codebase-memory-mcp/commit/72e6a14adb50a37a245eb6ec79c9eb31eee48951"
-  ],
-  "advisory_url": "https://github.com/DeusData/codebase-memory-mcp/security/advisories/GHSA-2vj2-hwgx-6f23",
-  "diff_primary_lines": 2,
-  "fixed_release_date": "2026-07-08T11:15:58.573388Z"
+  "published": "2026-12-03T02:36:05Z",
+  "fixed_release_date": "2026-11-19T02:12:41.815530Z",
+  "advisory_url": "https://github.com/djunekz/termux-sync/security/advisories/GHSA-x9x8-xcv7-5x5g",
+  "summary": "termux-sync: Restore extracts archive members outside the backed-up directory because the extraction jail is the parent of each backup root"
  },
  {
-  "id": "GHSA-f86p-h4j2-7qgj",
+  "ghsa_id": "GHSA-hrh2-vp3x-79xf",
+  "cve_id": "CVE-2026-101894",
+  "ecosystem": "npm",
+  "package": "@xhmikosr/decompress",
+  "fixed_version": "11.1.4",
+  "class": "zip_slip",
+  "cwe_ids": [
+   "CWE-22",
+   "CWE-59"
+  ],
+  "published": "2026-09-29T23:49:42Z",
+  "fixed_release_date": "2026-08-05T15:16:18Z",
+  "advisory_url": "https://github.com/XhmikosR/decompress/security/advisories/GHSA-hrh2-vp3x-79xf",
+  "summary": "@xhmikosr/decompress: Path traversal via symlink chain"
+ },
+ {
+  "ghsa_id": "GHSA-mwp4-54f8-5fhr",
+  "cve_id": "CVE-2026-69192",
+  "ecosystem": "npm",
+  "package": "ip-address",
+  "fixed_version": "10.3.1",
+  "class": "ssrf",
+  "cwe_ids": [
+   "CWE-20",
+   "CWE-918"
+  ],
+  "published": "2026-08-03T19:59:44Z",
+  "fixed_release_date": "2026-07-25T08:00:09Z",
+  "advisory_url": "https://github.com/beaugunderson/ip-address/security/advisories/GHSA-mwp4-54f8-5fhr",
+  "summary": "ip-address: Address4 decodes leading-zero octets as decimal while resolvers decode them as octal, allowing SSRF and trust-boundary bypass"
+ },
+ {
+  "ghsa_id": "GHSA-4233-jc72-56c5",
+  "cve_id": "CVE-2026-102983",
+  "ecosystem": "npm",
+  "package": "@astrojs/netlify",
+  "fixed_version": "8.2.4",
+  "class": "ssrf",
+  "cwe_ids": [
+   "CWE-625",
+   "CWE-918"
+  ],
+  "published": "2026-09-30T23:40:12Z",
+  "fixed_release_date": "2026-08-24T14:57:18Z",
+  "advisory_url": "https://github.com/withastro/astro/security/advisories/GHSA-4233-jc72-56c5",
+  "summary": "Astro: Netlify Image CDN allowlist bypass enables SSRF"
+ },
+ {
   "ghsa_id": "GHSA-f86p-h4j2-7qgj",
-  "osv_id": "GHSA-f86p-h4j2-7qgj",
   "cve_id": "CVE-2026-116583",
   "ecosystem": "npm",
   "package": "seroval",
-  "vulnerable_version": "1.6.10",
   "fixed_version": "1.6.11",
   "class": "code_injection",
   "cwe_ids": [
@@ -764,193 +260,62 @@
    "CWE-94"
   ],
   "published": "2026-10-28T21:17:36Z",
-  "summary": "Seroval: Code injection through a typed array's own constructor property",
-  "severity": "MODERATE",
-  "fix_commits": [
-   "https://github.com/lxsmnsyc/seroval/commit/1313ebbad9687bc0245e08bfd576376e57e0e5c1"
-  ],
+  "fixed_release_date": "2026-10-18T11:47:52Z",
   "advisory_url": "https://github.com/lxsmnsyc/seroval/security/advisories/GHSA-f86p-h4j2-7qgj",
-  "diff_primary_lines": 48,
-  "fixed_release_date": "2026-10-18T11:47:52Z"
+  "summary": "Seroval: Code injection through a typed array's own constructor property"
  },
  {
-  "id": "GHSA-qxg6-89mg-rqv8",
-  "ghsa_id": "GHSA-qxg6-89mg-rqv8",
-  "osv_id": "GHSA-qxg6-89mg-rqv8",
-  "cve_id": "CVE-2026-112949",
+  "ghsa_id": "GHSA-c4gh-rv8h-q9vw",
+  "cve_id": "CVE-2026-53597",
   "ecosystem": "npm",
-  "package": "@vitest/mocker",
-  "vulnerable_version": "5.0.2",
-  "fixed_version": "5.0.3",
+  "package": "@prompty/core",
+  "fixed_version": "2.0.0-beta.3",
   "class": "code_injection",
   "cwe_ids": [
-   "CWE-116",
-   "CWE-306",
    "CWE-94"
   ],
-  "published": "2026-10-21T19:54:26Z",
-  "summary": "Vitest: Code injection via unauthenticated manual mock registration",
-  "severity": "MODERATE",
-  "fix_commits": [
-   "https://github.com/vitest-dev/vitest/commit/15cc006aa9f8683dc5f7e895d011fa7dc751ce35",
-   "https://github.com/vitest-dev/vitest/commit/b825313243dc55757e8d7c0f9e7a792135e13473"
-  ],
-  "advisory_url": "https://github.com/vitest-dev/vitest/security/advisories/GHSA-qxg6-89mg-rqv8",
-  "diff_primary_lines": 49,
-  "fixed_release_date": "2026-09-30T11:29:02Z"
+  "published": "2026-07-17T19:53:34Z",
+  "fixed_release_date": "2026-07-24T17:13:52Z",
+  "advisory_url": "https://github.com/microsoft/prompty/security/advisories/GHSA-c4gh-rv8h-q9vw",
+  "summary": "Prompty: Arbitrary code execution via JavaScript frontmatter in TypeScript loader"
  },
  {
-  "id": "GHSA-6xmv-cjr5-w3q8",
-  "ghsa_id": "GHSA-6xmv-cjr5-w3q8",
-  "osv_id": "GHSA-6xmv-cjr5-w3q8",
-  "cve_id": "CVE-2026-63469",
+  "ghsa_id": "GHSA-c42q-qvc3-j6vg",
+  "cve_id": "CVE-2026-108260",
+  "ecosystem": "npm",
+  "package": "@tinacms/web-components",
+  "fixed_version": "0.2.1",
+  "class": "xss_sanitizer",
+  "cwe_ids": [
+   "CWE-79",
+   "CWE-83"
+  ],
+  "published": "2026-10-09T20:56:45Z",
+  "fixed_release_date": "2026-09-14T05:46:26Z",
+  "advisory_url": "https://github.com/tinacms/tinacms/security/advisories/GHSA-c42q-qvc3-j6vg",
+  "summary": "@tinacms/web-components: `tina-markdown` writes rich-text link URLs into `href` without scheme validation, allowing stored XSS"
+ },
+ {
+  "ghsa_id": "GHSA-6x95-wq6m-qwpf",
+  "cve_id": "CVE-2026-77576",
   "ecosystem": "PyPI",
-  "package": "fastapi-code-generator",
-  "vulnerable_version": "0.8.0",
-  "fixed_version": "0.8.1",
-  "class": "code_injection",
+  "package": "pygeoapi",
+  "fixed_version": "0.23.5",
+  "class": "sql_injection",
   "cwe_ids": [
-   "CWE-116",
-   "CWE-94"
+   "CWE-89",
+   "CWE-943"
   ],
-  "published": "2026-11-09T19:46:27Z",
-  "summary": "fastapi-code-generator: Import-time RCE via response status-code key -> unescaped @app.get(..., responses={...}) dict",
-  "severity": "CRITICAL",
-  "fix_commits": [
-   "https://github.com/koxudaxi/fastapi-code-generator/commit/49301dbdb82170d7f50877419d994b05cb1fa2bc",
-   "https://github.com/koxudaxi/fastapi-code-generator/commit/b3b9bd66e0b0c4d8c686fda700258104615a1332"
-  ],
-  "advisory_url": "https://github.com/koxudaxi/fastapi-code-generator/security/advisories/GHSA-6xmv-cjr5-w3q8",
-  "diff_primary_lines": 65,
-  "fixed_release_date": "2026-07-01T09:39:53.923380Z"
+  "published": "2026-12-08T18:34:59Z",
+  "fixed_release_date": "2026-07-14T13:54:56.417210Z",
+  "advisory_url": "https://github.com/geopython/pygeoapi/security/advisories/GHSA-6x95-wq6m-qwpf",
+  "summary": "pygeoapi: SQL Injection in OGRProvider via unescaped attribute filter values and item identifiers"
  },
  {
-  "id": "GHSA-79qf-vqgc-7xx3",
-  "ghsa_id": "GHSA-79qf-vqgc-7xx3",
-  "osv_id": "GHSA-79qf-vqgc-7xx3",
-  "cve_id": "CVE-2026-63667",
-  "ecosystem": "npm",
-  "package": "@apostrophecms/import-export",
-  "vulnerable_version": "3.6.1",
-  "fixed_version": "3.6.2",
-  "class": "zip_slip",
-  "cwe_ids": [
-   "CWE-22"
-  ],
-  "published": "2026-09-02T14:55:47Z",
-  "summary": "ApostropheCMS: Arbitrary file read via import-export attachment-name path traversal",
-  "severity": "MODERATE",
-  "fix_commits": [
-   "https://github.com/apostrophecms/apostrophe/commit/87cccf44a23d09420875ca8a3765eb3db843836a"
-  ],
-  "advisory_url": "https://github.com/apostrophecms/apostrophe/security/advisories/GHSA-79qf-vqgc-7xx3",
-  "diff_primary_lines": 63,
-  "fixed_release_date": "2026-10-21T21:09:09Z"
- },
- {
-  "id": "GHSA-x9x8-xcv7-5x5g",
-  "ghsa_id": "GHSA-x9x8-xcv7-5x5g",
-  "osv_id": "GHSA-x9x8-xcv7-5x5g",
-  "cve_id": "CVE-2026-141553",
-  "ecosystem": "PyPI",
-  "package": "termux-sync",
-  "vulnerable_version": "1.3.7",
-  "fixed_version": "1.3.8",
-  "class": "zip_slip",
-  "cwe_ids": [
-   "CWE-22"
-  ],
-  "published": "2026-12-03T02:36:05Z",
-  "summary": "termux-sync: Restore extracts archive members outside the backed-up directory because the extraction jail is the parent of each backup root",
-  "severity": "MODERATE",
-  "fix_commits": [
-   "https://github.com/djunekz/termux-sync/commit/3dd44a266cc9fba816c684164067616c7c0ef61d",
-   "https://github.com/djunekz/termux-sync/commit/40a016331662c2c161f6045657b374fd00c05811"
-  ],
-  "advisory_url": "https://github.com/djunekz/termux-sync/security/advisories/GHSA-x9x8-xcv7-5x5g",
-  "diff_primary_lines": 17,
-  "fixed_release_date": "2026-11-19T02:12:41.815530Z"
- },
- {
-  "id": "GHSA-x34j-47hf-4xg7",
-  "ghsa_id": "GHSA-x34j-47hf-4xg7",
-  "osv_id": "GHSA-x34j-47hf-4xg7",
-  "cve_id": "CVE-2026-108261",
-  "ecosystem": "npm",
-  "package": "@tinacms/app",
-  "vulnerable_version": "2.5.13",
-  "fixed_version": "2.5.14",
-  "class": "open_redirect",
-  "cwe_ids": [
-   "CWE-346",
-   "CWE-441",
-   "CWE-601"
-  ],
-  "published": "2026-10-09T20:56:48Z",
-  "summary": "TinaCMS admin preview iframe loads an attacker-controlled origin from the URL fragment",
-  "severity": "CRITICAL",
-  "fix_commits": [
-   "https://github.com/tinacms/tinacms/commit/b57dbf4b56201aef15cd92caa49fd12ab96bbecf"
-  ],
-  "advisory_url": "https://github.com/tinacms/tinacms/security/advisories/GHSA-x34j-47hf-4xg7",
-  "diff_primary_lines": 31,
-  "fixed_release_date": "2026-09-14T05:45:30Z"
- },
- {
-  "id": "GHSA-qchf-7rv9-8wmm",
-  "ghsa_id": "GHSA-qchf-7rv9-8wmm",
-  "osv_id": "GHSA-qchf-7rv9-8wmm",
-  "cve_id": "CVE-2026-145478",
-  "ecosystem": "npm",
-  "package": "@wbce-d9/api",
-  "vulnerable_version": "12.5.9",
-  "fixed_version": "12.5.10",
-  "class": "open_redirect",
-  "cwe_ids": [
-   "CWE-352",
-   "CWE-601"
-  ],
-  "published": "2026-12-08T16:03:22Z",
-  "summary": "d9: OpenID login's arbitrary query parameters override `redirect_uri`, `state`, `nonce` and `code_challenge`",
-  "severity": "MODERATE",
-  "fix_commits": [
-   "https://github.com/LaWebcapsule/d9/commit/7f20016c7de2a65f3153412362bdedec5e26833c"
-  ],
-  "advisory_url": "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-qchf-7rv9-8wmm",
-  "diff_primary_lines": 19,
-  "fixed_release_date": "2026-10-12T14:08:31Z"
- },
- {
-  "id": "GHSA-pm4m-ph32-ghv5",
-  "ghsa_id": "GHSA-pm4m-ph32-ghv5",
-  "osv_id": "GHSA-pm4m-ph32-ghv5",
-  "cve_id": "CVE-2026-73643",
-  "ecosystem": "npm",
-  "package": "js-yaml",
-  "vulnerable_version": "5.2.1",
-  "fixed_version": "5.2.2",
-  "class": "unsafe_deserialization",
-  "cwe_ids": [
-   "CWE-407"
-  ],
-  "published": "2026-07-24T16:47:36Z",
-  "summary": "js-yaml: Exponential parsing time in flow collections leads to denial of service",
-  "severity": "HIGH",
-  "fix_commits": [
-   "https://github.com/nodeca/js-yaml/commit/3e5240f9cbe645ce5afb58524954a13c8539c853"
-  ],
-  "advisory_url": "https://github.com/nodeca/js-yaml/security/advisories/GHSA-pm4m-ph32-ghv5",
-  "diff_primary_lines": 52,
-  "fixed_release_date": "2026-07-23T22:55:20Z"
- },
- {
-  "id": "GHSA-997v-r4v7-9f3g",
   "ghsa_id": "GHSA-997v-r4v7-9f3g",
-  "osv_id": "GHSA-997v-r4v7-9f3g",
   "cve_id": "CVE-2026-15529",
   "ecosystem": "PyPI",
   "package": "pyod",
-  "vulnerable_version": "3.6.1",
   "fixed_version": "3.6.2",
   "class": "unsafe_deserialization",
   "cwe_ids": [
@@ -958,36 +323,69 @@
    "CWE-502"
   ],
   "published": "2026-07-13T06:31:31Z",
-  "summary": "PyOD persistence.load deserializes untrusted artifacts before validation",
-  "severity": "MODERATE",
-  "fix_commits": [
-   "https://github.com/yzhao062/pyod/commit/16e6e3ad8921a4e18ccc8c2afe474db7d002c001"
-  ],
+  "fixed_release_date": "2026-07-20T04:11:09.080748Z",
   "advisory_url": null,
-  "diff_primary_lines": 66,
-  "fixed_release_date": "2026-07-20T04:11:09.080748Z"
+  "summary": "PyOD persistence.load deserializes untrusted artifacts before validation"
  },
  {
-  "id": "GHSA-9f6g-j8ch-79g4",
+  "ghsa_id": "GHSA-6hx8-3wjj-gr8g",
+  "cve_id": "CVE-2026-54770",
+  "ecosystem": "PyPI",
+  "package": "webob",
+  "fixed_version": "1.8.11",
+  "class": "open_redirect",
+  "cwe_ids": [
+   "CWE-601"
+  ],
+  "published": "2026-08-27T22:10:07Z",
+  "fixed_release_date": "2026-08-02T06:26:26.063871Z",
+  "advisory_url": "https://github.com/Pylons/webob/security/advisories/GHSA-6hx8-3wjj-gr8g",
+  "summary": "WebOb: Open redirect in Location header normalization via leading C0 control / space characters"
+ },
+ {
   "ghsa_id": "GHSA-9f6g-j8ch-79g4",
-  "osv_id": "GHSA-9f6g-j8ch-79g4",
   "cve_id": "CVE-2026-87859",
   "ecosystem": "npm",
   "package": "morgan",
-  "vulnerable_version": "1.12.0",
   "fixed_version": "1.12.1",
   "class": "header_injection",
   "cwe_ids": [
    "CWE-117"
   ],
   "published": "2026-09-28T21:33:08Z",
-  "summary": "morgan vulnerable to Log Injection via unescaped double quote in quoted log fields",
-  "severity": "MODERATE",
-  "fix_commits": [
-   "https://github.com/expressjs/morgan/commit/4b695edf967ce179cdf4009fe8cddd184b7511ee"
-  ],
+  "fixed_release_date": "2026-09-11T08:57:44Z",
   "advisory_url": "https://github.com/expressjs/morgan/security/advisories/GHSA-9f6g-j8ch-79g4",
-  "diff_primary_lines": 5,
-  "fixed_release_date": "2026-09-11T08:57:44Z"
+  "summary": "morgan vulnerable to Log Injection via unescaped double quote in quoted log fields"
+ },
+ {
+  "ghsa_id": "GHSA-gxm5-99cw-xjw9",
+  "cve_id": "CVE-2026-74866",
+  "ecosystem": "npm",
+  "package": "@fastify/busboy",
+  "fixed_version": "3.2.2",
+  "class": "header_injection",
+  "cwe_ids": [
+   "CWE-93"
+  ],
+  "published": "2026-10-05T22:33:44Z",
+  "fixed_release_date": "2026-08-21T00:31:00Z",
+  "advisory_url": "https://github.com/fastify/busboy/security/advisories/GHSA-gxm5-99cw-xjw9",
+  "summary": "@fastify/busboy vulnerable to CRLF injection via multipart Content-Disposition filename and name"
+ },
+ {
+  "ghsa_id": "GHSA-555j-qj3j-c8jv",
+  "cve_id": "CVE-2026-132275",
+  "ecosystem": "PyPI",
+  "package": "svglib",
+  "fixed_version": "2.3.1",
+  "class": "xxe",
+  "cwe_ids": [
+   "CWE-400",
+   "CWE-776"
+  ],
+  "published": "2026-11-20T23:47:58Z",
+  "fixed_release_date": "2026-10-22T12:33:40.090156Z",
+  "advisory_url": "https://github.com/deeplook/svglib/security/advisories/GHSA-555j-qj3j-c8jv",
+  "summary": "svglib: Exponential resource consumption via nested <use> references in svg2rlg"
  }
 ]
