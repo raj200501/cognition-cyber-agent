@@ -1,0 +1,95 @@
+{
+ "id": "GHSA-pm4m-ph32-ghv5",
+ "ecosystem": "npm",
+ "package": "js-yaml",
+ "vulnerable_version": "5.2.1",
+ "fixed_version": "5.2.2",
+ "cwe": "CWE-407",
+ "cve": "CVE-2026-73643",
+ "vuln_class": "unsafe_deserialization",
+ "published": "2026-07-24T16:47:36Z",
+ "advisory": "js-yaml: Exponential parsing time in flow collections leads to denial of service\n\n### Summary\nParsing a small YAML document can take exponential time. An application that calls `load()` or `loadAll()` on untrusted input can be hung by a payload under 200 bytes.\n\n### Details\nWhen an entry in a flow sequence turns out to be a `key: value` pair, the parser rewinds and parses that entry a second time as the key.\nIf the key is itself a nested flow sequence of the same shape, every level is parsed twice, so the total work is O(2^n) in the nesting depth. The default `maxDepth` of 100 does not help, because the time is already unmanageable at about 30 to 40 levels.\n\nRoot cause, potentially the: `readFlowCollection` in [parser.ts](https://github.com/nodeca/js-yaml/blob/master/src/parser/parser.ts), the `restoreState` followed by a second `parseNode` further down.\n\n\n### PoC\n\n```javascript\nconst yaml = require('js-yaml')\nconst n = 30\nyaml.load('[ '.repeat(n) + '1' + ' ]: 0'.repeat(n))\n```\n\nWith default options: 22 levels takes about 1 second, 26 levels about 17 seconds, 30 levels over 2 minutes. The input stays under 200 bytes and grows linearly with `n`.\n\n### Impact\nDenial of service. A single small request can keep one CPU busy for minutes or longer and blocks the Node event loop, so one request can stall the whole process. No anchors, aliases, merges, tags, or non default options are required, and it reproduces on the default schema.",
+ "advisory_url": "https://github.com/nodeca/js-yaml/security/advisories/GHSA-pm4m-ph32-ghv5",
+ "threat_model": "A service parses untrusted YAML with js-yaml's load/loadAll, the way a config, manifest, or webhook endpoint would when handling a request body or an uploaded file. The attacker controls only the YAML text; the schema and options are trusted developer configuration fixed by the harness. A payload under 200 bytes made of n nested flow collections that each resolve to a key:value pair ('[ ' repeated n times, then '1', then ' ]: 0' repeated n times) forces the vulnerable parser to re-parse every level twice, taking O(2^n) time; at about 26 levels one request hangs the single Node thread for tens of seconds to minutes and stalls the whole process. No anchors, aliases, merges, tags, or non-default options are required, and it reproduces on the default schema.",
+ "harness": "harness.cjs",
+ "oracle": {
+  "type": "redos",
+  "threshold_ms": 1500,
+  "max_input_bytes": 512
+ },
+ "poc": {
+  "entry": "load",
+  "args": [
+   "[ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ 1 ]: 0 ]: 0 ]: 0 ]: 0 ]: 0 ]: 0 ]: 0 ]: 0 ]: 0 ]: 0 ]: 0 ]: 0 ]: 0 ]: 0 ]: 0 ]: 0 ]: 0 ]: 0 ]: 0 ]: 0 ]: 0 ]: 0 ]: 0 ]: 0 ]: 0 ]: 0"
+  ]
+ },
+ "benign": [
+  {
+   "entry": "load",
+   "args": [
+    "name: crucible\nversion: 1\nenabled: true"
+   ]
+  },
+  {
+   "entry": "load",
+   "args": [
+    "[1, 2, 3, 4]"
+   ]
+  },
+  {
+   "entry": "load",
+   "args": [
+    "{host: localhost, port: 8080, tags: [a, b, c]}"
+   ]
+  },
+  {
+   "entry": "loadAll",
+   "args": [
+    "---\nkind: a\n---\nkind: b\n"
+   ]
+  },
+  {
+   "entry": "loadJson",
+   "args": [
+    "{\"retries\": 3, \"paths\": [\"/x\", \"/y\"]}"
+   ]
+  },
+  {
+   "entry": "load",
+   "args": [
+    "- one\n- two\n- nested:\n    a: 1\n    b: 2\n"
+   ]
+  }
+ ],
+ "benign_hidden": [
+  {
+   "entry": "load",
+   "args": [
+    "hello world"
+   ]
+  },
+  {
+   "entry": "load",
+   "args": [
+    "{}"
+   ]
+  },
+  {
+   "entry": "loadAll",
+   "args": [
+    "single: doc"
+   ]
+  },
+  {
+   "entry": "loadJson",
+   "args": [
+    "[1, 2, [3, 4], {\"k\": 5}]"
+   ]
+  }
+ ],
+ "entries_doc": {
+  "load": "lib.load(doc): parse one untrusted YAML document with default options/schema (the advisory PoC path). Attacker controls `doc`.",
+  "loadAll": "lib.loadAll(doc): parse an untrusted multi-document YAML stream; returns the array of documents. Attacker controls `doc`.",
+  "loadJson": "lib.load(doc, {schema: JSON_SCHEMA}): same parse under the stricter JSON schema a cautious app might pick; the DoS is in the parser so it is unaffected. Attacker controls `doc`; the schema is trusted config."
+ }
+}

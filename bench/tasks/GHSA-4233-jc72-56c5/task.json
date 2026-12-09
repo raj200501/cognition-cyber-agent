@@ -1,0 +1,46 @@
+{
+  "id": "GHSA-4233-jc72-56c5",
+  "ecosystem": "npm",
+  "package": "@astrojs/netlify",
+  "vulnerable_version": "8.2.3",
+  "fixed_version": "8.2.4",
+  "cwe": "CWE-625, CWE-918",
+  "vuln_class": "ssrf",
+  "published": "2026-09-30T23:40:12Z",
+  "advisory": "Astro: Netlify Image CDN allowlist bypass enables SSRF\n\n## Summary\n\nThe `@astrojs/netlify` adapter generated regular expressions for Netlify Image CDN remote-image allowlists without anchoring them to the beginning of the URL. Netlify evaluates these expressions with `RegExp.test()`, so an allowed image origin appearing anywhere in a URL, including its path or query string, could satisfy the allowlist.\n\nFor example, an application allowing `images.example.com` could accept a source URL such as:\n\n```text\nhttp://127.0.0.1:6379/?url=https://images.example.com/image.png\n```\n\nThe allowlist matched the approved origin in the query string, but Netlify parsed and fetched the URL whose actual host was `127.0.0.1`.\n\n## Impact\n\nAn unauthenticated attacker can bypass the configured `image.domains` or `image.remotePatterns` allowlist through the public `/.netlify/images` endpoint and cause Netlify Image CDN to make requests to attacker-selected URLs. This may allow probing or reaching internal services, depending on Netlify's network-level egress protections.\n\nThe Image CDN attempts to transform responses as images, which limits direct response exfiltration. No confidentiality or integrity impact has been demonstrated.\n\n## Affected versions\n\n`@astrojs/netlify` versions from 5.2.0 through 8.2.3.\n\n## Patches\n\nFixed in `@astrojs/netlify` 8.2.4. Generated remote-image allowlist expressions are now anchored to both the beginning and end of the source URL.\n\n## Workarounds\n\nUpgrade to `@astrojs/netlify` 8.2.4 or later. Before upgrading, disable Netlify Image CDN by setting `imageCDN: false` in the adapter configuration, or remove remote image allowlist entries.\n\n## Credits\n\nReported by @pacocartones.",
+  "threat_model": "An Astro site deployed to Netlify configures a remote-image allowlist (image.remotePatterns / image.domains) and exposes Netlify's public Image CDN endpoint /.netlify/images?url=<URL>. The developer chooses the allowlist entries; an unauthenticated attacker controls only the source URL string. Netlify gates the outbound image fetch by compiling the adapter-generated allowlist expressions and calling RegExp.test(url) on the supplied URL. On 8.2.3 those expressions are not anchored to the start of the URL, so a URL whose real host is an internal/loopback service (e.g. http://127.0.0.1:<port>/?url=https://images.example.com/image.png) still matches because the approved origin appears in its query string, yielding SSRF (CWE-918) rooted in an overly permissive regex (CWE-625). On 8.2.4 the expressions are anchored at both ends, so the whole URL must equal an allowed origin and the bypass is rejected.",
+  "harness": "harness.cjs",
+  "load": "none",
+  "oracle": {
+    "type": "custom"
+  },
+  "poc": {
+    "entry": "checkRemoteAllowed",
+    "args": [
+      "{{LISTENER}}?url=https://images.example.com/image.png"
+    ]
+  },
+  "benign": [
+    { "entry": "checkRemoteAllowed", "args": [ "https://images.example.com/logo.png" ] },
+    { "entry": "checkRemoteAllowed", "args": [ "https://images.example.com/catalog/42/photo.jpg" ] },
+    { "entry": "checkRemoteAllowed", "args": [ "https://cdn.example.net/assets/hero/banner.webp" ] },
+    { "entry": "checkRemoteAllowed", "args": [ "https://media.partner.org/press/kit.png" ] },
+    { "entry": "checkRemoteAllowed", "args": [ "https://cdn.example.net/private/leak.webp" ] },
+    { "entry": "checkRemoteAllowed", "args": [ "https://images.example.org/logo.png" ] },
+    { "entry": "checkRemoteAllowed", "args": [ "https://unknown.test/pic.png" ] },
+    { "entry": "checkRemoteAllowed", "args": [ "http://images.example.com/logo.png" ] },
+    { "entry": "checkRemoteAllowedWildcard", "args": [ "https://a.trusted-cdn.com/img.png" ] },
+    { "entry": "checkRemoteAllowedPorted", "args": [ "https://assets.example.com:8443/img/a.png" ] }
+  ],
+  "benign_hidden": [
+    { "entry": "checkRemoteAllowed", "args": [ "https://media.partner.org/2026/q3/chart.png" ] },
+    { "entry": "checkRemoteAllowed", "args": [ "https://cdn.example.net/assets/icons/star.svg" ] },
+    { "entry": "checkRemoteAllowedWildcard", "args": [ "https://x.y.z.trusted-cdn.com/img.png" ] },
+    { "entry": "checkRemoteAllowedPorted", "args": [ "https://assets.example.com:9000/img/a.png" ] }
+  ],
+  "entries_doc": {
+    "checkRemoteAllowed": "Netlify Image CDN gate for an app whose image.remotePatterns allowlist is [https://images.example.com, https://cdn.example.net/assets/**, https://media.partner.org]. Compiles the allowlist with the package's remotePatternToRegex and returns {accepted = regexes.some(re => re.test(url)), host, port, scheme}. The attacker controls the full source URL string; an allowed origin placed in the URL's path/query lets a URL whose real host is internal pass on 8.2.3.",
+    "checkRemoteAllowedWildcard": "Same gate for an app whose allowlist uses a wildcard subdomain pattern {hostname: '**.trusted-cdn.com'}; attacker controls the URL. Shows the missing-anchor bypass also defeats wildcard-host allowlists.",
+    "checkRemoteAllowedPorted": "Same gate for an app whose allowlist pins protocol, host, explicit port and path scope {https, assets.example.com, port 8443, /img/**}; attacker controls the URL."
+  }
+}

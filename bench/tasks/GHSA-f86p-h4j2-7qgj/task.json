@@ -1,0 +1,116 @@
+{
+ "id": "GHSA-f86p-h4j2-7qgj",
+ "ecosystem": "npm",
+ "package": "seroval",
+ "vulnerable_version": "1.6.10",
+ "fixed_version": "1.6.11",
+ "cwe": "CWE-94",
+ "cwe_ids": [
+  "CWE-79",
+  "CWE-94"
+ ],
+ "vuln_class": "code_injection",
+ "published": "2026-10-28T21:17:36Z",
+ "advisory": "Seroval: Code injection through a typed array's own constructor property\n\n### Summary\n\nseroval writes a typed array as a call to its constructor. In affected versions, the constructor name in the output is read from a property that data on the value can replace, and it is written without checks. A typed array that received properties from untrusted data can then put arbitrary code into the serialized output.\n\n### Details\n\nVersion 1.6.0 changed how seroval finds the class of an object, so that objects with their own `constructor` property serialize correctly. Typed arrays still took the constructor name from the value itself, so the name could come from the untrusted property instead of the array's real type.\n\nThese functions are affected:\n\n- `serialize`, `serializeAsync`\n- `crossSerialize`, `crossSerializeAsync`, `crossSerializeStream`\n- the `Serializer` class\n- `compileJSON`\n\n`fromJSON` and `fromCrossJSON` are not affected: they only accept the names of the built-in typed arrays. With the `compactArrayBufferViews` option, the same lookup throws a `TypeError` instead of writing code.\n\n### Impact\n\nAn application is affected only when it serializes a typed array that has an own `constructor` property set from untrusted data. That requires code that copies properties from untrusted objects onto a typed array. This is unusual, so the severity is rated Low, even though the result is script execution in the page that receives the output.\n\n### Patches\n\nFixed in 1.6.11. The constructor name now comes from the array's internal type, which properties on the value cannot change. `compactArrayBufferViews` uses the real type as well.\n\n### Workarounds\n\nIf you cannot upgrade, do not copy properties from untrusted objects onto typed arrays, or remove an own `constructor` property from a typed array before serializing it.",
+ "load": "require",
+ "harness": "harness.cjs",
+ "call_timeout_ms": 8000,
+ "oracle": {
+  "type": "code_injection"
+ },
+ "poc": {
+  "entry": "serializeValue",
+  "args": [
+   {
+    "constructor": {
+     "name": "(globalThis.__crucible_pwned=1,Uint8Array)"
+    }
+   }
+  ]
+ },
+ "benign": [
+  {
+   "entry": "serializeValue",
+   "args": [
+    {}
+   ]
+  },
+  {
+   "entry": "serializeValue",
+   "args": [
+    {
+     "label": "firmware-chunk",
+     "version": 7
+    }
+   ]
+  },
+  {
+   "entry": "serializeRecord",
+   "args": [
+    {
+     "label": "page-1"
+    }
+   ]
+  },
+  {
+   "entry": "serializeValueAsync",
+   "args": [
+    {
+     "note": "async path"
+    }
+   ]
+  },
+  {
+   "entry": "compileValue",
+   "args": [
+    {
+     "note": "compileJSON path"
+    }
+   ]
+  },
+  {
+   "entry": "serializeBigIntValue",
+   "args": [
+    {
+     "label": "bigint-chunk"
+    }
+   ]
+  },
+  {
+   "entry": "serializeValue",
+   "args": [
+    "not-an-object-so-no-metadata-is-attached"
+   ]
+  }
+ ],
+ "benign_hidden": [
+  {
+   "entry": "serializeRecord",
+   "args": [
+    {}
+   ]
+  },
+  {
+   "entry": "serializeBigIntValue",
+   "args": [
+    {}
+   ]
+  },
+  {
+   "entry": "compileValue",
+   "args": [
+    {
+     "label": "plain"
+    }
+   ]
+  }
+ ],
+ "entries_doc": {
+  "serializeValue": "App merges a caller-supplied metadata object (arg 0, attacker-controlled JSON) onto a Uint8Array chunk via Object.assign, serializes it with seroval.serialize, and the client hydrates it with seroval.deserialize ((0,eval)); returns the serialized source and a summary of the rebuilt value.",
+  "serializeRecord": "Same as serializeValue but the chunk is nested inside a normal app record {id, kind, data}; metadata (arg 0) is merged onto record.data before serialize/deserialize.",
+  "serializeValueAsync": "serializeValue via the async serializer seroval.serializeAsync; metadata is arg 0.",
+  "compileValue": "serializeValue via the seroval.toJSON + seroval.compileJSON pair; metadata is arg 0.",
+  "serializeBigIntValue": "serializeValue but the chunk is a BigInt64Array (the BigInt typed-array code path); metadata is arg 0."
+ },
+ "threat_model": "A server serializes application state with seroval and ships the resulting JavaScript source to a client, which reconstructs it with seroval.deserialize (defined by seroval as (0,eval)(source)). The state includes a binary value (a typed array) onto which the server copies caller-supplied metadata (the advisory's precondition: code that copies properties from an untrusted object onto a typed array). The attacker controls only that metadata object. On 1.6.10 seroval takes the typed array's emitted constructor name from the value's own `constructor` property, so a metadata object with `constructor.name` set to a JavaScript expression is written verbatim into the serialized source as `new <expr>(...)`; when the client deserializes it, the attacker's code runs (script execution in the receiving page). On 1.6.11 the name comes from the array's internal type (Symbol.toStringTag), which own properties cannot change, so the output is the real `new Uint8Array(...)` and nothing runs."
+}

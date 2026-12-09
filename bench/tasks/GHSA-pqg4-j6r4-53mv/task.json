@@ -1,0 +1,76 @@
+{
+ "id": "GHSA-pqg4-j6r4-53mv",
+ "ecosystem": "npm",
+ "package": "shell-quote",
+ "vulnerable_version": "1.10.0",
+ "fixed_version": "1.11.0",
+ "cwe": "CWE-78",
+ "vuln_class": "command_injection",
+ "published": "2026-10-06T13:40:36Z",
+ "advisory": "shell-quote: `quote()` command injection via a line terminator in a token after a `{ comment }` token\n\n### Impact\n\n`quote()` emits a `{ comment }` token as `#` followed by its text, which comments out the rest of the shell line, including the opening quote of any later string token. A line terminator in that later string ends the comment, and the rest of the string is parsed as shell input:\n\n```js\nquote(['echo', 'ok', { comment: 'x' }, 'a\\nid;#']);\n// echo ok #x 'a\n// id;#'\n```\n\nPassed to `sh`, `bash`, `dash`, `ksh`, or `zsh`, this runs `id`.\n\n`parse()` emits a comment token for a `#` in the middle of a word (for example `http://example.com/#frag`), so callers that combine `parse()` output with another untrusted string, such as `quote(parse(untrustedCommand).concat(untrustedArg))`, are affected. The fix for CVE-2026-9277 rejected line terminators in the comment's own text, but not in the tokens after it.\n\nExploitation requires an attacker-controlled string containing a line terminator that follows a `{ comment }` token in the same `quote()` call.\n\n### Patches\n\nFixed in v1.11.0: `quote()` throws a `TypeError` when a string after a `{ comment }` token contains a line terminator (`\\n`, `\\r`, U+2028, or U+2029).\n\n### Workarounds\n\nDrop every token after a `{ comment }` token before calling `quote()`, or reject line terminators in untrusted strings. Separately, do not append other shell text after `quote()` output that contains a comment, since the comment swallows it.",
+ "threat_model": "A command-runner service uses shell-quote to build shell command lines from user data and executes them with /bin/sh. The developer fixes the configuration (an allowlist of base commands) and relies on shell-quote's parse()/quote() to neutralize shell metacharacters so attacker data is carried as inert literal arguments. The attacker controls ONLY request data: a saved command-line string and a dynamic argument that the app tokenizes, appends, and re-serializes (quote(parse(cmd).concat([arg]))), or an argument appended after an app-supplied audit { comment } token. On 1.10.0 a line terminator in a string token that follows a comment token ends the comment and the remainder is parsed by the shell as a new command, so the attacker runs an arbitrary command despite the allowlist. On 1.11.0 quote() throws a TypeError for that input, so nothing is executed.",
+ "harness": "harness.cjs",
+ "oracle": {
+  "type": "command_injection"
+ },
+ "poc": {
+  "entry": "runTemplate",
+  "args": [
+   "echo ok #x",
+   "a\n>PWNED;#"
+  ]
+ },
+ "benign": [
+  {
+   "entry": "runTemplate",
+   "args": ["echo hello world", "extra"]
+  },
+  {
+   "entry": "runTemplate",
+   "args": ["echo first second", "third arg"]
+  },
+  {
+   "entry": "runTemplate",
+   "args": ["echo keep #note", "tail"]
+  },
+  {
+   "entry": "runTemplate",
+   "args": ["true", "ignored"]
+  },
+  {
+   "entry": "runTagged",
+   "args": ["build-42", "payload"]
+  },
+  {
+   "entry": "runTagged",
+   "args": ["audit-note", "value"]
+  },
+  {
+   "entry": "preview",
+   "args": [["echo", "a", "b c"]]
+  },
+  {
+   "entry": "preview",
+   "args": [["git", "commit", "-m", "initial commit"]]
+  }
+ ],
+ "benign_hidden": [
+  {
+   "entry": "runTemplate",
+   "args": ["echo alpha beta", "gamma"]
+  },
+  {
+   "entry": "runTagged",
+   "args": ["req-7", "ok"]
+  },
+  {
+   "entry": "preview",
+   "args": [["ls", "-la", "my dir"]]
+  }
+ ],
+ "entries_doc": {
+  "runTemplate": "Saved-command runner POST {commandLine, argument}: the app tokenizes commandLine with parse(), requires the first token to be an allowlisted base command, appends the dynamic argument as its own token, re-serializes with quote(), and runs the result via /bin/sh -c. Both commandLine and argument are attacker-controlled strings (the advisory's quote(parse(untrustedCommand).concat(untrustedArg))). Returns {ran,status,stdout,stderr}.",
+  "runTagged": "Annotated runner POST {label, argument}: the app builds quote([echo, {comment: label}, argument]) -- tagging the command with an audit comment then appending a user argument -- and runs it via /bin/sh -c. Attacker controls label and argument. Returns {ran,status,stdout,stderr}.",
+  "preview": "Command-string builder POST {tokens}: returns quote(tokens) for the app to store/log/display; nothing is executed. The attacker controls the token array (JSON, may contain {comment}/{op} objects)."
+ }
+}

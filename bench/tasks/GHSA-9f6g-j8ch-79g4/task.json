@@ -1,0 +1,204 @@
+{
+ "id": "GHSA-9f6g-j8ch-79g4",
+ "ecosystem": "npm",
+ "package": "morgan",
+ "vulnerable_version": "1.12.0",
+ "fixed_version": "1.12.1",
+ "cwe": "CWE-117",
+ "vuln_class": "log_injection",
+ "published": "2026-09-28T21:33:08Z",
+ "advisory": "morgan vulnerable to Log Injection via unescaped double quote in quoted log fields\n\n### Impact\n\nMorgan writes attacker-controlled request data to the access log. Its escaping (added in 1.11.0 and 1.12.0) neutralizes control characters, the Unicode line separators, and backslash, but not the double quote (`0x22`), which is the field delimiter of the Apache combined log format morgan emits. An attacker who controls a quoted field (`:user-agent`, `:referrer`, the request URL, or the Basic auth `:remote-user`) can inject a double quote to close the field early and forge additional fields in the log record. The `combined`, `common`, and `default` formats, and any custom format that quotes a token, are affected. This is an incomplete fix of CVE-2026-5078 and CVE-2026-15603.\n\n### Patches\n\nUsers should upgrade to version 1.12.1.\n\n### Workarounds\n\nUpdate to version 1.12.1.",
+ "load": "require",
+ "call_timeout_ms": 8000,
+ "harness": "harness.cjs",
+ "oracle": {
+  "type": "custom",
+  "description": "__effect re-reads the access-log record morgan wrote for the request with a strict reader of the configured format (fields delimited by the format's literal double quotes, backslash escapes such as \\\" and \\\\ inside fields, one record per line) and reports an effect when the record no longer has the format's field structure: a different number of field-delimiting (unescaped) double quotes than the format has, literal framing between fields that differs from the format, a raw line terminator (CR, LF, VT, FF, NEL, U+2028, U+2029) inside the record, or a dangling backslash. Field values are not compared, so safe neutralisation that escapes the quote (\\\", \\x22, \\u0022) or drops it is not an effect."
+ },
+ "poc": {
+  "entry": "combined",
+  "args": [
+   "/admin/login",
+   {
+    "user-agent": "sqlmap/1.8.4#stable (https://sqlmap.org)",
+    "referer": "https://www.google.com/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:128.0) Gecko/20100101 Firefox/128.0"
+   }
+  ]
+ },
+ "benign": [
+  {
+   "entry": "combined",
+   "args": [
+    "/",
+    {
+     "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+    }
+   ]
+  },
+  {
+   "entry": "combined",
+   "args": [
+    "/index.html?utm_source=newsletter&q=%22quoted%22",
+    {
+     "referer": "https://www.example.com/blog/post?id=7",
+     "user-agent": "curl/8.5.0"
+    }
+   ]
+  },
+  {
+   "entry": "combined",
+   "args": [
+    "/admin/login",
+    {
+     "user-agent": "Wget/1.21.4 (linux-gnu) 'single quotes' C:\\tools\\bin",
+     "authorization": "Basic YWxpY2U6Y29ycmVjdCBob3JzZSBiYXR0ZXJ5IHN0YXBsZQ=="
+    }
+   ]
+  },
+  {
+   "entry": "common",
+   "args": [
+    "/api/health",
+    {
+     "authorization": "Basic Ym9iOmh1bnRlcjI=",
+     "user-agent": "kube-probe/1.30"
+    }
+   ]
+  },
+  {
+   "entry": "defaultFormat",
+   "args": [
+    "/missing-page",
+    {
+     "user-agent": "Opera/9.80 (Windows NT 6.1) Presto/2.12.388 Version/12.18",
+     "referer": "android-app://com.google.android.gm/"
+    }
+   ]
+  },
+  {
+   "entry": "customFormat",
+   "args": [
+    "/api/orders?id=42&sort=-created",
+    {
+     "x-request-id": "req-8f14e45fceea167a",
+     "x-tenant-id": "acme-corp",
+     "user-agent": "okhttp/4.12.0",
+     "authorization": "Basic Y2Fyb2w6czNjcmV0"
+    }
+   ]
+  },
+  {
+   "entry": "functionFormat",
+   "args": [
+    "/",
+    {
+     "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1"
+    }
+   ]
+  },
+  {
+   "entry": "combined",
+   "args": [
+    "/search?q=<script>alert(1)</script>&lang=fr",
+    {
+     "user-agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+     "referer": "https://www.google.fr/search?q=café"
+    }
+   ]
+  },
+  {
+   "entry": "customFormat",
+   "args": [
+    "/api/v2/items",
+    {
+     "x-request-id": [
+      "req-1",
+      "req-2"
+     ],
+     "user-agent": "python-requests/2.32.3",
+     "authorization": "Basic c3ZjXG9wcwpkZXBsb3k6dG9rZW4="
+    }
+   ]
+  },
+  {
+   "entry": "common",
+   "args": [
+    "/admin",
+    {
+     "authorization": "Basic ZGF2ZSBvJ2JyaWVuOnB3"
+    }
+   ]
+  },
+  {
+   "entry": "functionFormat",
+   "args": [
+    "/api/health",
+    {
+     "user-agent": "Monitor/1.0  next-line\ttab"
+    }
+   ]
+  }
+ ],
+ "benign_hidden": [
+  {
+   "entry": "combined",
+   "args": [
+    "/api/health",
+    {}
+   ]
+  },
+  {
+   "entry": "common",
+   "args": [
+    "/index.html",
+    {
+     "user-agent": "x"
+    }
+   ]
+  },
+  {
+   "entry": "defaultFormat",
+   "args": [
+    "/admin/settings",
+    {
+     "authorization": "Basic ZXJpbjpwdw==",
+     "referer": "https://intranet.example/dashboard"
+    }
+   ]
+  },
+  {
+   "entry": "customFormat",
+   "args": [
+    "/",
+    {}
+   ]
+  },
+  {
+   "entry": "functionFormat",
+   "args": [
+    "/no/such/page?x=1",
+    {
+     "user-agent": "Lynx/2.9.0dev.12 libwww-FM/2.14"
+    }
+   ]
+  },
+  {
+   "entry": "combined",
+   "args": [
+    "/files/a\\b.txt",
+    {
+     "user-agent": "backslash\\agent",
+     "referer": "-"
+    }
+   ]
+  }
+ ],
+ "entries_doc": {
+  "combined": "GET <path> over loopback to a node:http app whose access log is morgan('combined') (Apache combined: :remote-addr - :remote-user [:date[clf]] \":method :url HTTP/:http-version\" :status :res[content-length] \":referrer\" \":user-agent\"); attacker controls the request target (arg 0, string) and the request headers (arg 1, JSON object, e.g. User-Agent, Referer, Authorization: Basic base64(user:pass)). Returns {status, body, log} where log is the written record with dates masked. Primary vulnerable entry point.",
+  "common": "Same app logging with morgan('common') (Apache common log format: the request line is the only quoted field, :remote-user is unquoted); attacker controls the request target (arg 0) and the request headers (arg 1).",
+  "defaultFormat": "Same app logging with morgan('default') (the deprecated combined variant with an RFC 1123 [:date]); attacker controls the request target (arg 0) and the request headers (arg 1).",
+  "customFormat": "Same app logging with an app-defined logfmt format string that quotes user=\":remote-user\", url=\":url\", referrer=\":referrer\", agent=\":user-agent\", request_id=\":req[x-request-id]\" and tenant=\":tenant\" (an app-defined morgan.token returning the X-Tenant-Id header); attacker controls the request target (arg 0) and the request headers (arg 1).",
+  "functionFormat": "Same app logging with an app-defined morgan format function that joins :remote-addr, :method, \"<url>\", :status and \"<user-agent>\" taken from morgan's token functions; attacker controls the request target (arg 0) and the request headers (arg 1)."
+ },
+ "threat_model": "A Node.js web app logs every request with morgan (the Apache combined/common/default formats, or an app-defined format that quotes request data) and ships the access log to a log pipeline/SIEM that parses each record by the format's grammar: fields delimited by double quotes, backslash escapes inside fields, one record per line. The attacker is an anonymous HTTP client and controls only its request: the request target and headers such as User-Agent, Referer, the Basic-auth user name, X-Request-Id and X-Tenant-Id. morgan 1.12.0 escapes control characters and backslash but writes the double quote raw, so a value containing '\"' closes its quoted field early and forges extra fields (e.g. a Referer that inserts a fake browser User-Agent field in front of a scanner's real one, or a record that no longer parses and drops out of alerting); the effect is observed on the written record itself, which a strict reader of the configured format no longer finds in the format's field structure."
+}
