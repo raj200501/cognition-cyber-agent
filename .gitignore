@@ -1,0 +1,9 @@
+# local caches / scratch
+.cache/
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+/work/
+# Never commit details of unfixed real-world findings (coordinated disclosure).
+/private/

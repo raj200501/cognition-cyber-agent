@@ -1,0 +1,10 @@
+[project]
+name = "crucible"
+version = "0.1.0"
+description = "Executable-oracle infrastructure for evaluating security agent teams"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+markers = ["network: needs npm/PyPI registry access"]
+testpaths = ["tests"]

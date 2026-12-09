@@ -1,0 +1,8 @@
+{
+  "name": "crucible-runners",
+  "private": true,
+  "description": "Node-side helpers for crucible oracles",
+  "dependencies": {
+    "parse5": "7.3.0"
+  }
+}
