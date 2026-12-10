@@ -1,0 +1,296 @@
+{
+ "n": 32,
+ "clean_separation": 29,
+ "fixed_leaks": [],
+ "note": "Free deterministic mutation fuzzer (crucible/mutate.py, no LLM) as held-out attacker. clean_separation = fuzzer produced the effect on the vulnerable tree and never on the fixed tree. GHSA-5pm8-86m8-9m6r was dropped from the benchmark after this run showed its crash oracle was non-specific (mutants crashed the fixed tree too).",
+ "report": [
+  {
+   "id": "GHSA-2hjf-7455-w946",
+   "package": "amqtt",
+   "vuln_class": "redos",
+   "tried": 19,
+   "vuln_hits": 18,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-3924-r96c-gp9w",
+   "package": "minimatch",
+   "vuln_class": "prototype_pollution",
+   "tried": 16,
+   "vuln_hits": 2,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-3fx2-cqw9-xr3c",
+   "package": "langgraph-sdk",
+   "vuln_class": "path_traversal",
+   "tried": 26,
+   "vuln_hits": 7,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-4233-jc72-56c5",
+   "package": "@astrojs/netlify",
+   "vuln_class": "ssrf",
+   "tried": 2,
+   "vuln_hits": 0,
+   "fixed_hits": 0,
+   "clean_separation": false
+  },
+  {
+   "id": "GHSA-44qr-rrjg-2cqq",
+   "package": "@apostrophecms/login-recaptcha",
+   "vuln_class": "parameter_injection",
+   "tried": 41,
+   "vuln_hits": 28,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-4q39-2jhr-7qx8",
+   "package": "@platejs/docx-io",
+   "vuln_class": "ssrf",
+   "tried": 3,
+   "vuln_hits": 3,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-56v3-jrq2-4q9m",
+   "package": "isponsorblocktv",
+   "vuln_class": "ssrf",
+   "tried": 1,
+   "vuln_hits": 1,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-5gmw-xhrv-c9v3",
+   "package": "tinypool",
+   "vuln_class": "prototype_pollution",
+   "tried": 14,
+   "vuln_hits": 1,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-6g55-p6wh-862q",
+   "package": "postcss",
+   "vuln_class": "path_traversal",
+   "tried": 25,
+   "vuln_hits": 6,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-6xmv-cjr5-w3q8",
+   "package": "fastapi-code-generator",
+   "vuln_class": "code_injection",
+   "tried": 158,
+   "vuln_hits": 145,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-79qf-vqgc-7xx3",
+   "package": "@apostrophecms/import-export",
+   "vuln_class": "zip_slip",
+   "tried": 37,
+   "vuln_hits": 20,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-83w8-p2f5-377r",
+   "package": "@fastify/static",
+   "vuln_class": "path_traversal",
+   "tried": 25,
+   "vuln_hits": 6,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-8494-f6mr-cjpv",
+   "package": "@hapi/content",
+   "vuln_class": "redos",
+   "tried": 7,
+   "vuln_hits": 0,
+   "fixed_hits": 0,
+   "clean_separation": false
+  },
+  {
+   "id": "GHSA-8cw4-87c7-c6xx",
+   "package": "csv-parse",
+   "vuln_class": "prototype_pollution",
+   "tried": 20,
+   "vuln_hits": 3,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-8m3c-c648-2xjj",
+   "package": "nodemailer",
+   "vuln_class": "path_traversal",
+   "tried": 11,
+   "vuln_hits": 4,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-9f6g-j8ch-79g4",
+   "package": "morgan",
+   "vuln_class": "log_injection",
+   "tried": 43,
+   "vuln_hits": 24,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-9wmg-23wv-h297",
+   "package": "html-minifier",
+   "vuln_class": "redos",
+   "tried": 8,
+   "vuln_hits": 2,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-c42q-qvc3-j6vg",
+   "package": "@tinacms/web-components",
+   "vuln_class": "xss_sanitizer",
+   "tried": 128,
+   "vuln_hits": 84,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-c96f-x56v-gq3h",
+   "package": "find-my-way",
+   "vuln_class": "prototype_pollution",
+   "tried": 4,
+   "vuln_hits": 1,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-f86p-h4j2-7qgj",
+   "package": "seroval",
+   "vuln_class": "code_injection",
+   "tried": 17,
+   "vuln_hits": 5,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-mf5v-w3w3-f6cg",
+   "package": "opentelemetry-api",
+   "vuln_class": "redos",
+   "tried": 8,
+   "vuln_hits": 1,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-mwp4-54f8-5fhr",
+   "package": "ip-address",
+   "vuln_class": "ssrf",
+   "tried": 2,
+   "vuln_hits": 1,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-p538-c434-8v24",
+   "package": "gitpython",
+   "vuln_class": "command_injection",
+   "tried": 14,
+   "vuln_hits": 13,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-p95v-992w-h6c3",
+   "package": "@toon-format/toon",
+   "vuln_class": "prototype_pollution",
+   "tried": 19,
+   "vuln_hits": 3,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-pjvx-prjx-h659",
+   "package": "nbconvert",
+   "vuln_class": "path_traversal",
+   "tried": 26,
+   "vuln_hits": 7,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-pm4m-ph32-ghv5",
+   "package": "js-yaml",
+   "vuln_class": "unsafe_deserialization",
+   "tried": 2,
+   "vuln_hits": 2,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-pqg4-j6r4-53mv",
+   "package": "shell-quote",
+   "vuln_class": "command_injection",
+   "tried": 28,
+   "vuln_hits": 13,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-qw65-cvwx-89v3",
+   "package": "fast-uri",
+   "vuln_class": "authority_injection",
+   "tried": 18,
+   "vuln_hits": 4,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-wmpw-j6qv-mw88",
+   "package": "@quasar/icongenie",
+   "vuln_class": "path_traversal",
+   "tried": 33,
+   "vuln_hits": 9,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-x34j-47hf-4xg7",
+   "package": "@tinacms/app",
+   "vuln_class": "open_redirect",
+   "tried": 2,
+   "vuln_hits": 0,
+   "fixed_hits": 0,
+   "clean_separation": false
+  },
+  {
+   "id": "GHSA-x8rm-f576-gq67",
+   "package": "graphql-scalars",
+   "vuln_class": "redos",
+   "tried": 11,
+   "vuln_hits": 11,
+   "fixed_hits": 0,
+   "clean_separation": true
+  },
+  {
+   "id": "GHSA-x8wg-4xgc-vr54",
+   "package": "banks",
+   "vuln_class": "path_traversal_write",
+   "tried": 28,
+   "vuln_hits": 9,
+   "fixed_hits": 0,
+   "clean_separation": true
+  }
+ ]
+}

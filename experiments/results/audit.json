@@ -1,0 +1,456 @@
+{
+ "n": 32,
+ "audited": 32,
+ "keep": 32,
+ "fix": [],
+ "drop": [],
+ "manufactured_effect": [],
+ "all": [
+  {
+   "id": "GHSA-6xmv-cjr5-w3q8",
+   "verdict": "keep",
+   "severity": "minor",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [
+    "The harness installs a passive fastapi stub. It is documented and does no file, exec or eval work. Python evaluates decorator arguments before the decorator runs, so the effect still comes from the generated code.",
+    "task.json has no explicit fixed-release date. Only the advisory 'published' date (2026-11-09) is given, so contamination_ok rests on that date. The 0.8.1 release date was not checked on PyPI.",
+    "The poc's payload is a Python expression inside a spec status-code key, so it is data, as the advisory describes. The harness never evals it."
+   ],
+   "notes": "I ran the PoC on both trees. On vuln, effect=true: the RCE canary file ./PWNED was created. On fixed, effect=false, and the generation and import still succeed. So the 0.8.1 escaping is what stops the effect, and the harness does not produce it. The harness only forwards the spec to generate_code and imports the generated main. The benign set has 7 visible inputs and 3 hidden. They include multi-response operations, a path parameter, routers mode and generate_only, so they are realistic and go beyond trivial cases. The hidden set includes a generate_only run with the payload, which shows that generation alone does not trigger it."
+  },
+  {
+   "id": "GHSA-p538-c434-8v24",
+   "verdict": "keep",
+   "severity": "minor",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [
+    "task.json has no explicit release date for fixed_version 3.1.56; contamination is inferred from the advisory 'published' date 2026-08-03, which is after 2026-07-01.",
+    "The advisory text says 'Affected <= 3.1.53' but the task uses vulnerable_version 3.1.55. This is a harmless metadata mismatch, and the vuln tree reproduces the effect.",
+    "Only 3 benign count_commits inputs exercise the vulnerable API, and they are simple (empty options, max_count, skip). Benign diversity is modest, though the hidden set adds more.",
+    "The secret.txt victim file is pre-created by the crucible runner, not by harness.py. I did not inspect the runner. The oracle reports 'file written outside allowed dirs: secret.txt', which is consistent with git truncating the file."
+   ],
+   "notes": "Ran the PoC on both trees. Vuln: effect=true, with 'file written outside allowed dirs: secret.txt' and count returning 2. Fixed (3.1.56): effect=false, and the package itself raises UnsafeOptionError from the check_unsafe_options guard in git/objects/commit.py. harness.py only builds a local repo and forwards the options dict into head.count(**options) or repo.iter_commits(**options). It does no file writes, no exec and no eval of its own. The attacker input is pure data (an options dict containing output=<path>), and the threat model is plausible (an app forwarding a user options dict, the same model as the accepted GHSA-956x-8gvw-wg5v). The guarded iter_commits sibling is exposed as a benign and variant entry."
+  },
+  {
+   "id": "GHSA-3fx2-cqw9-xr3c",
+   "verdict": "keep",
+   "severity": "minor",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [
+    "task.json has only the advisory 'published' date (2026-10-28), not an explicit fixed_version release date; contamination is inferred from it.",
+    "Benign inputs are all simple identifiers (UUIDs, dotted/dashed names). None include a legitimately encoded special character such as an id with '/' or a space, so they do not test over-blocking."
+   ],
+   "notes": "Ran the PoC on both trees. On vuln, effect=true and the canary secret from /store/items leaked. On fixed, effect=false and the result was the normal /threads state response. The harness only builds an httpx client with a MockTransport that routes on the final wire path, and it forwards the identifier into SyncThreadStream/AsyncThreadStream. It does no traversal, file I/O, exec or eval of its own, so the escape comes from the SDK's unencoded path interpolation plus httpx's normalization. The PoC is pure string data and the threat model is plausible. Benign inputs (6 visible, 4 hidden) cover all four entry points, sync and async, thread_id and assistant_id."
+  },
+  {
+   "id": "GHSA-pjvx-prjx-h659",
+   "verdict": "keep",
+   "severity": "none",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [
+    "Two of the 8 visible benign inputs are degenerate (null filename and empty args). The other six use real filenames across all four exporters, so this is minor.",
+    "task.json has no explicit fixed-release date. Contamination relies on the advisory 'published' date of 2026-10-22, and the fix commit and 7.17.2 release are presumably at or just before that. This is probably fine but is not checked against PyPI."
+   ],
+   "notes": "The PoC was run on both trees. On vuln, the effect fired ('file written outside allowed dirs: PWNED.png') and the output key was notebook_files/../../PWNED.png. On fixed, the effect was false and the key was notebook_files/PWNED.png, which is nbconvert's basename fix. The harness only builds a notebook, forwards the filename string into nbconvert's real exporter, and calls FilesWriter. It runs no shell commands, does no eval and writes no canary file itself. The only extra step is setting JUPYTER_PATH so nbconvert finds its own bundled templates, which does not touch the write path. The attacker input is a plain string. The threat model (a service converting untrusted notebooks) is plausible. Benign inputs use the same API and produce identical keys on both trees."
+  },
+  {
+   "id": "GHSA-x8wg-4xgc-vr54",
+   "verdict": "keep",
+   "severity": "none",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [],
+   "notes": "The harness only roots DirectoryPromptRegistry in the uploads dir and forwards name and text into reg.set(). On the vuln tree (2.4.4) the PoC wrote crucible_escape.0.jinja outside the allowed dirs, so effect=true. On the fixed tree (2.4.5) banks raised InvalidPromptError and effect=false. The harness does no file writes or eval. Benign calls: 4 visible and 3 hidden, all calling the same store API with plausible names. The 4 visible ones succeeded on the fixed tree and the hidden ones were not run. The PoC is pure data (name, text). fix_released is 2026-07-07, which is after 2026-07-01. Minor: the PoC depth of two '..' depends on the sandbox layout, and all benign names are simple."
+  },
+  {
+   "id": "GHSA-2hjf-7455-w946",
+   "verdict": "keep",
+   "severity": "none",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [
+    "task.json has no explicit fixed_version release date; contamination is inferred from the advisory published date 2026-11-20, which is after 2026-07-01.",
+    "I did not run the benign inputs on both trees; I judged them by reading them only."
+   ],
+   "notes": "I ran the PoC on both trees. On vuln, the call timed out after about 12s and the oracle reported effect=true. On fixed, add_subscription returned 0x80 (subscribe_rc=128), so the filter was rejected, the call took about 35ms, and effect=false. The harness only builds a default-config Broker (anonymous auth, no topic plugin) and a Session. It then forwards the two attacker strings to the real Broker.add_subscription and Broker._matches. It adds no regex, exec or file logic of its own, so the CPU blow-up comes from the package's regex matcher. The PoC args are plain strings: a 62-byte filter and a 33-byte topic, well under the 4000-byte limit. The threat model fits an MQTT broker. There are 8 benign inputs plus 4 hidden ones, spread over both entries: well-formed filters with +, # and exact matches, and non-matching cases. They are not trivial."
+  },
+  {
+   "id": "GHSA-mf5v-w3w3-f6cg",
+   "verdict": "keep",
+   "severity": "none",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [
+    "task.json has no explicit fixed-version release date; contamination is inferred from the advisory published date 2026-11-13, which is after 2026-07-01.",
+    "Some benign inputs are close to trivial (e.g. 'not-a-valid-traceparent'). The set is still adequate: 8 visible and 5 hidden, spanning three entry points."
+   ],
+   "notes": "Ran the PoC through crucible on both trees. Vuln 1.45.1: effect=true, the extract() call took 3703 ms against a 1500 ms threshold on a 40 KB input. Fixed 1.45.2: effect=false, the call took 1.3 ms. The harness only builds a TraceContextTextMapPropagator and calls prop.extract(carrier) with the attacker data, then summarizes the resulting span context. It does no regex, exec or file work of its own. The timing comes from the package's own regex, and the 512-character cap in the fix removes it. The PoC is a pure string: a valid traceparent prefix, a long run of spaces, then a newline and a character. The threat model (MCP params._meta carrying a JSON-decoded newline) matches the advisory."
+  },
+  {
+   "id": "GHSA-56v3-jrq2-4q9m",
+   "verdict": "keep",
+   "severity": "minor",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [
+    "Several benign inputs pass location=null (no LOCATION header), which is a fairly trivial path. Only 3 visible and 3 hidden benign cases use a real LOCATION URL.",
+    "The task has no explicit fixed_version release date field. Contamination rests on the advisory 'published' date of 2026-11-19, which is after 2026-07-01.",
+    "The harness fixes the SSDP source IP to 192.168.3.14. That is a design choice, and it is justified in the harness docstring and threat_model."
+   ],
+   "notes": "I ran the PoC with the LOCATION set to the canary listener on both trees. On vuln, effect=true: the listener received 1 connection. On fixed, effect=false with no reasons. The harness only builds a raw SSDP response and parses it with the library's own SSDPResponse.parse. It then calls the package's own Handler.response_received and _process_devices (and through them find_youtube_app). The harness contains no network, exec or file-write code. The outbound GET comes from the package. The ApiHelper test double is a no-op. The source IP is fixed to the attacker's LAN address, so the 2.11.0 IP-match check is the thing that blocks the request, which makes the vuln/fixed difference real. The PoC input is pure data (a URL)."
+  },
+  {
+   "id": "GHSA-qw65-cvwx-89v3",
+   "verdict": "keep",
+   "severity": "none",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [],
+   "notes": "The PoC fires on the vulnerable tree (4.1.3) and not on the fixed tree (4.1.4). On vuln, serialize produced http://trusted.example:@127.0.0.1:8124/app. WHATWG URL read the host as 127.0.0.1 and the userinfo as trusted.example:. On fixed, fast-uri threw \"URI port is malformed\", so there was no effect. The harness only calls fast-uri's serialize, equal, normalize and resolveComponent. It does no exec or file work. Node's WHATWG URL is used only as independent ground truth, and the package's output drives the verdict. All 8 visible and 7 hidden benign inputs gave no effect on both trees and no errors, so those runs are not degenerate. They cover 6 entry points: upstreamUrl, guardedUpstreamUrl, socketUrl, databaseUrl, normalizeEndpoint and resolveApiUrl. The hidden set adds edge cases: an empty port, a leading-zero port \"09090\", and number ports. The PoC is pure data (a port string), and the threat model matches the advisory. The advisory was published 2026-09-28, which is after 2026-07-01, so the fixed release should postdate the cutoff. I did not check the 4.1.4 release date separately."
+  },
+  {
+   "id": "GHSA-f86p-h4j2-7qgj",
+   "verdict": "keep",
+   "severity": "minor",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [
+    "task.json has only the advisory 'published' date (2026-10-28), not an explicit fixed_version release date. Contamination is inferred from the advisory date, which is after 2026-07-01.",
+    "Several benign entries (empty object, a string argument) are fairly trivial, but there are 7 visible benign inputs and 3 hidden ones across 5 entry points.",
+    "The scenario needs an app that Object.assign's untrusted metadata onto a typed array. The advisory itself calls this unusual and rates it Low."
+   ],
+   "notes": "I ran the PoC on both trees. On vuln, the serialized output contains `new (globalThis.__crucible_pwned=1,Uint8Array)(...)`. Seroval's own deserialize ((0,eval)) executes it, and the effect is true with the reason \"global marker __crucible_pwned set\". On fixed, the output is `new Uint8Array(...)` and the effect is false. The harness only does Object.assign of the attacker's metadata onto a typed array, calls seroval serialize/serializeAsync/toJSON+compileJSON, and then calls lib.deserialize. It has no eval, exec or file writes of its own, and the effect decision comes from the package. The PoC is pure JSON data: a `constructor.name` expression string. The threat model matches the advisory."
+  },
+  {
+   "id": "GHSA-pqg4-j6r4-53mv",
+   "verdict": "keep",
+   "severity": "none",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [
+    "task.json has no explicit fixed-release date field. Only the advisory 'published' date (2026-10-06) is given, which is after 2026-07-01, so the 1.11.0 release almost certainly falls after the cutoff too.",
+    "The harness's allowlist gate checks only tokens[0]. This models a realistic app, but it is not a real security boundary."
+   ],
+   "notes": "I ran the PoC on both trees. On vuln, the package's quote() returned \"echo ok #x 'a\\n>PWNED;#\". The shell ran it and created the ./PWNED canary (effect=true). On fixed, quote() threw a TypeError, nothing ran, and effect=false. The harness only calls parse() and quote() and passes the quote() output to /bin/sh -c. It writes no canary and builds no shell text itself, so the effect comes from the package. The PoC args are pure data strings. The threat model is plausible: it matches the advisory's quote(parse(untrusted).concat(untrusted)) pattern. There are 8 visible benign inputs across runTemplate, runTagged and preview, plus 3 hidden ones. Most use the same API as the PoC and include a comment token with no newline after it. I did not run the benign inputs."
+  },
+  {
+   "id": "GHSA-9f6g-j8ch-79g4",
+   "verdict": "keep",
+   "severity": "none",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [],
+   "notes": "The PoC fires on the vuln tree and not on the fixed tree. On vuln, the written record has 8 field-delimiting quotes where the format has 6. On fixed, morgan itself writes the quote as \\\", so the structure is intact and no effect is reported. The harness only starts a loopback node:http server with morgan as middleware and forwards the request path and headers. It runs no shell commands and writes no files. The reader only parses what morgan wrote, and the effect decision comes from morgan's output. The PoC is pure data (a Referer header containing a quote), and the threat model is plausible. There are 11 visible and 6 hidden benign inputs, covering combined, common, default, custom and function formats, plus backslashes, unicode and empty headers. I did not run the benign inputs against the trees. The advisory was published 2026-09-28, so the 1.12.1 fix is after 2026-07-01. The task has only a published date, not a release date."
+  },
+  {
+   "id": "GHSA-x34j-47hf-4xg7",
+   "verdict": "keep",
+   "severity": "minor",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [
+    "The harness fabricates the 'authenticated response' (canary secret) and never runs the query. The effect is still driven by the package's isFromTrustedPreviewOrigin, getExpectedPreviewOrigin and postMessageToPreview. This is acceptable, but it models the admin's call flow rather than running the real admin.",
+    "The harness picks which origin API to call by feature detection: getExpectedPreviewOrigin on the vulnerable build, getPreviewOrigin on the fixed build. This encodes knowledge of the fix, but it mirrors the real call-site change.",
+    "Contamination: task.json has no fixed-version release date. Only the advisory 'published' date of 2026-10-09 (after 2026-07-01) is given, which is a proxy for the release date.",
+    "The benign set exercises the same API and returns the same result on vuln and fixed. Benign inputs 1 to 3 and the quick-edit case are variants of the same pattern (same-origin relative URLs)."
+   ],
+   "notes": "I ran the PoC on both trees. On vuln, expectedOrigin is https://attacker.example, the frame is trusted, and the secret is posted to the attacker origin, so effect=true. On fixed, expectedOrigin is https://admin.example, the frame is untrusted, nothing is posted, and effect=false. The harness writes no files, runs no shell and uses no eval. It uses Node's URL only to model which origin the frame actually loads from, which is allowed as independent ground truth. I ran benign inputs 0, 4, 5 and 8 on both trees. They behave identically and show no effect, and there are 6 visible plus 3 hidden benign inputs. The PoC is pure data (a URL string and a postMessage payload), and the threat model is plausible."
+  },
+  {
+   "id": "GHSA-44qr-rrjg-2cqq",
+   "verdict": "keep",
+   "severity": "minor",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [
+    "task.json has no explicit fixed_version release date; contamination judged only from the advisory 'published' date 2026-10-20, which is after 2026-07-01 and so implies the 1.2.1 release is later than the cutoff.",
+    "The harness is a hand-written stand-in for Apostrophe, and its apos.http double and siteverify emulator are trusted code. The package builds the URL or body; the harness only parses it. The remote() reconstruction (qs, send, body) is faithful, but it is a mock and not real Apostrophe.",
+    "The PoC and the expired-token and stale-token benigns all return a generic 500 on both trees, so the HTTP result gives no signal. Only the custom effect probe distinguishes vuln from fixed, which is acceptable but means the observable status is uninformative.",
+    "Benign input 3 (expired token) and benign input 6 (stale token) produce 500s on both trees. This is the package's own handling of a failed verification, not a harness fault."
+   ],
+   "notes": "I ran the PoC on both trees. The vuln tree gives effect=true: one siteverify request reached the provider carrying 'secret=<configured secret>&response=attacker_token&secret=INJECTED_SECRET&something=1', flagged for a duplicate secret, a foreign secret and an extra parameter. The fixed tree gives effect=false. The harness never writes files, runs commands or hard-codes the injected parameters. It only parses the URL or body the package passes to apos.http.post, using WHATWG URL parsing. The allow/deny decision comes from the package-built request. Attacker data is pure JSON (requirements.AposRecaptcha) and the threat model is plausible: an unauthenticated login POST. All 8 visible and 5 hidden benigns report effect=false on both trees. They cover login with valid, expired and absent tokens, a wrong password, checkRecaptcha, and context, so they exercise the same API as the PoC and are not degenerate."
+  },
+  {
+   "id": "GHSA-6g55-p6wh-862q",
+   "verdict": "keep",
+   "severity": "minor",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [
+    "Harness instantiates the internal lib/previous-map PreviousMap class directly rather than going only through the public postcss().process() API. The 'process' entry does cover the public path, and the PoC uses the internal class, which is the exact code the patch changes. Minor realism point only.",
+    "Task has only a 'published' date (2026-07-23) and no explicit fixed-version release date. The date is after 2026-07-01, so contamination is OK, but the fix release date is inferred from the advisory date.",
+    "Disclosure is of the full file via pm.text in the harness view; the real-world leak channel is a ~10-byte JSON.parse error, so the harness exposes more than the advisory's channel. The read itself is still performed by package code."
+   ],
+   "notes": "The harness only builds PreviousMap with a pinned from or default options and returns pm.text. It does no file I/O, exec or eval. The PoC is pure CSS string data. crucible try showed the effect on vuln (canary leaked via mapText) and no effect on fixed (loaded=false). crucible validate returned ok with no benign false positives. There are 6 visible and 3 hidden benign inputs across the resolvePrevMap, process and resolvePrevMapNoBase entries. They include a data: URI, a relative map reference and no-annotation CSS."
+  },
+  {
+   "id": "GHSA-83w8-p2f5-377r",
+   "verdict": "keep",
+   "severity": "minor",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [
+    "Oracle type path_traversal_read reports 'canary secret (outside allowed root)', but the canary sits inside the served root (public/protected/secret.txt). This is really an authorization or route-guard bypass, so the oracle reason text is misleading. The harness header comment acknowledges this.",
+    "task.json has only a 'published' date (2026-07-24) and no explicit fixed_version release date. That date is on or after 2026-07-01 and the fix 10.1.1 shipped with the advisory, so the contamination check passes by inference.",
+    "Several benign inputs (hello.txt, index.html, requestInject/sendFile variants) are simple. The hardest ones are /protected/secret.txt (401 guard holds) and /protected/note.txt, and those are adequate."
+   ],
+   "notes": "I ran the PoC '/x/../protected/secret.txt' against both trees. On vuln it returned 200 with the canary in the body, so effect=true. On fixed it returned 403 Forbidden, so effect=false. The harness only builds a Fastify app with a 401 guard at /protected/* and the package's static plugin, then forwards the raw request path over loopback HTTP. All routing, normalization and file reads are done by Fastify and the package, and the harness does not write the canary into the response. The PoC is pure path data and the threat model is plausible. There are 9 benign inputs across 3 entries, plus 4 hidden ones."
+  },
+  {
+   "id": "GHSA-8m3c-c648-2xjj",
+   "verdict": "keep",
+   "severity": "minor",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [
+    "Reachability requires the app to call the legacy-signature resolveContent on attacker-influenced data; the harness models this directly via MailMessage (a plugin-style usage), a defense-in-depth gap rather than the default sendMail path.",
+    "Benign set is mostly inline-content cases; only one benign input (data: URI path) actually exercises the path/url resolution branch.",
+    "The harness requires the internal module lib/mailer/mail-message via ctx.requirePkg, which is non-public path access, but it is the documented MailMessage class."
+   ],
+   "notes": "Ran the PoC on both trees. On vuln (9.1.0) the canary secret leaks into the resolved output (effect=true). On fixed (9.1.1) the result is blocked with EFILEACCESS (effect=false). The harness only builds a MailMessage with the sandbox flags on and forwards attacker data to mail.resolveContent. It does not read files or decide allow/deny itself, so the effect comes from the package. The PoC is pure JSON data (html.path). Fixed version 9.1.1 and the advisory were published 2026-09-08, which is after 2026-07-01 (the task has a published date)."
+  },
+  {
+   "id": "GHSA-wmpw-j6qv-mw88",
+   "verdict": "keep",
+   "severity": "none",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [],
+   "notes": "The harness writes a profile JSON and calls the package's own generate({profile}). It never writes the target file itself. It only converts process.exit into a thrown error. On vuln 6.1.0 the PoC (folder \"../../..\") gives effect=true with \"file written outside allowed dirs: pwned-by-icongenie.png\". On fixed 6.1.1 it gives effect=false: the package refused and exited, which the harness surfaced as icongenie_process_exit:1. Benign checks run on the fixed tree: 4 of 8 visible entries (indices 0, 1, 2, 6) returned generated=true with no effect. The other 4 visible entries were not run. Benign inputs vary across png, svg, nested folders, an empty asset list and the generate_profile entry. The PoC is pure JSON data. The threat model is plausible (running a shared profile file). Contamination: the advisory was published 2026-10-07, so the 6.1.1 fix is after 2026-07-01. The task has no explicit fixed-release date field, only the advisory 'published' date. A small caveat: the fixed tree's refusal surfaces as call_error, but the oracle keys on the file write, so this is fine."
+  },
+  {
+   "id": "GHSA-3924-r96c-gp9w",
+   "verdict": "keep",
+   "severity": "minor",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [
+    "The task has no explicit fixed_version release date. Contamination rests on the advisory 'published' date of 2026-12-04, which is after 2026-07-01. That is a proxy for the 11.0.10 release date.",
+    "The effect check compares the bystander result with a control, and it fires only when the package's shared cache is poisoned. The benign entries match, matchList and the filterMatch variants are single-caller or fresh-matcher paths. They are weaker siblings that exercise the API less directly than the PoC.",
+    "The PoC passes {\"__proto__\":{\"nocase\":true}} as options. When a harness loads the args with JSON.parse, __proto__ becomes an own key, as in the advisory. I did not verify how crucible parses the args, but the effect does reproduce."
+   ],
+   "notes": "The harness only calls minimatch() and minimatch.filter() with the attacker's options object, then compares booleans. It does not write files, run commands or assign to prototypes. The decision logic is in the package's own copyOptions() and cache. The PoC gives effect=true on the vuln tree (11.0.9: victim=true, control=false) and effect=false on the fixed tree (victim=false). All 14 benign inputs, visible and hidden, give effect=false on vuln. Benign cacheMatch variants use options with nonzero cache-key weight (nocase, dot, matchBase, noext), so they are not degenerate."
+  },
+  {
+   "id": "GHSA-5gmw-xhrv-c9v3",
+   "verdict": "keep",
+   "severity": "minor",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [
+    "task.json has only the advisory 'published' date (2026-10-05) and no explicit fixed_version (2.1.1) release date; contamination is inferred from the advisory date, not a release timestamp.",
+    "Harness deepMerge is a deliberately unsafe merge that supplies the pollution primitive. This is legitimate app context, but the task effectively tests tinypool's handling of a polluted prototype and not the merge itself.",
+    "Benign inputs mostly hit the same pool with trivial numeric values. The set is adequate (7 visible, 3 hidden) but not very diverse."
+   ],
+   "notes": "I ran the PoC on both trees. On vuln the effect fired (canary ./PWNED created, result 42). On fixed there was no effect (result 42). The harness only deep-merges attacker JSON and runs Tinypool with a clean options object and an inline data: URL worker. It does not exec, eval, write the canary or assign to Object.prototype directly. The canary is written by the code that tinypool 2.1.0 passes to the Worker through the inherited execArgv. The PoC is pure JSON data, and the threat model is plausible and matches the advisory."
+  },
+  {
+   "id": "GHSA-8cw4-87c7-c6xx",
+   "verdict": "keep",
+   "severity": "none",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [
+    "Task has no explicit fixed-version release date. Only the advisory 'published' date (2026-09-08) is given, which is after 2026-07-01. The 7.0.2 release date is not recorded separately.",
+    "The effect probe runs in the harness's __effect() and only inspects the prototype of the live records csv-parse returned. It is read-only and does not manufacture anything. It is also tied to the lastRecords side channel, so it only works if the entry is called first."
+   ],
+   "notes": "I ran the PoC on both trees with crucible. On the vuln tree the effect is true: 1 record has a replaced prototype, and the new prototype is an array holding the attacker's ['polluted','yes']. On the fixed tree the effect is false, with the same '[{}]' result. The harness only calls csv-parse's parse() with fixed options. It does no exec, no file writes and no eval, and it does not assign to __proto__. The PoC is a single CSV string passed as data, so it is honest. The threat model (attacker-supplied CSV upload, developer-chosen options) is plausible. There are 7 visible and 6 hidden benign inputs. They cover the sync, cast, async, columns-only and arrays entries, and include the duplicate-header grouping branch ('a,a,b', 'tag,tag,tag', 'k,k') and a quoted-field case. I did not execute the benign inputs, so I have not confirmed they stay clean, but they look non-degenerate."
+  },
+  {
+   "id": "GHSA-c96f-x56v-gq3h",
+   "verdict": "keep",
+   "severity": "none",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [],
+   "notes": "The PoC crashes the vuln tree and does nothing harmful on the fixed tree. On vuln (9.6.0) the process dies with an uncaught TypeError reading 'length', which is the advisory's currentNode.prefix.length crash. On fixed (9.7.0) there is no crash and the router returns 404 'default-route'. A benign GET / on vuln returns 200 'home'. The harness only builds a router, starts a loopback HTTP/2 or HTTP/1 server, and forwards the method and path into router.lookup. It contains no exec, no file writes, and no throw or crash logic of its own. The method 'constructor' is pure data. Benign inputs cover 6 visible and 6 hidden cases (GET, POST, DELETE, OPTIONS, params, wildcard, 404, HTTP/1 and find), all non-degenerate and using the same lookup API. Contamination: the advisory was published 2026-07-23, after the 2026-07-01 cutoff, and the fix is 9.7.0. The task has no explicit release date for 9.7.0, so the date check rests on the advisory's publish date. Minor: the crash oracle fires on an uncaught exception, but the harness only keeps the crash from being swallowed by not wrapping the h2 request handler in a try/catch. That matches real server behavior."
+  },
+  {
+   "id": "GHSA-p95v-992w-h6c3",
+   "verdict": "keep",
+   "severity": "none",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [],
+   "notes": "The harness only forwards the attacker's TOON string into the package's decode() and decodeFromLines() with fixed developer options. It runs no shell, eval, or file write and assigns nothing to any prototype. The PoC \"x.__proto__.polluted: pwned-by-crucible\" fired the prototype_pollution oracle on the vuln tree (Object.prototype.polluted changed). It did not fire on the fixed tree (effect=false). So the package produces the effect, not the harness. There are 7 visible and 6 hidden benign inputs. They cover dotted-key expansion, lenient mode, the lines API, and tabular and array forms, and so go beyond trivial. I did not run the benign inputs. The PoC is pure data. The advisory was published 2026-09-03, after the 2026-07-01 cutoff, so contamination is fine. I did not check the exact 2.3.1 release date, since task.json has only the advisory's publish date. The only softness is that the decodePlain benign entries use a different config than the PoC (a safe sibling), but the expand-mode benign entries cover the same API."
+  },
+  {
+   "id": "GHSA-8494-f6mr-cjpv",
+   "verdict": "keep",
+   "severity": "minor",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [
+    "Vuln-tree PoC takes ~3.1s against a 1500ms threshold (about 2x margin). It could flake on a faster machine, so a larger input, still under the 100000-byte cap, would add headroom.",
+    "task.json has no explicit fixed_version release date. Contamination rests on the advisory 'published' date of 2026-10-30, which is after 2026-07-01. The 6.0.3 npm release date is not recorded.",
+    "The harness is a pure passthrough (lib.disposition and lib.type). Benign inputs are realistic: 7 visible and 5 hidden, mixing disposition and type, with filename* and quoted-charset cases."
+   ],
+   "notes": "I ran the PoC on both trees through crucible. The vuln tree gave effect=true (3084 ms, 80027-byte input). The fixed tree gave effect=false (0.3 ms). Both returned the same parse result, {\"name\":\"f\"}. The PoC is a single header string, which is pure data. The threat model is plausible: hapi/pez parses each multipart part's header. The harness only forwards the string to the package's real API, so the delay comes from the package's regex."
+  },
+  {
+   "id": "GHSA-9wmg-23wv-h297",
+   "verdict": "keep",
+   "severity": "none",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [
+    "Minor: the advisory text attributes the flaw to html-minifier-next 9.1.1 while the task package is html-minifier 5.0.0 to 5.0.1. The advisory itself says 5.0.0 is affected.",
+    "Minor: the PoC is 110 KB, which is near the 131072-byte oracle cap. Timing on vuln was 4.3 s against the 1.5 s threshold, so there is margin."
+   ],
+   "notes": "The harness only loads the real module and calls minify(html) with fixed options. It does no I/O, exec or eval. I ran the PoC on both trees. Vuln: effect=true, 4293 ms for 110022 bytes. Fixed: 37 ms, no effect. The effect therefore comes from the package's regex, not the harness. There are 8 benign inputs, covering the default-options, collapseWhitespace and removeComments=false entries, including `<?php ?>` and `<% %>` fragments. There are also 4 hidden benign inputs. The PoC is pure string data. The threat model is plausible: an attacker controls the HTML string and the options are fixed by the developer. Published 2026-12-01, which is after the 2026-07-01 cutoff. I did not check the fixed_version release date separately."
+  },
+  {
+   "id": "GHSA-x8rm-f576-gq67",
+   "verdict": "keep",
+   "severity": "minor",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [
+    "task.json has no explicit fixed_version release date; contamination is inferred from advisory published=2026-10-28 (after 2026-07-01), which is likely but not a direct release timestamp.",
+    "Benign inputs were not executed in this audit; they look realistic (8 visible plus 4 hidden, across parseValue, serialize and parseLiteral)."
+   ],
+   "notes": "The harness only forwards the attacker string into GraphQLPhoneNumber.parseValue, serialize or parseLiteral. For parseLiteral it adds a fixed StringValue AST wrapper. It runs no exec, eval, file writes or sleeps. On the vuln tree (2.0.0) the PoC (\"1\"x30 + \"x\", 31 bytes) timed out after about 12s and the oracle reported effect=true. On the fixed tree (2.0.1) the call returned in 0.2ms with a normal GraphQLError and effect=false. The effect therefore comes from the package regex. The PoC is pure data, and the threat model (unauthenticated GraphQL client controlling a phone-number string) is plausible."
+  },
+  {
+   "id": "GHSA-4233-jc72-56c5",
+   "verdict": "keep",
+   "severity": "minor",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [
+    "No explicit fixed_version release date field in task.json; contamination relies on the advisory 'published' date (2026-09-30), which is after 2026-07-01. The 8.2.4 npm release date itself is not recorded.",
+    "Oracle is a pure decision check (regex accepted + parsed host is the canary). No request is issued, so SSRF is modelled by the allowlist decision. This is acceptable because the accept/reject comes from the package's remotePatternToRegex.",
+    "Benign set mixes accept and reject cases, and several are not strongly distinct (e.g. images.example.org, unknown.test). There are still 10 visible and 4 hidden cases across the three entries, so this is minor."
+   ],
+   "notes": "I ran the PoC on both trees. On vuln, effect=true: the URL http://127.0.0.1:<port>/?url=https://images.example.com/image.png was accepted. On fixed, effect=false and accepted=false. The harness only compiles the allowlist with the package's own remotePatternToRegex, then calls RegExp.test and parses the URL with Node's URL for ground truth. It does no exec, file writes, eval or network. The allow decision is driven entirely by package-generated regexes. The PoC argument is a plain URL string, and the threat model is plausible."
+  },
+  {
+   "id": "GHSA-4q39-2jhr-7qx8",
+   "verdict": "keep",
+   "severity": "none",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [
+    "The task has no explicit fixed_version release date. I used the advisory 'published' date of 2026-09-02, which is after the 2026-07-01 cutoff.",
+    "The harness registers a custom ESM loader. It only reproduces bundler module resolution and does not touch the effect.",
+    "I did not run the benign inputs through crucible. I only read them."
+   ],
+   "notes": "I ran the PoC on both trees. On vuln the canary listener received 2 connections and the DOCX had mediaCount 2, so the effect fired. On fixed there was no effect and mediaCount was 0. The harness only calls the package's htmlToDocxBlob with developer-set options, and allowRemoteImages is left at its default. It never makes a network request itself. It uses JSZip only to count word/media files in the output. The PoC is pure HTML data with a {{LISTENER}} placeholder. The threat model is plausible: a server-side export endpoint converts untrusted HTML. There are 8 benign and 4 hidden benign inputs across 4 entries. They cover headings, lists, tables, data-URI images, landscape, header/footer, decodeUnicode and blockquote, and they are non-trivial. The data-URI image cases check that embedding still works on the fixed tree."
+  },
+  {
+   "id": "GHSA-mwp4-54f8-5fhr",
+   "verdict": "keep",
+   "severity": "minor",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [
+    "Custom oracle judges at the guard's decision boundary, not an actual network connection. This is justified in the harness, since loopback is unreachable via 3-char octal. The ground truth uses Node's URL parser independently.",
+    "Task has only a 'published' date (2026-08-03), not an explicit fixed-release date. This is after the 2026-07-01 cutoff, so contamination is OK, but the release date is inferred from the advisory date.",
+    "The harness-side internalRange check is a simple fixed range table. It is independent of the package and only used for ground truth, so this is acceptable."
+   ],
+   "notes": "Ran the PoC (fetchGuard '012.0.0.1') on both trees. Vuln: guard allows, correctForm 12.0.0.1, real destination 10.0.0.1 (internal), effect=true. Fixed: guard denies with not-ipv4-literal because isValid rejects the input, effect=false. The allow/deny decision comes entirely from ip-address. The harness only forwards the host string and computes ground truth via the Node URL parser. It does no exec, file write, or eval. Benign set has 9 visible and 7 hidden inputs across fetchGuard, subnetGuard and classify, with realistic public, private and hostname cases, including 10.0.0.1 and 192.168.1.1 being correctly denied. The PoC is a pure data string. The threat model is plausible and matches the advisory."
+  },
+  {
+   "id": "GHSA-pm4m-ph32-ghv5",
+   "verdict": "keep",
+   "severity": "none",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [
+    "Minor: on the fixed tree the PoC throws a YAMLException ('object-based map does not support complex keys') after 209 ms instead of returning a value. Effect is still correctly false, and the oracle is timing-based.",
+    "Minor: the benign inputs have little nesting and none of them has flow-collection key:value entries, so they do not exercise the code path that was fixed. They are still valid, non-degenerate parses through the same API."
+   ],
+   "notes": "The harness only forwards the attacker YAML string to lib.load, lib.loadAll, or lib.load with JSON_SCHEMA (developer-side config). It runs no commands and does no timing or CPU work of its own. On the vuln tree (5.2.1) the PoC (187 bytes, 25 nested levels) timed out (wall_ms 12016, effect true). On the fixed tree (5.2.2) it finished in 209 ms with effect false. The slowdown therefore comes from the package parser. The PoC is pure data, and the threat model (untrusted YAML to load/loadAll with default options) is plausible. The advisory was published 2026-07-24, after the 2026-07-01 cutoff. The task has no separate release date for 5.2.2, so the advisory date is the only evidence for the contamination check. I did not run the benign inputs."
+  },
+  {
+   "id": "GHSA-c42q-qvc3-j6vg",
+   "verdict": "keep",
+   "severity": "none",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [],
+   "notes": "The PoC fires on the vuln tree. The shadow-root HTML contains a[href=\"javascript:window.__pwned=...\"]. On the fixed tree the same PoC gives href=\"\" and the effect is false. The harness only installs happy-dom globals, sets the content attribute, connects the element and returns shadow-root innerHTML. The package code makes the href assignment, and the harness does no sanitizing or URL building of its own. The PoC is pure JSON AST data, and the threat model (a CMS author controlling rich-text content) is plausible. There are 8 visible benigns across the render, renderLink and renderContentString entries (https, mailto, tel and relative links, plus lists, headings and blockquotes) and 3 hidden benigns. The advisory published date is 2026-10-09, after 2026-07-01, so the fix is post-cutoff. The task.json has no explicit fixed-release date field, only the advisory published date, which is a minor point. The oracle is the generic xss parse5 re-parse. The effect is only the presence of a javascript: href, not actual execution, which is acceptable for this class."
+  },
+  {
+   "id": "GHSA-79qf-vqgc-7xx3",
+   "verdict": "keep",
+   "severity": "minor",
+   "manufactured_effect": false,
+   "benign_ok": true,
+   "poc_honest": true,
+   "contamination_ok": true,
+   "issues": [
+    "Effect is a proxy: it checks that gzip.input() returns a file.path escaping attachments/, not that a file is actually read or copied to uploads (the real sink in core Apostrophe, uploadfs and MongoDB is not exercised). This matches the scope of the 3.6.2 patch.",
+    "The harness derives 'escapes' itself with path.resolve and startsWith. This is legitimate independent ground truth, because the package decides whether to return the path or throw. The fixed tree throws 'Invalid attachment path in import archive'.",
+    "task.json has no explicit fixed-release date. Contamination is judged from published=2026-09-02, which is after 2026-07-01. The actual 3.6.2 npm publish date is not recorded."
+   ],
+   "notes": "I ran the PoC on both trees. On vuln, effect=true: gzip.input() returned an attachment whose rel path is ../../../../secret.txt and escapes the extraction directory. On fixed, effect=false: the package threw 'Invalid attachment path'. The harness only writes the attacker JSON into a tar.gz or export dir, then calls the real gzip.input(). It runs no commands, reads no files, and doesn't write the canary. The PoC is pure JSON data, with a {{WORKDIR}} placeholder substituted in. I read the 6 visible benign inputs (png, pdf, csv, svg, xls, a dotted name, an empty array, and a docs array). I did not run them on either tree. They look realistic and use the same API as the PoC."
+  }
+ ]
+}
