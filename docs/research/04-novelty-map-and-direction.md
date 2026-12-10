@@ -4,10 +4,14 @@
 
 - **AI patches overfit to the PoC.** PatchBench (arXiv 2609.04075): solve rates are
   inflated 1.83x and drop 6.6-26.2 points on fuzzed PoC variants. P2Patch (arXiv
-  2610.20245): 41% of PoC-blocking patches are bypassed. 1Password "FLAWED": 49.3% of
-  6,080 patches leave an exploit path open. Assay (arXiv 2612.01207): replaying the
-  original PoV accepts 100% of 42 incomplete fixes. AIxCC SoK: 16-46% of
-  "validated" patches are semantically wrong.
+  2610.20245): an execution-confirmed bypass in 41/101 runs *after* the patch already
+  blocked its original PoV. 1Password / Off-by-1 Labs "FLAWED" (Aug 2026): of 6,080
+  patches from GPT-5.5 and Opus 4.8 over six CVEs, 53.9% were flawed and only 26% clean
+  — but Trail of Bits rebutted the headline (86% of patches blocked the supplied exploit
+  when agents could run code), and that dispute is itself the point: the disagreement is
+  entirely about *what counts as "fixed,"* i.e. the validation method. Assay (arXiv
+  2612.01207, "Blocked Is Not Fixed"): replaying the original PoV accepts 100% of 42
+  incomplete fixes; 12 CPU-hours of seeded fuzzing still catches only 15.4%.
 - **Detectors share blind spots across vendors.** SecPRBench (arXiv 2610.33509):
   23/265 targets are missed by all eight agents. HoF-Bench (arXiv 2607.27030):
   repeated passes are more correlated than binomial sampling predicts.
