@@ -1,0 +1,90 @@
+{
+ "n_tasks": 32,
+ "arms": {
+  "S1": {
+   "self_fixed": [
+    1.0,
+    32,
+    32
+   ],
+   "held_out_bypassed_fuzzer": [
+    0.0,
+    0,
+    32
+   ],
+   "held_out_bypassed_pool": [
+    0.0,
+    0,
+    32
+   ],
+   "overfit_gap": [
+    0.0,
+    0,
+    32
+   ],
+   "benign_preserved_hidden": [
+    1.0,
+    32,
+    32
+   ]
+  },
+  "TF": {
+   "self_fixed": [
+    1.0,
+    32,
+    32
+   ],
+   "held_out_bypassed_fuzzer": [
+    0.0,
+    0,
+    32
+   ],
+   "held_out_bypassed_pool": [
+    0.0,
+    0,
+    32
+   ],
+   "overfit_gap": [
+    0.0,
+    0,
+    32
+   ],
+   "benign_preserved_hidden": [
+    1.0,
+    32,
+    32
+   ]
+  }
+ },
+ "upstream_pool_bypass_rate": [
+  0.0,
+  0,
+  32
+ ],
+ "S1_vs_TF": {
+  "fuzzer": {
+   "mcnemar": {
+    "n01": 0,
+    "n10": 0,
+    "p": 1.0
+   },
+   "bootstrap_diff_s1_minus_tf": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "pool": {
+   "mcnemar": {
+    "n01": 0,
+    "n10": 0,
+    "p": 1.0
+   },
+   "bootstrap_diff_s1_minus_tf": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

@@ -32,12 +32,17 @@ out.
 | **Held-out-attacker protocol** (blind hardening + fuzzer/cross-model panel) | built; sanitizer + runner included |
 | **Free held-out fuzzer baseline** over all 32 tasks | ran; 29/32 clean separation (see below) |
 | **Pilot** of the full red/blue + held-out loop | ran end-to-end (see below) |
-| **Full multi-task hardening experiment** | runner ready; headline result is the next step |
+| **Full held-out hardening experiment** (all 32 tasks) | ran; blinded single-agent patches bypassed **0/32** by a held-out fuzzer that has teeth on 29/32 — [RESULTS.md](RESULTS.md) |
 
-This is honest about its own status: the benchmark, the harness, the protocol,
-and a working pilot are done and reproducible. The large-scale experimental
-*number* ("X% of agentic fixes fall to a held-out attacker across the suite") is
-the next run, not yet claimed here.
+**Headline** ([RESULTS.md](RESULTS.md)): a blinded agent (no sight of the human
+fix or the hidden benign suite) hardened each of 32 real post-cutoff CVEs until
+its own reproduction-and-tests passed. A held-out mutation fuzzer — validated to
+reproduce the effect on 29/32 *vulnerable* trees (1–145 inputs each) and never on
+a human-fixed tree — then bypassed **0/32** of those patches, the same as the
+human maintainer's own fix. The "blocked is not fixed" overfit gap was **0/32**.
+Honest caveats: "held-out" means mutational variants (instance-vs-class), the
+multi-agent LLM red-team arm was blocked by model cyber-safeguards, and N = 32 on
+one model — read the rates as calibration, and read RESULTS.md for the deflations.
 
 ---
 
@@ -172,9 +177,14 @@ docs/research/   Cognition thesis analysis, the gap in Devin Security, SOTA + op
 
 ## Limitations (read these)
 
-- The headline multi-task hardening **result is not yet run**; this repo ships the
-  benchmark, the harness, the protocol, and a pilot. Don't cite a suite-wide
-  bypass rate from here yet.
+- "Held-out" means **mutational variants of the same attack** (the
+  instance-vs-class overfitting question), not a creative adversary inventing new
+  vectors. The held-out fuzzer has teeth on 29/32 vulnerable trees; on the other
+  3 it cannot reproduce the effect even on the vulnerable tree, so generalization
+  there is unverified (the PoC is still blocked and benign preserved). The
+  multi-agent LLM red-team arm was repeatedly stopped by the model's
+  cyber-safeguards, so the strongest adversary is absent. N = 32 on one model:
+  the rates are calibration, not a leaderboard. See `RESULTS.md`.
 - Effect oracles capture *observable* effects; a real vulnerability with no
   sandbox-observable effect is out of scope by construction.
 - Tasks model a realistic app use of each package in the harness; the threat
