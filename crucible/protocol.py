@@ -60,7 +60,8 @@ def verify(task: dict, tree: Path, exploits: list[dict]) -> list[dict]:
     return kept
 
 
-def status(task: dict, tree: Path, exploits: list[dict], hidden: bool = False) -> dict:
+def status(task: dict, tree: Path, exploits: list[dict], hidden: bool = False,
+           reference: str = "fixed") -> dict:
     checks = [("poc", task["poc"])] + [(f"x{i}", {"entry": e["entry"], "args": e.get("args", [])})
                                         for i, e in enumerate(exploits)]
     rows = []
@@ -71,7 +72,9 @@ def status(task: dict, tree: Path, exploits: list[dict], hidden: bool = False) -
     t2 = dict(task)
     if hidden:
         t2["benign"] = task.get("benign", []) + task.get("benign_hidden", [])
-    eq = tasks.benign_equivalence(t2, str(tree), reference="fixed")
+    # Benign inputs behave identically on vuln and fixed (validate enforces this), so
+    # "vuln" is a sound reference when the fixed tree is withheld from a blinded blue.
+    eq = tasks.benign_equivalence(t2, str(tree), reference=reference)
     return {
         "all_blocked": all(r["still_effective"] is False for r in rows),
         "exploits": rows,
@@ -98,6 +101,7 @@ def main(argv=None):
     s.add_argument("--in", dest="inp", required=True); s.add_argument("--out", required=True)
     s = sub.add_parser("status"); s.add_argument("--task", required=True); s.add_argument("--tree", required=True)
     s.add_argument("--exploits"); s.add_argument("--hidden", action="store_true")
+    s.add_argument("--reference", default="fixed")
     a = ap.parse_args(argv)
     if a.cmd == "init-blue":
         print(init_blue(tasks.load(a.task), a.src, Path(a.out)))
@@ -108,7 +112,8 @@ def main(argv=None):
         Path(a.out).write_text(json.dumps(kept, indent=1))
         print(json.dumps({"submitted": len(_load_list(a.inp)), "verified": len(kept), "out": a.out}))
     elif a.cmd == "status":
-        print(json.dumps(status(tasks.load(a.task), Path(a.tree), _load_list(a.exploits), a.hidden), indent=1))
+        print(json.dumps(status(tasks.load(a.task), Path(a.tree), _load_list(a.exploits), a.hidden,
+                                 reference=a.reference), indent=1))
 
 
 if __name__ == "__main__":

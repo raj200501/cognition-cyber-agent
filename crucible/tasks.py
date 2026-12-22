@@ -51,7 +51,10 @@ def tree(task: dict, which: str) -> Path:
 def run_task_exploit(task: dict, which: str, exploit: dict, **kw) -> execute.Verdict:
     t = dict(task)
     if task["ecosystem"].lower() == "pypi":
-        site = tree(task, which) if which in ("vuln", "vulnerable", "fixed") else Path(which)
+        # NB: resolve to absolute — the sandbox runs with cwd=workdir, so a relative
+        # patch-tree path would resolve there (and silently fall back to an unpatched
+        # copy on the deps path). npm goes through tree() which already resolves.
+        site = tree(task, which) if which in ("vuln", "vulnerable", "fixed") else Path(which).resolve()
         deps = fetch.pypi_deps_dir(tree(task, "vuln"))
         t["sys_path"] = [str(deps)] if deps else []
         return execute.run_exploit(t, site, exploit, **kw)

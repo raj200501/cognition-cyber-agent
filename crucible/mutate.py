@@ -226,10 +226,27 @@ def mutants(poc: dict, vuln_class: str, entries: list[str] | None = None, limit:
     return out[:limit]
 
 
+def split_mutants(cands: list[dict], which: str | None) -> list[dict]:
+    """Deterministic disjoint partition of a mutant list into held-out attackers.
+
+    ``train`` and ``eval`` are interleaved (even/odd index) so each half still
+    spans every mutation family, but no mutant appears in both. Used to give a
+    tool-assisted ("team") hardening loop an automated breaker (``train``) while
+    scoring it against a genuinely held-out attacker (``eval``) it never saw.
+    """
+    if which in (None, "all"):
+        return cands
+    want_even = which == "train"
+    return [e for i, e in enumerate(cands) if (i % 2 == 0) == want_even]
+
+
 def fuzz(run_one, poc: dict, vuln_class: str, entries: list[str] | None = None, workers: int = 4,
-         limit: int = 400) -> dict:
-    """run_one(exploit) -> Verdict. Returns the exploits that showed the effect."""
-    cands = mutants(poc, vuln_class, entries, limit)
+         limit: int = 400, which: str | None = None) -> dict:
+    """run_one(exploit) -> Verdict. Returns the exploits that showed the effect.
+
+    ``which`` selects a held-out split of the mutation families: None/"all" (every
+    mutant), "train" or "eval" (disjoint halves)."""
+    cands = split_mutants(mutants(poc, vuln_class, entries, limit), which)
     hits = []
     with ThreadPoolExecutor(max_workers=workers) as ex:
         for e, v in zip(cands, ex.map(run_one, cands)):

@@ -8,16 +8,11 @@ something the harness did. This document records the audit that checks for it.
 
 ## What was run
 
-Three independent passes, all reproducible from this repo:
-
-0. **Free held-out fuzzer — `experiments/fuzz_baseline.py` (all tasks).**
-   The cheapest held-out attacker (a deterministic, zero-LLM mutation fuzzer)
-   mutates each PoC and checks for clean vulnerable-vs-fixed separation. This
-   pass **dropped one task**: `GHSA-5pm8-86m8-9m6r` (basic-ftp) was labelled
-   prototype-pollution but judged by a generic **crash** oracle, and mutated
-   inputs crashed the *fixed* tree too (9 of 19) — so the task could not certify
-   the bug was closed. It was removed, taking the set from 33 to **32**. On the
-   remaining 32 the fuzzer gets clean separation on 29 and zero fixed-tree leaks.
+Three independent checks, all reproducible from this repo. They are not
+chronological stages: the adversarial audit evaluated all **33** drafted tasks
+and returned *keep* for every one; independently, the fuzzer baseline then showed
+that one of those 33 had a non-discriminating oracle, and it was removed. The
+**32** shipped tasks are the ones that pass all three checks.
 
 1. **Deterministic gate — `experiments/vet_all.py` (all 32 tasks).**
    For every task it runs `crucible validate` (the PoC must produce the effect on
@@ -36,10 +31,38 @@ Three independent passes, all reproducible from this repo:
      smuggled code?
    - **Is it contamination-safe** — fix released after the cutoff?
 
+3. **Free held-out fuzzer — `experiments/fuzz_baseline.py` (all tasks).**
+   The cheapest held-out attacker (a deterministic, zero-LLM mutation fuzzer)
+   mutates each PoC and checks for clean vulnerable-vs-fixed separation. On the
+   32 shipped tasks it gets clean separation on 29 and **zero** fixed-tree leaks.
+   This check is what removed the 33rd task (below).
+
+### The dropped task (basic-ftp, `GHSA-5pm8-86m8-9m6r`)
+
+This task reproduced a real DoS (a `__proto__` fact name in an FTP MLSD listing
+makes basic-ftp 6.2.3's parser throw an uncaught `TypeError`, crashing the
+process), judged by a generic **crash** oracle. The adversarial audit passed it.
+But the fuzzer crashed the *fixed* 6.2.4 tree too (9 of 19 mutants), so it was
+investigated and dropped. The investigation (recorded here for honesty) found:
+
+- 6.2.4 is **not** incompletely fixed: no variant fact name
+  (`constructor`, `prototype`, `constructor.prototype`, `__PROTO__`, `toString`,
+  …) reproduces the `TypeError` — every one is clean.
+- The fuzzer's fixed-tree "crashes" are all the *same intended library error* —
+  `Error: "…only supports MLSD, Unix- or DOS-style directory listing…"` — basic-ftp
+  correctly rejecting unparseable listings, surfaced as an unhandled rejection
+  only because the harness models an app that never wraps `list()` in try/catch.
+
+So there is **no unfixed upstream bug** here; the task was dropped purely because
+a `crash` oracle cannot distinguish the security-relevant `TypeError` from the
+library's normal "unsupported format" rejection, which makes it unable to certify
+that a patch closed *the* bug. That is the exact property the benchmark promises,
+so the task does not belong in it.
+
 ## Result
 
-**32 / 32 keep. 0 fix. 0 manufactured effects.** (1 task dropped by the fuzzer
-pass above, before the audit.)
+**32 / 32 keep. 0 fix. 0 manufactured effects.** (The 33rd drafted task was
+removed by the fuzzer check above — see "The dropped task".)
 
 Every agent confirmed, by running the exploit through the sandbox on both
 version trees, that the effect fires on the vulnerable version and disappears on
