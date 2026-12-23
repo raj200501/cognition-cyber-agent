@@ -136,32 +136,48 @@ gamed, and does the blinding actually hold? A sweep (one agent per task plus
 harness-wide passes) surfaced four classes of issue. All were remediated, and the
 fixes are locked in by tests.
 
-### 1. Blinding leak — the fixed version reached the blinded defender (fixed)
+### 1. Blinding leak — the upstream fix reached the blinded defender (fixed)
 
-The held-out experiment blinds the defender by dropping `fixed_version` and the
-hidden benign corpus from the task view (`experiments/blueview.py`). The audit
-found the fix still leaked through two side channels:
+The held-out experiment blinds the defender by pointing its `CRUCIBLE_TASKS` at a
+sanitized view (`experiments/blueview.py`) that drops `fixed_version` and the
+hidden benign corpus. A first pass also redacted the fixed-version *string* from
+the kept text and the copied harness. An adversarial re-audit then found that was
+not enough: in **18 of 32** tasks the *fix approach* still leaked, version string
+or not —
 
-- **Harness comments / docstrings.** 12 of 32 per-task harnesses described the
-  fix approach or named the fixed version in prose.
-- **Advisory free text.** `advisory` and `threat_model` strings sometimes stated
-  the fixed version or the exact remediation.
+- **threat_model** stated the remediation outright — e.g. *"On &lt;fixed&gt;,
+  remote image fetching is gated behind a new `allowRemoteImages` option that
+  defaults to false"* — a sentence that names exactly what the patch added; and
+- **harness comments** described or showed the fix (`// <fixed>: if
+  (allowRemoteImages && …)`, an option the patch introduced, a version
+  transition in the header).
 
-A defender that reads the card therefore saw, in 26 of 32 tasks, information a real
-maintainer patching a fresh 0-day would not have — which inflates measured
-generalization.
+A blinded defender that reads that is handed the answer, which inflates measured
+generalization — and it is precisely what a Cognition-style "repro + tests"
+workflow on a fresh 0-day would *not* have.
 
-**Remediation.** `blueview.py` now (a) drops the field, (b) redacts the
-fixed-version string wherever it appears in any kept text field *and in the copied
-harness* (a word-boundary regex over `v?<version>`), and (c) **fails closed**: it
-scans every emitted view and exits non-zero if any `fixed_version` or
-hidden-benign string survives. Separately, the 12 harnesses were scrubbed of
-fix-approach prose — **executable code byte-identical**, comments only (verified
-by a comment-stripped diff), and all 12 re-validate `ok: true`.
-`tests/test_blinding.py` locks this in: for all 32 tasks it asserts the blinded
-view carries no `fixed_version`, no hidden benign, and that the fixed-version
-string appears nowhere in the view. The cross-model results in `RESULTS.md` were
-produced on this hardened, leak-free blinding.
+**Remediation.** `blueview` is now the single blinding boundary and scrubs the
+fix *approach*, not merely the version:
+
+- **threat_model** — whole sentences that name the fixed version (the remediation
+  clause) are dropped; the app context, attacker capability and vulnerable
+  behaviour a defender legitimately has are kept.
+- **harness** — every comment is stripped (the only place a fix note lived).
+  Executable code stays **byte-identical** and the stripped harness still executes
+  the PoC (verified `effect=true` on the vulnerable tree); the defender keeps the
+  comprehensive `entries_doc` plus the code.
+- **fail-closed gate** — `blueview` exits non-zero if any blinded view still
+  contains the fixed-version string *or* explicit remediation prose (`gated
+  behind`, `defaults to false`, `the patched version`, …), kept distinct from the
+  task's own "configuration is fixed (i.e. constant)" wording.
+
+Where the vulnerability itself *is* "a guard or flag is missing", the
+vulnerable-behaviour description necessarily names that mechanism; that is
+information a real maintainer has from the repro, and it is kept by design.
+`tests/test_blinding.py` pins the invariant for every task — no withheld field,
+no fixed-version string, no surviving comment, no fix-approach prose (**80
+assertions, all green**). The cross-model results in `RESULTS.md` were produced on
+this leak-free blinding.
 
 ### 2. Sandbox could hang after a wall-clock kill (fixed)
 
