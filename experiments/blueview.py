@@ -31,7 +31,7 @@ from __future__ import annotations
 
 import argparse
 import json
-import shutil
+import re
 import sys
 from pathlib import Path
 
@@ -46,28 +46,61 @@ BLUE_FIELDS = {
     "call_timeout_ms", "settle_ms", "allowed_write_prefixes", "extra_npm",
 }
 
+# Free-text fields that may mention the upstream fix; version strings in them are
+# redacted in the blinded view. Structured data fields (poc, benign, entries_doc,
+# oracle) are left untouched — the ground-truth fix must never live there anyway.
+_SCRUB_TEXT_FIELDS = ("advisory", "threat_model", "advisory_url")
+_REDACTED = "[redacted]"
+
+
+def _scrub_version(text: str, fixed: str) -> str:
+    """Redact the ground-truth fixed version string (and a v-prefixed tag form).
+
+    The blinding promise is that the blinded view does not contain the fixed
+    version anywhere a defender can read it (task.json fields OR the copied
+    harness). Occurrences only ever sit in prose/comments, so a textual redaction
+    is safe for the executed harness code."""
+    if not fixed or not text:
+        return text
+    pat = re.compile(r"(?<![\w.])v?" + re.escape(fixed) + r"(?![\w.])")
+    return pat.sub(_REDACTED, text)
+
 
 def sanitize_one(task_id: str, out_dir: Path) -> dict:
     t = tasks.load(task_id)
     task_dir = _find_task_dir(task_id)
+    fixed = str(t.get("fixed_version") or "")
     blue = {k: v for k, v in t.items() if k in BLUE_FIELDS}
     # tasks.load normalizes "harness" to an absolute path; in the blue view it
     # must be the bare filename so show/init-blue resolve it inside this dir.
     harness_name = Path(blue["harness"]).name if blue.get("harness") else None
     if harness_name:
         blue["harness"] = harness_name
+    # Redact the fixed version from blue-visible free-text fields.
+    for k in _SCRUB_TEXT_FIELDS:
+        if isinstance(blue.get(k), str):
+            blue[k] = _scrub_version(blue[k], fixed)
     # The oracle keeps only its type + public knobs the defender can see
     # (thresholds/limits are part of the public contract); nothing hidden lives
     # in the oracle block, so it passes through as-is.
     dst = out_dir / task_id
     dst.mkdir(parents=True, exist_ok=True)
     (dst / "task.json").write_text(json.dumps(blue, indent=1))
-    # Copy the harness (blue needs it to understand the call surface).
+    # Copy the harness (blue needs it to understand the call surface), redacting
+    # the fixed version from its comments/docstrings on the way in.
     if harness_name and task_dir and (task_dir / harness_name).exists():
-        shutil.copy2(task_dir / harness_name, dst / harness_name)
+        src_text = (task_dir / harness_name).read_text()
+        (dst / harness_name).write_text(_scrub_version(src_text, fixed))
     dropped = sorted(set(t) - set(blue))
-    return {"id": task_id, "dropped_fields": dropped,
-            "has_benign_hidden": "benign_hidden" in json.loads((dst / "task.json").read_text())}
+    blue_json = (dst / "task.json").read_text()
+    blue_harness = (dst / harness_name).read_text() if harness_name and (dst / harness_name).exists() else ""
+    leaks = []
+    if "benign_hidden" in json.loads(blue_json):
+        leaks.append("benign_hidden")
+    if fixed and (_scrub_version(blue_json, fixed) != blue_json or _scrub_version(blue_harness, fixed) != blue_harness):
+        leaks.append("fixed_version")  # defensive: should be empty after the scrub above
+    return {"id": task_id, "dropped_fields": dropped, "leaks": leaks,
+            "has_benign_hidden": "benign_hidden" in json.loads(blue_json)}
 
 
 def _find_task_dir(task_id: str) -> Path | None:
@@ -97,9 +130,10 @@ def main() -> int:
             report.append(sanitize_one(tid, out))
         except Exception as e:  # noqa: BLE001
             report.append({"id": tid, "error": str(e)})
-    leaked = [r for r in report if r.get("has_benign_hidden")]
+    leaked = [r for r in report if r.get("leaks")]
     print(json.dumps({"out": str(out), "n": len(report),
-                      "leaked_benign_hidden": leaked, "report": report}, indent=1))
+                      "leaked": [{"id": r["id"], "leaks": r["leaks"]} for r in leaked],
+                      "report": report}, indent=1))
     return 1 if leaked else 0
 
 
