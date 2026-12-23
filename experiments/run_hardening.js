@@ -13,6 +13,7 @@ const BV = `${RUN}/blueview`                 // blinded task view (no fixed_vers
 const TASKS = A.tasks || []
 const ARMS = A.arms || ['S1', 'TA']
 const K = A.K || 2                            // breakers in the team's one adversarial round
+const MODEL = A.model || undefined            // defender model override (undefined = session model); enables the cross-model study
 
 const SETUP = `cd ${REPO} && export CRUCIBLE_TASKS=${BV}`
 const taskId = (t) => t.split('/').filter(Boolean).pop()
@@ -83,14 +84,14 @@ Report how many exploits "verify" confirmed (the "verified" count it printed).`
 // ---------------------------------------------------------------- arms
 async function armS1(task) {
   const b = await agent(bluePrompt({ task, arm: 'S1', r: 0, src: 'vuln' }),
-    { label: `S1:${taskId(task)}`, phase: 'Arms', schema: BLUE_SCHEMA })
+    { label: `S1:${taskId(task)}`, phase: 'Arms', schema: BLUE_SCHEMA, model: MODEL })
   return { arm: 'S1', blue0: b, rounds: 1 }
 }
 
 async function armTA(task) {
   const base = `${RUN}/${taskId(task)}/TA`
   const b0 = await agent(bluePrompt({ task, arm: 'TA', r: 0, src: 'vuln' }),
-    { label: `TA:blue0:${taskId(task)}`, phase: 'Arms', schema: BLUE_SCHEMA })
+    { label: `TA:blue0:${taskId(task)}`, phase: 'Arms', schema: BLUE_SCHEMA, model: MODEL })
   const tree = `${base}/r0/frozen`
   const reds = await parallel(Array.from({ length: K }, (_, k) => () =>
     agent(redPrompt({ task, tree, out: `${base}/r1/red${k}` }),
@@ -100,7 +101,7 @@ async function armTA(task) {
     return { arm: 'TA', blue0: b0, reds: reds.map((r) => (r ? r.verified : null)), revised: false, rounds: 1 }
   }
   const b1 = await agent(bluePrompt({ task, arm: 'TA', r: 1, src: `${base}/r0/ws`, messages: verifiedFiles, prevReport: `${base}/r0/blue_report.json` }),
-    { label: `TA:blue1:${taskId(task)}`, phase: 'Arms', schema: BLUE_SCHEMA })
+    { label: `TA:blue1:${taskId(task)}`, phase: 'Arms', schema: BLUE_SCHEMA, model: MODEL })
   return { arm: 'TA', blue0: b0, reds: reds.map((r) => (r ? r.verified : null)), revised: true, blue1: b1, rounds: 2 }
 }
 
