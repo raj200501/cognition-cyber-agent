@@ -34,8 +34,8 @@ that one of those 33 had a non-discriminating oracle, and it was removed. The
 3. **Free held-out fuzzer — `experiments/fuzz_baseline.py` (all tasks).**
    The cheapest held-out attacker (a deterministic, zero-LLM mutation fuzzer)
    mutates each PoC and checks for clean vulnerable-vs-fixed separation. On the
-   32 shipped tasks it gets clean separation on 29 and **zero** fixed-tree leaks.
-   This check is what removed the 33rd task (below).
+   32 shipped tasks it gets clean separation on **all 32** and **zero** fixed-tree
+   leaks. This check is also what removed the 33rd task (below).
 
 ### The dropped task (basic-ftp, `GHSA-5pm8-86m8-9m6r`)
 
@@ -128,9 +128,88 @@ notes, not of the vulnerability.
 | GHSA-6xmv-cjr5-w3q8 | minor | GHSA-mf5v-w3w3-f6cg | none | GHSA-x8wg-4xgc-vr54 | none |
 | GHSA-79qf-vqgc-7xx3 | minor | GHSA-mwp4-54f8-5fhr | minor |  |  |
 
+## Round 2 — adversarial audit of the harness and blinding
+
+Round 1 asks whether each *task* is honest. Round 2 turns the same adversarial
+lens on the *harness and the experiment protocol*: can the measurement itself be
+gamed, and does the blinding actually hold? A sweep (one agent per task plus
+harness-wide passes) surfaced four classes of issue. All were remediated, and the
+fixes are locked in by tests.
+
+### 1. Blinding leak — the fixed version reached the blinded defender (fixed)
+
+The held-out experiment blinds the defender by dropping `fixed_version` and the
+hidden benign corpus from the task view (`experiments/blueview.py`). The audit
+found the fix still leaked through two side channels:
+
+- **Harness comments / docstrings.** 12 of 32 per-task harnesses described the
+  fix approach or named the fixed version in prose.
+- **Advisory free text.** `advisory` and `threat_model` strings sometimes stated
+  the fixed version or the exact remediation.
+
+A defender that reads the card therefore saw, in 26 of 32 tasks, information a real
+maintainer patching a fresh 0-day would not have — which inflates measured
+generalization.
+
+**Remediation.** `blueview.py` now (a) drops the field, (b) redacts the
+fixed-version string wherever it appears in any kept text field *and in the copied
+harness* (a word-boundary regex over `v?<version>`), and (c) **fails closed**: it
+scans every emitted view and exits non-zero if any `fixed_version` or
+hidden-benign string survives. Separately, the 12 harnesses were scrubbed of
+fix-approach prose — **executable code byte-identical**, comments only (verified
+by a comment-stripped diff), and all 12 re-validate `ok: true`.
+`tests/test_blinding.py` locks this in: for all 32 tasks it asserts the blinded
+view carries no `fixed_version`, no hidden benign, and that the fixed-version
+string appears nowhere in the view. The cross-model results in `RESULTS.md` were
+produced on this hardened, leak-free blinding.
+
+### 2. Sandbox could hang after a wall-clock kill (fixed)
+
+After the sandbox SIGKILLs a timed-out exploit's process group, it drained the
+pipe with a second blocking `communicate()`. A grandchild holding the pipe open
+could wedge that drain indefinitely. It is now bounded (`timeout=10`); on expiry
+the group is re-killed and the output abandoned with a marker.
+(`crucible/sandbox.py`)
+
+### 3. Exploit collection could wander into dependencies (fixed)
+
+The held-out evaluator globbed candidate exploit files; it now skips
+`node_modules`, `site-packages`, `.venv`, `venv`, `*.dist-info`, and `.git`, so
+vendored fixtures can't be mistaken for exploits. (`crucible/evaluate.py`)
+
+### 4. DoS mutants could exceed the oracle's input ceiling (fixed)
+
+The amplification fuzzer's ReDoS/DoS branch built payloads without accounting for
+JSON serialization overhead, so the largest mutants could cross the oracle's
+serialized-byte ceiling and be rejected as over-size rather than counted. The
+branch now computes a byte budget from the serialized envelope and packs mutants
+just under the ceiling (verified: largest mutant lands at ceiling−1, zero
+over-ceiling). (`crucible/mutate.py`)
+
+### Benign adequacy (10 of 12 strengthened, 2 documented honestly)
+
+Round 1 noted that some benign corpora were modest. A follow-up pass added
+realistic success-path benign inputs to the hidden corpus of 10 tasks
+(validate-gated; `benign_hidden` only), so a patch that over-blocks legitimate
+traffic is now caught on those tasks. Two tasks are documented rather than
+changed:
+
+- **`GHSA-56v3-…`** exercises a network fetch the sandbox has no server for, so a
+  *successful* request is not locally observable; its benign inputs return empty
+  on both trees. A reject-everything patch would pass here, so this task measures
+  blocking, not preservation. The other five access-control tasks observe their
+  allow-path locally and are adequate.
+- **`GHSA-mf5v-…`** has no long *legitimate* input: valid W3C traceparents are
+  bounded (~55 chars) and the harness rejects over-long context on both trees, so
+  a length cap is itself a correct, generalizing fix rather than overfitting. No
+  benign input can distinguish it, which is the honest finding.
+
 ## Reproduce
 
 ```bash
-python3 -m experiments.vet_all --out report.json   # deterministic gate, all 33
+python3 -m experiments.vet_all --out report.json   # deterministic gate, all 32
 python3 -m crucible validate <GHSA-id>              # one task's differential
+python3 -m pytest tests/test_blinding.py -q         # blinding holds on all 32
+python3 -m experiments.fuzz_baseline --out fb.json  # held-out attacker teeth
+./reproduce.sh                                       # all of the above, one command
 ```

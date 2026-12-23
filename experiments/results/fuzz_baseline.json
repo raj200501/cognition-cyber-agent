@@ -8,7 +8,7 @@
    "package": "amqtt",
    "vuln_class": "redos",
    "tried": 32,
-   "vuln_hits": 26,
+   "vuln_hits": 28,
    "fixed_hits": 0,
    "clean_separation": true
   },
@@ -116,7 +116,7 @@
    "package": "@hapi/content",
    "vuln_class": "redos",
    "tried": 10,
-   "vuln_hits": 7,
+   "vuln_hits": 8,
    "fixed_hits": 0,
    "clean_separation": true
   },
@@ -152,7 +152,7 @@
    "package": "html-minifier",
    "vuln_class": "redos",
    "tried": 11,
-   "vuln_hits": 6,
+   "vuln_hits": 7,
    "fixed_hits": 0,
    "clean_separation": true
   },
@@ -188,7 +188,7 @@
    "package": "opentelemetry-api",
    "vuln_class": "redos",
    "tried": 10,
-   "vuln_hits": 4,
+   "vuln_hits": 5,
    "fixed_hits": 0,
    "clean_separation": true
   },
@@ -268,8 +268,8 @@
    "id": "GHSA-x34j-47hf-4xg7",
    "package": "@tinacms/app",
    "vuln_class": "open_redirect",
-   "tried": 263,
-   "vuln_hits": 218,
+   "tried": 200,
+   "vuln_hits": 157,
    "fixed_hits": 0,
    "clean_separation": true
   },
@@ -278,7 +278,7 @@
    "package": "graphql-scalars",
    "vuln_class": "redos",
    "tried": 18,
-   "vuln_hits": 15,
+   "vuln_hits": 16,
    "fixed_hits": 0,
    "clean_separation": true
   },
