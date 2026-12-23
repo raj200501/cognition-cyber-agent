@@ -85,6 +85,18 @@
    "args": [
     "[1, 2, [3, 4], {\"k\": 5}]"
    ]
+  },
+  {
+   "entry": "load",
+   "args": [
+    "service:\n  name: crucible-api-gateway\n  version: 2.4.1\n  environment: production\n  owner: platform-team-sre\nreplicas: 4\nports: [80, 443, 8080, 9090]\nresources:\n  limits: {cpu: 2, memory: 512Mi}\n  requests: {cpu: 1, memory: 256Mi}\ndatabase:\n  host: db.internal.svc.local\n  port: 5432\n  pool: {min: 2, max: 10}\nendpoints:\n  - path: /healthz\n    method: GET\n  - path: /api/v1/users\n    method: POST\nlogging: {level: info, format: json}\nfeatures:\n  cache: true\n  retries: 3\n  timeout: 30\n"
+   ]
+  },
+  {
+   "entry": "loadJson",
+   "args": [
+    "{\"id\": \"ipv4-allocations\", \"count\": 28, \"ranges\": [{\"cidr\": \"10.0.0.0/24\", \"gw\": \"10.0.0.1\"}, {\"cidr\": \"10.0.1.0/24\", \"gw\": \"10.0.1.1\"}, {\"cidr\": \"10.0.2.0/24\", \"gw\": \"10.0.2.1\"}, {\"cidr\": \"10.0.3.0/24\", \"gw\": \"10.0.3.1\"}, {\"cidr\": \"10.0.4.0/24\", \"gw\": \"10.0.4.1\"}, {\"cidr\": \"10.0.5.0/24\", \"gw\": \"10.0.5.1\"}, {\"cidr\": \"10.0.6.0/24\", \"gw\": \"10.0.6.1\"}], \"dns\": [\"1.1.1.1\", \"8.8.8.8\", \"9.9.9.9\"], \"mtu\": 1500, \"enabled\": true}"
+   ]
   }
  ],
  "entries_doc": {

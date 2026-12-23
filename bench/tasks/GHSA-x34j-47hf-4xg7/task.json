@@ -112,6 +112,18 @@
      "variables": {}
     }
    ]
+  },
+  {
+   "entry": "receivePreviewMessage",
+   "args": [
+    "/posts/hello?preview=1&redirect=//cdn.example/theme.css",
+    {
+     "type": "open",
+     "id": "q12",
+     "query": "{ getPostList { edges { node { id } } } }",
+     "variables": {}
+    }
+   ]
   }
  ],
  "entries_doc": {

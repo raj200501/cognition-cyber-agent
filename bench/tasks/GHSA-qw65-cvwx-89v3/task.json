@@ -119,6 +119,17 @@
    "args": [
     "443"
    ]
+  },
+  {
+   "entry": "databaseUrl",
+   "args": [
+    {
+     "service": "analytics-db",
+     "port": "05433",
+     "priority": 20,
+     "weight": 10
+    }
+   ]
   }
  ],
  "entries_doc": {

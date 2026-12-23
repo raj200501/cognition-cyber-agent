@@ -34,7 +34,8 @@
     { "entry": "convertHtml", "args": [ "<p>Plain paragraph only.</p>" ] },
     { "entry": "convertHtmlLandscape", "args": [ "<p>Inline <em>emphasis</em> and <code>code</code>.</p>" ] },
     { "entry": "convertHtmlHeaderFooter", "args": [ "<img src=\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7\" alt=\"px\" />" ] },
-    { "entry": "convertHtml", "args": [ "<h3>Sub</h3><ol><li>first</li><li>second</li></ol>" ] }
+    { "entry": "convertHtml", "args": [ "<h3>Sub</h3><ol><li>first</li><li>second</li></ol>" ] },
+    { "entry": "convertHtml", "args": [ "<p>Company logo:</p><img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mO4o6b2HwAFMgIoEwvjUQAAAABJRU5ErkJggg==\" alt=\"logo\" /><p>Approved for distribution.</p>" ] }
   ],
   "entries_doc": {
     "convertHtml": "htmlToDocxBlob(html, {title, creator}) with the app's default options; attacker controls the full HTML string, so an <img> with an http(s) src (anywhere: top level, inside <p>/<figure>/<table>) triggers the server-side fetch on 53.1.0.",

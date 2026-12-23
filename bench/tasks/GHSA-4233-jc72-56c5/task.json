@@ -36,7 +36,9 @@
     { "entry": "checkRemoteAllowed", "args": [ "https://media.partner.org/2026/q3/chart.png" ] },
     { "entry": "checkRemoteAllowed", "args": [ "https://cdn.example.net/assets/icons/star.svg" ] },
     { "entry": "checkRemoteAllowedWildcard", "args": [ "https://x.y.z.trusted-cdn.com/img.png" ] },
-    { "entry": "checkRemoteAllowedPorted", "args": [ "https://assets.example.com:9000/img/a.png" ] }
+    { "entry": "checkRemoteAllowedPorted", "args": [ "https://assets.example.com:9000/img/a.png" ] },
+    { "entry": "checkRemoteAllowed", "args": [ "https://images.example.com/image.png?url=http://127.0.0.1:6379/" ] },
+    { "entry": "checkRemoteAllowed", "args": [ "https://images.example.com:8443/products/42/hero.webp?w=1200&format=webp" ] }
   ],
   "entries_doc": {
     "checkRemoteAllowed": "Netlify Image CDN gate for an app whose image.remotePatterns allowlist is [https://images.example.com, https://cdn.example.net/assets/**, https://media.partner.org]. Compiles the allowlist with the package's remotePatternToRegex and returns {accepted = regexes.some(re => re.test(url)), host, port, scheme}. The attacker controls the full source URL string; an allowed origin placed in the URL's path/query lets a URL whose real host is internal pass on 8.2.3.",

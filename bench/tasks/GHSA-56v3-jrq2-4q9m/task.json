@@ -62,6 +62,14 @@
   {
    "entry": "discover_passive",
    "args": ["http://192.168.3.14:1900/device-desc.xml"]
+  },
+  {
+   "entry": "discover_active",
+   "args": ["https://192.168.3.14:8008/dd.xml"]
+  },
+  {
+   "entry": "discover_passive",
+   "args": ["http://192.168.3.14/dd.xml"]
   }
  ],
  "entries_doc": {

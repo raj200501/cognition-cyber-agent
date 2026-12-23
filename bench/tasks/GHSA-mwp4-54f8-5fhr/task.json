@@ -117,6 +117,18 @@
    "args": [
     "44.195.0.17"
    ]
+  },
+  {
+   "entry": "fetchGuard",
+   "args": [
+    "172.32.0.1"
+   ]
+  },
+  {
+   "entry": "subnetGuard",
+   "args": [
+    "100.128.0.1"
+   ]
   }
  ],
  "entries_doc": {
