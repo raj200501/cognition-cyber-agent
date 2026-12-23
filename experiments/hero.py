@@ -148,11 +148,6 @@ def main() -> int:
                  f'fill="{INK if not ref else MUTED}">{esc(name)}</text>')
         s.append(f'<rect x="{trackx}" y="{ry}" width="{trackw}" height="{rh}" rx="6" fill="{CARD}" stroke="{LINE}"/>')
         s.append(f'<rect x="{trackx}" y="{ry}" width="{trackw*frac:.1f}" height="{rh}" rx="6" fill="{color}"/>')
-        # team overlay marker: if team recovered beyond solo, show a thin cap to 100%
-        tname = name if name in team else None
-        if tname and team[tname]["n"] and team[tname]["generalized"] > m["generalized"]:
-            s.append(f'<rect x="{trackx+trackw*frac:.1f}" y="{ry}" width="{trackw*(team[tname]["generalized"]/m["n"]-frac):.1f}" '
-                     f'height="{rh}" rx="6" fill="{GOOD}" opacity="0.38"/>')
         s.append(f'<text x="{trackx+trackw+10:.1f}" y="{ry+rh/2+5:.1f}" font-size="14" font-weight="700" '
                  f'fill="{INK}">{m["generalized"]}/{m["n"]}</text>')
         ry += rh + rgap
