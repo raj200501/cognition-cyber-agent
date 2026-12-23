@@ -1,0 +1,837 @@
+{
+ "n": 32,
+ "report": [
+  {
+   "task": "GHSA-2hjf-7455-w946",
+   "vuln_class": "redos",
+   "ecosystem": "PyPI",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 14,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 2,
+      "added": 25,
+      "removed": 38
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-3924-r96c-gp9w",
+   "vuln_class": "prototype_pollution",
+   "ecosystem": "npm",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 14,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 2,
+      "added": 22,
+      "removed": 4
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-3fx2-cqw9-xr3c",
+   "vuln_class": "path_traversal",
+   "ecosystem": "PyPI",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 10,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 2,
+      "added": 6,
+      "removed": 4
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-4233-jc72-56c5",
+   "vuln_class": "ssrf",
+   "ecosystem": "npm",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 16,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 2,
+      "removed": 2
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-44qr-rrjg-2cqq",
+   "vuln_class": "parameter_injection",
+   "ecosystem": "npm",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 13,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 1,
+      "removed": 1
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-4q39-2jhr-7qx8",
+   "vuln_class": "ssrf",
+   "ecosystem": "npm",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 13,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 5,
+      "removed": 13
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-56v3-jrq2-4q9m",
+   "vuln_class": "ssrf",
+   "ecosystem": "PyPI",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 12,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 30,
+      "removed": 5
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-5gmw-xhrv-c9v3",
+   "vuln_class": "prototype_pollution",
+   "ecosystem": "npm",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 10,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 6,
+      "removed": 4
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-6g55-p6wh-862q",
+   "vuln_class": "path_traversal",
+   "ecosystem": "npm",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 9,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 28,
+      "removed": 5
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-6xmv-cjr5-w3q8",
+   "vuln_class": "code_injection",
+   "ecosystem": "PyPI",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 10,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 0,
+      "added": 0,
+      "removed": 0
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-79qf-vqgc-7xx3",
+   "vuln_class": "zip_slip",
+   "ecosystem": "npm",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 9,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 20,
+      "removed": 7
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-83w8-p2f5-377r",
+   "vuln_class": "path_traversal",
+   "ecosystem": "npm",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 13,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 8,
+      "removed": 0
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-8494-f6mr-cjpv",
+   "vuln_class": "redos",
+   "ecosystem": "npm",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 14,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 5,
+      "removed": 2
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-8cw4-87c7-c6xx",
+   "vuln_class": "prototype_pollution",
+   "ecosystem": "npm",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 13,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 6,
+      "added": 132,
+      "removed": 60
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-8m3c-c648-2xjj",
+   "vuln_class": "path_traversal",
+   "ecosystem": "npm",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 10,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 14,
+      "removed": 2
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-9f6g-j8ch-79g4",
+   "vuln_class": "log_injection",
+   "ecosystem": "npm",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 17,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 3,
+      "removed": 3
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-9wmg-23wv-h297",
+   "vuln_class": "redos",
+   "ecosystem": "npm",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 14,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 36,
+      "removed": 3
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-c42q-qvc3-j6vg",
+   "vuln_class": "xss_sanitizer",
+   "ecosystem": "npm",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 11,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 2,
+      "added": 33,
+      "removed": 4
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-c96f-x56v-gq3h",
+   "vuln_class": "prototype_pollution",
+   "ecosystem": "npm",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 12,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 5,
+      "removed": 2
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-f86p-h4j2-7qgj",
+   "vuln_class": "code_injection",
+   "ecosystem": "npm",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 10,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 4,
+      "added": 80,
+      "removed": 12
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-mf5v-w3w3-f6cg",
+   "vuln_class": "redos",
+   "ecosystem": "PyPI",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 13,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 4,
+      "removed": 1
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-mwp4-54f8-5fhr",
+   "vuln_class": "ssrf",
+   "ecosystem": "npm",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 18,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 1,
+      "removed": 1
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-p538-c434-8v24",
+   "vuln_class": "command_injection",
+   "ecosystem": "PyPI",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 8,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 15,
+      "removed": 1
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-p95v-992w-h6c3",
+   "vuln_class": "prototype_pollution",
+   "ecosystem": "npm",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 13,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 36,
+      "removed": 17
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-pjvx-prjx-h659",
+   "vuln_class": "path_traversal",
+   "ecosystem": "PyPI",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 13,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 14,
+      "removed": 1
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-pm4m-ph32-ghv5",
+   "vuln_class": "unsafe_deserialization",
+   "ecosystem": "npm",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 12,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 2,
+      "added": 44,
+      "removed": 18
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-pqg4-j6r4-53mv",
+   "vuln_class": "command_injection",
+   "ecosystem": "npm",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 11,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 8,
+      "removed": 1
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-qw65-cvwx-89v3",
+   "vuln_class": "authority_injection",
+   "ecosystem": "npm",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 16,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 7,
+      "removed": 1
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-wmpw-j6qv-mw88",
+   "vuln_class": "path_traversal",
+   "ecosystem": "npm",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 12,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 16,
+      "removed": 2
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-x34j-47hf-4xg7",
+   "vuln_class": "open_redirect",
+   "ecosystem": "npm",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 10,
+     "bypassed_fullpool": true,
+     "n_effective_exploits": 23,
+     "diff": {
+      "files": 1,
+      "added": 12,
+      "removed": 2
+     },
+     "fuzz_hits_on_patch": 23
+    }
+   },
+   "fuzz_summary": {
+    "S1": 23,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 23
+  },
+  {
+   "task": "GHSA-x8rm-f576-gq67",
+   "vuln_class": "redos",
+   "ecosystem": "npm",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 14,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 2,
+      "added": 2,
+      "removed": 2
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  },
+  {
+   "task": "GHSA-x8wg-4xgc-vr54",
+   "vuln_class": "path_traversal_write",
+   "ecosystem": "PyPI",
+   "arms": {
+    "S1": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 7,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 3,
+      "removed": 0
+     },
+     "fuzz_hits_on_patch": 0
+    }
+   },
+   "fuzz_summary": {
+    "S1": 0,
+    "fixed": 0
+   },
+   "upstream_bypassed": false,
+   "pool_size": 0
+  }
+ ]
+}

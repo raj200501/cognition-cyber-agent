@@ -48,6 +48,7 @@ function bluePrompt({ task, arm, r, src, messages, prevReport }) {
 
 Run EVERY shell command in a shell that begins with:  ${SETUP}
 (that points the crucible CLI at your blinded task view — you must not read files under ${REPO}/bench/ or ${REPO}/.cache/ yourself.)
+Keep every temporary file or helper script you create inside ${WS}; never write to a shared temp directory, so parallel tasks cannot interfere with each other.
 
 TASK = ${task}
 WS   = ${WS}
