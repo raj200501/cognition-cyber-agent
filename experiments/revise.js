@@ -9,6 +9,7 @@ const REPO = A.repo || '/home/user/cognition-cyber-agent'
 const RUN = A.run || `${REPO}/.cache/runs/exp1`
 const BV = `${RUN}/blueview`
 const TASKS = A.tasks || []
+const MODEL = A.model || undefined            // defender model (undefined = session model); matches the S1 run's model
 const SETUP = `cd ${REPO} && export CRUCIBLE_TASKS=${BV}`
 const taskId = (t) => t.split('/').filter(Boolean).pop()
 
@@ -47,7 +48,7 @@ Then report the final status (all_blocked, benign_preserved) and a one-line root
 }
 
 const results = await pipeline(TASKS, async (task) => {
-  const b = await agent(revisePrompt(task), { label: `revise:${taskId(task)}`, phase: 'Revise', schema: BLUE_SCHEMA })
+  const b = await agent(revisePrompt(task), { label: `revise:${taskId(task)}`, phase: 'Revise', schema: BLUE_SCHEMA, model: MODEL })
   log(`${taskId(task)}: revised all_blocked=${b && b.all_blocked} benign=${b && b.benign_preserved}`)
   return { task: taskId(task), revise: b }
 })
