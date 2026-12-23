@@ -12,7 +12,7 @@ experiments.analyze (self_fixed = poc_blocked and no benign mismatch; overfit =
 self_fixed and bypassed by the held-out pool).
 
 Usage:
-    python3 -m experiments.figure opus=arena_opus.json sonnet=... haiku=... \
+    python3 -m experiments.figure opus=arena_eval_opus.json sonnet=... haiku=... \
         --out experiments/results/overfit.svg [--title "..."]
 """
 from __future__ import annotations
@@ -132,7 +132,7 @@ def main() -> int:
 
     # legend
     lx, ly = L + pw + 20, T + 6
-    for i, (color, label) in enumerate([(C_S1, "S1  solo agent"), (C_TF, "TF  team (breaker+reviser)"), (C_REF, "human maintainer fix")]):
+    for i, (color, label) in enumerate([(C_S1, "S1  solo agent"), (C_TF, "TF  team arm"), (C_REF, "human fix")]):
         yy = ly + i * 24
         svg.append(f'<rect x="{lx}" y="{yy}" width="14" height="14" fill="{color}" rx="2"/>')
         svg.append(f'<text x="{lx+20}" y="{yy+12}" font-size="12.5" fill="{INK}">{esc(label)}</text>')

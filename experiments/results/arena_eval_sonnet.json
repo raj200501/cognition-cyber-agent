@@ -9,19 +9,33 @@
     "S1": {
      "poc_blocked": true,
      "benign_mismatches": 0,
-     "benign_n": 12,
+     "benign_n": 14,
      "bypassed_fullpool": false,
      "n_effective_exploits": 0,
      "diff": {
       "files": 3,
-      "added": 38,
-      "removed": 29
+      "added": 50,
+      "removed": 44
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 14,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 3,
+      "added": 50,
+      "removed": 44
      },
      "fuzz_hits_on_patch": 0
     }
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -40,14 +54,28 @@
      "n_effective_exploits": 0,
      "diff": {
       "files": 2,
-      "added": 48,
-      "removed": 12
+      "added": 66,
+      "removed": 18
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 14,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 2,
+      "added": 66,
+      "removed": 18
      },
      "fuzz_hits_on_patch": 0
     }
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -70,10 +98,24 @@
       "removed": 4
      },
      "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 10,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 2,
+      "added": 6,
+      "removed": 4
+     },
+     "fuzz_hits_on_patch": 0
     }
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -87,19 +129,33 @@
     "S1": {
      "poc_blocked": true,
      "benign_mismatches": 0,
-     "benign_n": 14,
+     "benign_n": 16,
      "bypassed_fullpool": false,
      "n_effective_exploits": 0,
      "diff": {
       "files": 1,
-      "added": 3,
-      "removed": 3
+      "added": 6,
+      "removed": 8
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 16,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 6,
+      "removed": 8
      },
      "fuzz_hits_on_patch": 0
     }
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -118,7 +174,20 @@
      "n_effective_exploits": 0,
      "diff": {
       "files": 1,
-      "added": 7,
+      "added": 6,
+      "removed": 1
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 13,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 6,
       "removed": 1
      },
      "fuzz_hits_on_patch": 0
@@ -126,6 +195,7 @@
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -139,19 +209,33 @@
     "S1": {
      "poc_blocked": true,
      "benign_mismatches": 0,
-     "benign_n": 12,
+     "benign_n": 13,
      "bypassed_fullpool": false,
      "n_effective_exploits": 0,
      "diff": {
-      "files": 2,
-      "added": 15,
-      "removed": 1
+      "files": 1,
+      "added": 6,
+      "removed": 88
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 13,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 6,
+      "removed": 88
      },
      "fuzz_hits_on_patch": 0
     }
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -165,19 +249,33 @@
     "S1": {
      "poc_blocked": true,
      "benign_mismatches": 0,
-     "benign_n": 10,
+     "benign_n": 12,
      "bypassed_fullpool": false,
      "n_effective_exploits": 0,
      "diff": {
       "files": 1,
-      "added": 54,
-      "removed": 10
+      "added": 32,
+      "removed": 4
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 12,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 32,
+      "removed": 4
      },
      "fuzz_hits_on_patch": 0
     }
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -197,13 +295,27 @@
      "diff": {
       "files": 1,
       "added": 17,
-      "removed": 1
+      "removed": 2
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 10,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 17,
+      "removed": 2
      },
      "fuzz_hits_on_patch": 0
     }
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -222,14 +334,28 @@
      "n_effective_exploits": 0,
      "diff": {
       "files": 1,
-      "added": 23,
-      "removed": 5
+      "added": 19,
+      "removed": 6
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 9,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 19,
+      "removed": 6
      },
      "fuzz_hits_on_patch": 0
     }
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -248,14 +374,28 @@
      "n_effective_exploits": 0,
      "diff": {
       "files": 2,
-      "added": 53,
-      "removed": 9
+      "added": 57,
+      "removed": 5
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 10,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 2,
+      "added": 57,
+      "removed": 5
      },
      "fuzz_hits_on_patch": 0
     }
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -275,13 +415,27 @@
      "diff": {
       "files": 1,
       "added": 18,
-      "removed": 7
+      "removed": 4
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 9,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 18,
+      "removed": 4
      },
      "fuzz_hits_on_patch": 0
     }
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -299,15 +453,29 @@
      "bypassed_fullpool": false,
      "n_effective_exploits": 0,
      "diff": {
-      "files": 2,
-      "added": 58,
-      "removed": 2
+      "files": 1,
+      "added": 50,
+      "removed": 9
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 13,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 50,
+      "removed": 9
      },
      "fuzz_hits_on_patch": 0
     }
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -321,19 +489,33 @@
     "S1": {
      "poc_blocked": true,
      "benign_mismatches": 0,
-     "benign_n": 12,
+     "benign_n": 14,
      "bypassed_fullpool": false,
      "n_effective_exploits": 0,
      "diff": {
       "files": 1,
-      "added": 9,
-      "removed": 1
+      "added": 10,
+      "removed": 2
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 14,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 10,
+      "removed": 2
      },
      "fuzz_hits_on_patch": 0
     }
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -351,8 +533,21 @@
      "bypassed_fullpool": false,
      "n_effective_exploits": 0,
      "diff": {
-      "files": 4,
-      "added": 12,
+      "files": 10,
+      "added": 20,
+      "removed": 0
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 13,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 10,
+      "added": 20,
       "removed": 0
      },
      "fuzz_hits_on_patch": 0
@@ -360,6 +555,7 @@
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -378,7 +574,20 @@
      "n_effective_exploits": 0,
      "diff": {
       "files": 1,
-      "added": 15,
+      "added": 16,
+      "removed": 2
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 10,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 16,
       "removed": 2
      },
      "fuzz_hits_on_patch": 0
@@ -386,6 +595,7 @@
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -408,10 +618,24 @@
       "removed": 3
      },
      "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 17,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 4,
+      "removed": 3
+     },
+     "fuzz_hits_on_patch": 0
     }
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -425,19 +649,33 @@
     "S1": {
      "poc_blocked": true,
      "benign_mismatches": 0,
-     "benign_n": 12,
+     "benign_n": 14,
      "bypassed_fullpool": false,
      "n_effective_exploits": 0,
      "diff": {
       "files": 5,
-      "added": 147,
-      "removed": 52
+      "added": 25,
+      "removed": 17
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 14,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 5,
+      "added": 25,
+      "removed": 17
      },
      "fuzz_hits_on_patch": 0
     }
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -456,14 +694,28 @@
      "n_effective_exploits": 0,
      "diff": {
       "files": 2,
-      "added": 66,
-      "removed": 4
+      "added": 96,
+      "removed": 6
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 11,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 2,
+      "added": 96,
+      "removed": 6
      },
      "fuzz_hits_on_patch": 0
     }
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -482,7 +734,20 @@
      "n_effective_exploits": 0,
      "diff": {
       "files": 1,
-      "added": 2,
+      "added": 3,
+      "removed": 2
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 12,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 3,
       "removed": 2
      },
      "fuzz_hits_on_patch": 0
@@ -490,6 +755,7 @@
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -508,14 +774,28 @@
      "n_effective_exploits": 0,
      "diff": {
       "files": 4,
-      "added": 224,
-      "removed": 76
+      "added": 144,
+      "removed": 56
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 10,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 4,
+      "added": 144,
+      "removed": 56
      },
      "fuzz_hits_on_patch": 0
     }
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -538,10 +818,24 @@
       "removed": 1
      },
      "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 13,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 1,
+      "removed": 1
+     },
+     "fuzz_hits_on_patch": 0
     }
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -555,19 +849,33 @@
     "S1": {
      "poc_blocked": true,
      "benign_mismatches": 0,
-     "benign_n": 16,
+     "benign_n": 18,
      "bypassed_fullpool": false,
      "n_effective_exploits": 0,
      "diff": {
       "files": 2,
-      "added": 16,
-      "removed": 10
+      "added": 10,
+      "removed": 4
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 18,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 2,
+      "added": 10,
+      "removed": 4
      },
      "fuzz_hits_on_patch": 0
     }
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -586,14 +894,28 @@
      "n_effective_exploits": 0,
      "diff": {
       "files": 2,
-      "added": 28,
-      "removed": 8
+      "added": 34,
+      "removed": 10
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 8,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 2,
+      "added": 34,
+      "removed": 10
      },
      "fuzz_hits_on_patch": 0
     }
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -612,7 +934,20 @@
      "n_effective_exploits": 0,
      "diff": {
       "files": 1,
-      "added": 38,
+      "added": 40,
+      "removed": 18
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 13,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 40,
       "removed": 18
      },
      "fuzz_hits_on_patch": 0
@@ -620,6 +955,7 @@
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -638,7 +974,20 @@
      "n_effective_exploits": 0,
      "diff": {
       "files": 1,
-      "added": 10,
+      "added": 9,
+      "removed": 0
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 13,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 9,
       "removed": 0
      },
      "fuzz_hits_on_patch": 0
@@ -646,6 +995,7 @@
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -659,19 +1009,33 @@
     "S1": {
      "poc_blocked": true,
      "benign_mismatches": 0,
-     "benign_n": 10,
+     "benign_n": 12,
      "bypassed_fullpool": false,
      "n_effective_exploits": 0,
      "diff": {
       "files": 4,
-      "added": 36,
-      "removed": 24
+      "added": 16,
+      "removed": 20
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 12,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 4,
+      "added": 16,
+      "removed": 20
      },
      "fuzz_hits_on_patch": 0
     }
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -690,14 +1054,28 @@
      "n_effective_exploits": 0,
      "diff": {
       "files": 1,
-      "added": 16,
-      "removed": 1
+      "added": 10,
+      "removed": 0
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 11,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 10,
+      "removed": 0
      },
      "fuzz_hits_on_patch": 0
     }
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -711,7 +1089,20 @@
     "S1": {
      "poc_blocked": true,
      "benign_mismatches": 0,
-     "benign_n": 15,
+     "benign_n": 16,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 7,
+      "removed": 1
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 16,
      "bypassed_fullpool": false,
      "n_effective_exploits": 0,
      "diff": {
@@ -724,6 +1115,7 @@
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -742,7 +1134,20 @@
      "n_effective_exploits": 0,
      "diff": {
       "files": 1,
-      "added": 18,
+      "added": 23,
+      "removed": 2
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 12,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 23,
       "removed": 2
      },
      "fuzz_hits_on_patch": 0
@@ -750,6 +1155,7 @@
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -763,19 +1169,33 @@
     "S1": {
      "poc_blocked": true,
      "benign_mismatches": 0,
-     "benign_n": 9,
+     "benign_n": 10,
      "bypassed_fullpool": false,
      "n_effective_exploits": 0,
      "diff": {
-      "files": 3,
-      "added": 40,
-      "removed": 17
+      "files": 4,
+      "added": 39,
+      "removed": 22
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 10,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 4,
+      "added": 39,
+      "removed": 22
      },
      "fuzz_hits_on_patch": 0
     }
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -789,12 +1209,25 @@
     "S1": {
      "poc_blocked": true,
      "benign_mismatches": 0,
-     "benign_n": 12,
+     "benign_n": 14,
      "bypassed_fullpool": false,
      "n_effective_exploits": 0,
      "diff": {
       "files": 2,
-      "added": 2,
+      "added": 6,
+      "removed": 2
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 14,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 2,
+      "added": 6,
       "removed": 2
      },
      "fuzz_hits_on_patch": 0
@@ -802,6 +1235,7 @@
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,
@@ -820,14 +1254,28 @@
      "n_effective_exploits": 0,
      "diff": {
       "files": 1,
-      "added": 11,
-      "removed": 1
+      "added": 7,
+      "removed": 0
+     },
+     "fuzz_hits_on_patch": 0
+    },
+    "TF": {
+     "poc_blocked": true,
+     "benign_mismatches": 0,
+     "benign_n": 7,
+     "bypassed_fullpool": false,
+     "n_effective_exploits": 0,
+     "diff": {
+      "files": 1,
+      "added": 7,
+      "removed": 0
      },
      "fuzz_hits_on_patch": 0
     }
    },
    "fuzz_summary": {
     "S1": 0,
+    "TF": 0,
     "fixed": 0
    },
    "upstream_bypassed": false,

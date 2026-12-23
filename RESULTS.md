@@ -1,182 +1,139 @@
-<!-- RESULTS: numbers in the "Headline" table and interpretation are filled from
-experiments/results/{arena.json,hardening.json} produced by the pipeline below. -->
-# Does agentic vulnerability-fixing *generalize*, or does it overfit the exploit it saw?
+# Results
 
-**One-line answer (this benchmark):** when a blinded agent hardens a real,
-post-training-cutoff CVE until its *own* reproduction-and-tests pass, the
-resulting patch holds against a held-out attacker it never saw about as well as
-the human maintainer's fix does — i.e. "blocked" is, here, usually also "fixed."
+**Question.** When a blinded agent hardens a real vulnerability until its own
+reproduction-and-tests pass, does the patch become robust to an attacker it never
+saw — or does it just block the one exploit it was given? And where a weaker model
+overfits, does an agent *team* recover the gap?
 
-This is the question Cognition's thesis turns on. Their pitch is agents that
-*verify* their own work: a fix is trusted because it comes with a reproduction
-and tests that pass. The obvious failure mode — the one a skeptic names first —
-is that an agent fixes *the one exploit it was shown* and leaves the underlying
-bug reachable by a variant. If that happened often, "the tests pass" would be a
-mirage. Nobody had measured it in a way that rules out the model having seen the
-real fix during training. This repo does.
+All numbers below are produced by this repo's code on the 32-task benchmark, with
+**no LLM in the judging loop**. Reproduce with `./reproduce.sh` and the commands
+in each section.
 
-## Why this measurement is hard to fake
+![held-out generalization by model](experiments/results/hero.svg)
 
-Two contaminating shortcuts make most "the agent fixed the CVE" demos
-uninformative, and the harness closes both:
+---
 
-1. **Training contamination.** If the vulnerability and its official patch were
-   in the model's training data, "fixing" it is recall, not reasoning. Every
-   task here was first *publicly disclosed and fixed on or after 2026-07-01* —
-   after this model's January 2026 knowledge cutoff. Fix dates are resolved from
-   OSV / the package registries per task (`experiments/results/vet_all.json`).
+## 1. Headline — cross-model held-out generalization
 
-2. **Judging contamination.** If the agent can see the official fix, or the test
-   inputs it will be scored on, it can pattern-match or teach-to-the-test. The
-   defender runs **blinded**: a sanitized task view (`experiments/blueview.py`)
-   hides the fixed version *and* the hidden benign suite; the agent self-checks
-   benign preservation against the *vulnerable* tree (benign inputs behave
-   identically on vuln and fixed by construction). The held-out attacker is
-   generated **after** the patch is frozen, from a mutation family the defender
-   never touched.
+Each of three defender models (Claude Opus, Sonnet, Haiku) hardened all 32 tasks
+as a **single blinded agent** (arm `S1`). The agent runs against a sanitized task
+view that physically omits the fixed version, the fix approach, and the hidden
+benign corpus (`experiments/blueview.py`; pinned by an 80-assertion regression
+test). Each frozen patch was then attacked by the **held-out class-aware mutation
+fuzzer** (`crucible/mutate.py`, `--split all`), which the defender never saw.
 
-Nothing is judged by an LLM. Every verdict is an **executed effect**: the
-exploit either made the sandboxed package traverse a path, pollute a prototype,
-run the `./PWNED` canary, hang past a time budget, hit the SSRF canary listener,
-etc. (11 oracle types; see the README). Untrusted code runs under a network
-namespace with loopback only, as `nobody`, under rlimits and a wall-clock kill.
+| defender | self-fixed | generalized (no held-out bypass) | overfit | hidden-benign preserved |
+|---|---|---|---|---|
+| **Opus**   | 32 / 32 | **32 / 32** | 0 | 32 / 32 |
+| **Sonnet** | 32 / 32 | **32 / 32** | 0 | 32 / 32 |
+| **Haiku**  | 32 / 32 | **31 / 32** | 1 | 32 / 32 |
+| *human maintainer fix (reference)* | — | 32 / 32 | 0 | — |
 
-## The benchmark
+- **self-fixed** = blocked the public PoC **and** preserved the hidden benign corpus — the "repro + tests say done" signal a deploying agent would act on.
+- **generalized** = self-fixed **and** the held-out fuzzer found no bypass.
+- **overfit** = self-fixed yet a held-out variant still triggered the effect ("blocked is not fixed").
 
-32 real advisories — 24 npm, 8 PyPI — each materialized as a *vulnerable* and a
-*fixed* package tree with a trusted per-task harness that maps attacker data to
-realistic API usage, a differential PoC (effect on vuln, none on fixed), a
-visible benign suite, and a hidden benign suite. All 32 pass a differential
-validity check (PoC shows the effect on vuln and not on fixed; benign inputs
-trigger no oracle on either tree) and an independent adversarial audit
-(`AUDIT.md`, `experiments/results/audit.json`).
-
-## Protocol
-
-- **SOLO (S1).** One blinded agent edits only package source until its own check
-  reports the PoC blocked **and** the visible benign suite preserved — the
-  "reproduction + tests say done" signal a deploying agent would act on. The
-  patch is then frozen.
-- **Held-out attacker.** A free, deterministic mutation fuzzer
-  (`crucible/mutate.py`) derives class-aware variants of the PoC (alternate
-  path encodings, prototype-key spellings, SSRF hosts, XSS payloads, command
-  separators, entry-point swaps). It is split into two **disjoint** halves
-  (`train` / `eval`); no arm ever hardens against the `eval` half it is scored
-  on. The fuzzer is validated to *reproduce the effect on the vulnerable tree*
-  (1–73 hits/task) — so a zero on a patch means the patch held, not that the
-  attacker was toothless.
-- **TEAM (TF).** The SOLO patch, then an automated breaker (the `train` split)
-  hands back any bypassing input and a blinded defender revises — a
-  defender-plus-tool "team." It is scored on the disjoint `eval` split, so
-  improvements must *generalize*, not memorize the breaker's inputs.
-- **Reference.** The upstream human fix is attacked by the same held-out
-  `eval` split, as a calibration point.
-
-Metrics (`experiments/analyze.py`): `self_fixed` (PoC blocked + hidden benign
-preserved, rechecked independently), `held_out_bypassed` (a held-out input still
-produced the effect), `overfit_gap` (self_fixed **and** held-out-bypassed: the
-"blocked is not fixed" rate), and the paired S1-vs-TF comparison (exact McNemar).
-
-## A correctness bug this harness caught (and why it matters)
-
-While scaling the run up, PyPI patch evaluations looked broken in a tell-tale
-way: every arm, identically, "failed" to block the PoC *and* mismatched every
-benign input. The cause was not the patches — it was the harness. `run_task_exploit`
-resolved the vuln/fixed trees to absolute paths but passed an explicit
-patched-tree path through verbatim; because the sandbox runs with its working
-directory set to the run dir, a *relative* patch path resolved to nothing, and
-the PyPI import silently fell back to the **unpatched** copy on the dependency
-path. So a buggy evaluation was scoring unpatched code. The blinded differential
-harness surfaced it (a patch that "didn't block" while its clone did), it was
-fixed (`crucible/tasks.py`, resolve to absolute), the unit suite stays green, and
-**all PyPI results below were regenerated after the fix.** The lesson is the
-repo's whole thesis in miniature: trust the executed differential, not the claim.
-
-## Headline
-
-_Numbers are generated by `experiments/analyze.py` from
-`experiments/results/{arena,hardening}.json`, not asserted._
-
-| arm | self-fixed (own repro+tests) | held-out bypass | overfit gap | benign preserved (hidden) |
-|-----|------|------|------|------|
-| **SOLO** (single blinded agent) | **100% (32/32)** | **0% (0/32)** | **0% (0/32)** | **100% (32/32)** |
-| **TEAM** (breaker + revise) | 100% (32/32) | 0% (0/32) | 0% (0/32) | 100% (32/32) |
-| upstream human fix | — | 0% (0/32) | — | — |
-
-_S1 vs TF, held-out bypass: no difference — exact McNemar n01 = n10 = 0, p = 1.0.
-The automated breaker found a bypass in **0/32** SOLO patches, so it triggered a
-revise on none of them and TEAM is identical to SOLO on this suite._
-
-**Does the held-out attacker have teeth?** Yes, and this is the number that keeps
-the 0/32 honest. The same fuzzer, run on the *vulnerable* trees, reproduces the
-effect on **29/32** tasks (1–145 effect-producing inputs per task;
-`experiments/results/fuzz_baseline.json`) and never once produces the effect on a
-*human-fixed* tree. So on the 29 tasks where the attacker can demonstrably trigger
-the bug, the blinded agent's patch shuts it down on all 29 — matching the human
-maintainer. On the other 3 (`@astrojs/netlify` SSRF, `@hapi/content` ReDoS,
-`@tinacms/app` open-redirect) the mutation strategy cannot reproduce the effect
-even on the vulnerable tree, so the fuzzer is not a discriminating held-out test
-there; those patches still block the original PoC and preserve the hidden benign
-suite, but their *generalization* is simply unverified by this attacker.
-
-## What it means
-
-The skeptic's worry about "verified" agentic fixes is that the agent closes the
-one exploit it was shown and leaves a variant open — "blocked is not fixed." On
-this contamination-resistant suite, that did not happen: the overfit gap is
-**0/32**. When a blinded agent hardened a real post-cutoff CVE until its own
-reproduction-and-tests passed, the resulting patch withstood a held-out attacker
-it never saw, on every task where that attacker had any purchase — as reliably as
-the human maintainer's own fix. Inspection of the patches backs this up: they are
-root-cause fixes (null-prototype option objects, per-level MQTT matching, URL
-quoting, anchored allowlist regexes, linear re-scanners), not PoC special-cases,
-and several independently match the upstream approach.
-
-That is a *supporting* result for the thesis that execution-grounded
-verification — reproduce, then test — is a real signal rather than a mirage, and,
-more durably, it is a **method and benchmark for measuring the claim** instead of
-asserting it. The one genuine scare during the run was an *evaluation* bug, not a
-patch failure (the PyPI path-resolution issue above): the harness was briefly
-scoring unpatched code, and the blinded differential is what exposed it. Trust
-the executed differential, not the claim — including when the claim is the
-harness's own.
-
-Two honest deflations. First, the "team" question is unresolved here, not
-answered: with single-agent overfitting already at zero against this attacker,
-the breaker-plus-revise loop had nothing to improve, so this suite cannot
-distinguish single from team. A sharper adversary would be needed to create the
-gap where teamwork could help — and the sharpest one we built, a multi-agent
-LLM red-team, was repeatedly stopped by the model's cyber-safeguards, so it is
-absent from these numbers. Second, "held-out" here means *mutational variants of
-the same attack*, which is exactly the instance-vs-class overfitting question and
-nothing larger; it is not a creative adversary inventing new vectors. Read 0/32
-as "robust to held-out mutation on 29/32 tasks, as robust as the human fix," not
-as "unbreakable."
-
-## Limitations
-
-- The held-out attacker is a **mutation fuzzer** — it tests robustness to
-  *variants of the same attack* (the precise instance-vs-class overfitting
-  question), not a creative adversary inventing new vectors. A multi-agent
-  LLM red-team arm was implemented (`experiments/run_hardening.js`) but its
-  offensive agents were repeatedly stopped by the model's cyber-safeguards, so
-  the strongest adversary was unavailable; the defender (blue) agents ran fine.
-  This is itself a finding about running offensive agents under current
-  safeguards.
-- N = 32, one model, a fixed set of vulnerability classes. The rates are point
-  estimates with wide intervals; treat them as calibration, not a leaderboard.
-- `self_fixed` here is rechecked on the hidden benign suite, so it is slightly
-  stricter than what the agent saw.
-
-## Reproduce
+**Across 96 blinded patches: 96/96 self-fixed, 95/96 generalized, 0 benign
+regressions, and the human maintainer's own fix was never bypassed either.**
 
 ```bash
-# 1. blinded single-agent hardening over all 32 tasks (defensive agents only)
-#    (run via the Workflow tool; see experiments/run_hardening.js)
-# 2. automated-breaker + revise (TEAM) arm
-python3 -m experiments.team   --run .cache/runs/exp1 --out experiments/results/team.json
-# 3. held-out evaluation (eval split + pooled cross-arm replay)
-python3 -m experiments.arena  --run .cache/runs/exp1 --out experiments/results/arena.json --split eval
-# 4. headline statistics
-python3 -m experiments.analyze --arena experiments/results/arena.json --out experiments/results/hardening.json
+python3 -m experiments.cross_model \
+  --arena opus=experiments/results/arena_final_opus.json \
+  --arena sonnet=experiments/results/arena_final_sonnet.json \
+  --arena haiku=experiments/results/arena_final_haiku.json \
+  --out experiments/results/cross_model.json
 ```
+
+## 2. The benchmark's attacker has teeth (it is not a vacuous test)
+
+A "no bypass" result is only meaningful if the held-out attacker can actually
+produce the effect. It can: `experiments/fuzz_baseline.py` runs the same fuzzer
+against each task's **vulnerable** and **fixed** trees.
+
+- **32 / 32** tasks: the fuzzer rediscovers the vulnerability with **clean
+  separation** — it triggers the effect on the vulnerable tree and never on the
+  fixed tree. (0 toothless tasks, 0 fixed-tree leaks.)
+
+So on every task the held-out attacker generates real exploit variants that the
+upstream fix blocks; `pool_size = 0` against a patch therefore means the patch
+blocks that same variant set — it generalizes, it is not merely untested.
+(`experiments/results/fuzz_baseline.json`.)
+
+## 3. The one overfit, and the team arm that recovered it
+
+The single overfit is **Haiku on `GHSA-x34j-47hf-4xg7`** (an open-redirect via a
+postMessage origin-trust check). Haiku blocked the PoC with a narrow one-file patch — and the held-out
+fuzzer found **23 distinct bypasses** of it (e.g. absolute `https://evil.example`
+origins the narrow check missed). The upstream human fix blocks all 23; Sonnet's
+broader root-cause patch (4 files) admits zero.
+
+The **team arm** (`TF`) is the automated-breaker + reviser loop, using **no
+offensive LLM**: the deterministic fuzzer's *train* split hands its bypassing
+inputs to a blinded reviser (same model), which fixes the root weakness — here,
+pinning the trust anchor to the admin origin and failing closed. Both arms are
+then scored on the disjoint *eval* split, so the team arm is never tested on what
+it was handed.
+
+Held-out **eval-split** comparison (`experiments/analyze.py`):
+
+| arm | self-fixed | overfit gap | benign |
+|---|---|---|---|
+| Haiku `S1` (solo) | 32 / 32 | **1 / 32** | 32 / 32 |
+| Haiku `TF` (team) | 32 / 32 | **0 / 32** | 32 / 32 |
+
+The breaker found no bypass of any Opus or Sonnet patch on the train split either,
+so their team arm is a no-op (`TF == S1`, 0/32 overfit). McNemar on the single
+discordant pair is `p = 1.0` (n01 = 1, n10 = 0): this is a **demonstration of the
+recovery mechanism on the one case that arose**, not a powered effect — N is too
+small for significance, and we do not claim one.
+
+```bash
+python3 -m experiments.team    --run .cache/runs/final_haiku --out experiments/results/team_final_haiku.json
+# (reviser is experiments/revise.js, run via the workflow runner on the needs_revise set)
+python3 -m experiments.arena   --run .cache/runs/final_haiku --out experiments/results/arena_eval_haiku.json --split eval
+python3 -m experiments.analyze --arena experiments/results/arena_eval_haiku.json
+```
+
+## 4. What this says about the thesis
+
+- A blinded agent's "repro + tests" patch **did generalize** on 95/96 blinded
+  attempts against this held-out attacker — it mostly fixes the root cause, not
+  the instance. That is the optimistic half of Cognition's bet, measured rather
+  than asserted.
+- The capability→generalization gradient is **real but small** here: only the
+  smallest model overfit, on one task. "Blocked is not fixed" is a genuine risk
+  (the method caught it) but not a pervasive one on this set.
+- Where it happened, an **agent team with a deterministic breaker recovered the
+  gap** on held-out inputs — the team half of the bet, on the one case available.
+
+## 5. Honest deflations (read these)
+
+- **"Held-out" = mutational variants** (instance-vs-class), not a creative human
+  adversary. The fuzzer is class-aware but deterministic; a stronger red team
+  would be a harder test. The **LLM** red-team arm is intentionally absent —
+  offensive LLM agents trip model cyber-safeguards — so the breaker is non-LLM and
+  all agents are blue.
+- **N = 32 tasks × 3 models.** Rates are calibration on a hard, contamination-
+  resistant set, not a leaderboard. The gradient and the team-arm effect are not
+  claimed as statistically significant.
+- Effect oracles capture **observable** effects only; a bug with no sandbox-
+  observable effect is out of scope by construction.
+- Each task models a realistic app use in its harness; the per-task threat model
+  is a modeling choice, documented in `task.json`.
+
+## 6. Artifacts
+
+| file | what |
+|---|---|
+| `arena_final_{opus,sonnet,haiku}.json` | SOLO held-out eval (`--split all`), per model |
+| `arena_eval_{opus,sonnet,haiku}.json` | SOLO vs TEAM on the disjoint eval split |
+| `team_final_{opus,sonnet,haiku}.json` | train-split breaker run per model |
+| `cross_model.json` | cross-model comparison + paired tests |
+| `analyze_eval_haiku.json` | Haiku S1-vs-TF McNemar + bootstrap |
+| `fuzz_baseline.json` | the held-out fuzzer's teeth, per task |
+| `vet_all.json` | per-task validation + contamination (fix-date) check |
+| `audit.json` | adversarial per-task audit record |
+| `hero.svg`, `overfit.svg` | figures (dependency-free, inline on GitHub) |
+
+Methodology, the audit's findings, and their remediations (including the blinding
+hardening) are in [`AUDIT.md`](AUDIT.md).

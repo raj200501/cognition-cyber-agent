@@ -154,8 +154,8 @@ def main() -> int:
 
     # ---- honest footnote / method chips ----
     fy = ry + 14
-    note = ("The one overfit the method caught: a blinded small-model patch blocked the PoC but a held-out fuzzer found "
-            f"bypasses it missed; the automated breaker\u2192revise team arm closed it \u2014 {team_tot}/{patches} after one round.") \
+    note = (f"The one held-out overfit the method caught was closed by the automated breaker\u2192revise team arm "
+            f"\u2014 {team_tot}/{patches} after one round.") \
         if team_tot > gen_tot else \
         ("Across every model, blinded agents matched the human maintainer fix against a held-out attacker, with zero "
          "regressions on the hidden benign corpus.")

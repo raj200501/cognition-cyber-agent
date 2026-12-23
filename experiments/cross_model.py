@@ -25,9 +25,9 @@ about this benchmark and attacker.
 
 Usage:
     python3 -m experiments.cross_model \
-        --arena opus=experiments/results/arena_opus.json \
-        --arena sonnet=experiments/results/arena_sonnet.json \
-        --arena haiku=experiments/results/arena_haiku.json \
+        --arena opus=experiments/results/arena_final_opus.json \
+        --arena sonnet=experiments/results/arena_final_sonnet.json \
+        --arena haiku=experiments/results/arena_final_haiku.json \
         [--arm S1] [--out experiments/results/cross_model.json]
 """
 from __future__ import annotations
