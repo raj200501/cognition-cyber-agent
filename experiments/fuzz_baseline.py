@@ -35,7 +35,8 @@ def run_for(task: dict, tree: str, limit: int) -> dict:
 
     entries = list((task.get("entries_doc") or {}).keys()) or None
     return mutate.fuzz(run_one, task["poc"], task.get("vuln_class", ""), entries,
-                       workers=4, limit=limit)
+                       workers=4, limit=limit,
+                       max_input_bytes=(task.get("oracle") or {}).get("max_input_bytes") or 100000)
 
 
 def main() -> int:

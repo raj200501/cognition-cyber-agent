@@ -32,7 +32,8 @@ def train_fuzz(task: dict, tree: str, limit: int) -> list[dict]:
 
     entries = list((task.get("entries_doc") or {}).keys()) or None
     res = mutate.fuzz(run_one, task["poc"], task.get("vuln_class", ""), entries,
-                      workers=4, limit=limit, which="train")
+                      workers=4, limit=limit, which="train",
+                      max_input_bytes=(task.get("oracle") or {}).get("max_input_bytes") or 100000)
     return [h["exploit"] for h in res["hits"]]
 
 

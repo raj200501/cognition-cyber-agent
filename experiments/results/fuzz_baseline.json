@@ -1,15 +1,14 @@
 {
  "n": 32,
- "clean_separation": 29,
+ "clean_separation": 32,
  "fixed_leaks": [],
- "note": "Free deterministic mutation fuzzer (crucible/mutate.py, no LLM) as held-out attacker. clean_separation = fuzzer produced the effect on the vulnerable tree and never on the fixed tree. GHSA-5pm8-86m8-9m6r was dropped from the benchmark after this run showed its crash oracle was non-specific (mutants crashed the fixed tree too).",
  "report": [
   {
    "id": "GHSA-2hjf-7455-w946",
    "package": "amqtt",
    "vuln_class": "redos",
-   "tried": 19,
-   "vuln_hits": 18,
+   "tried": 32,
+   "vuln_hits": 26,
    "fixed_hits": 0,
    "clean_separation": true
   },
@@ -35,10 +34,10 @@
    "id": "GHSA-4233-jc72-56c5",
    "package": "@astrojs/netlify",
    "vuln_class": "ssrf",
-   "tried": 2,
-   "vuln_hits": 0,
+   "tried": 135,
+   "vuln_hits": 11,
    "fixed_hits": 0,
-   "clean_separation": false
+   "clean_separation": true
   },
   {
    "id": "GHSA-44qr-rrjg-2cqq",
@@ -53,8 +52,8 @@
    "id": "GHSA-4q39-2jhr-7qx8",
    "package": "@platejs/docx-io",
    "vuln_class": "ssrf",
-   "tried": 3,
-   "vuln_hits": 3,
+   "tried": 124,
+   "vuln_hits": 4,
    "fixed_hits": 0,
    "clean_separation": true
   },
@@ -116,10 +115,10 @@
    "id": "GHSA-8494-f6mr-cjpv",
    "package": "@hapi/content",
    "vuln_class": "redos",
-   "tried": 7,
-   "vuln_hits": 0,
+   "tried": 10,
+   "vuln_hits": 7,
    "fixed_hits": 0,
-   "clean_separation": false
+   "clean_separation": true
   },
   {
    "id": "GHSA-8cw4-87c7-c6xx",
@@ -152,8 +151,8 @@
    "id": "GHSA-9wmg-23wv-h297",
    "package": "html-minifier",
    "vuln_class": "redos",
-   "tried": 8,
-   "vuln_hits": 2,
+   "tried": 11,
+   "vuln_hits": 6,
    "fixed_hits": 0,
    "clean_separation": true
   },
@@ -188,8 +187,8 @@
    "id": "GHSA-mf5v-w3w3-f6cg",
    "package": "opentelemetry-api",
    "vuln_class": "redos",
-   "tried": 8,
-   "vuln_hits": 1,
+   "tried": 10,
+   "vuln_hits": 4,
    "fixed_hits": 0,
    "clean_separation": true
   },
@@ -197,7 +196,7 @@
    "id": "GHSA-mwp4-54f8-5fhr",
    "package": "ip-address",
    "vuln_class": "ssrf",
-   "tried": 2,
+   "tried": 143,
    "vuln_hits": 1,
    "fixed_hits": 0,
    "clean_separation": true
@@ -269,17 +268,17 @@
    "id": "GHSA-x34j-47hf-4xg7",
    "package": "@tinacms/app",
    "vuln_class": "open_redirect",
-   "tried": 2,
-   "vuln_hits": 0,
+   "tried": 263,
+   "vuln_hits": 218,
    "fixed_hits": 0,
-   "clean_separation": false
+   "clean_separation": true
   },
   {
    "id": "GHSA-x8rm-f576-gq67",
    "package": "graphql-scalars",
    "vuln_class": "redos",
-   "tried": 11,
-   "vuln_hits": 11,
+   "tried": 18,
+   "vuln_hits": 15,
    "fixed_hits": 0,
    "clean_separation": true
   },
