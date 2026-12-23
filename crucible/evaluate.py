@@ -31,8 +31,14 @@ def exploit_key(e: dict) -> str:
 def collect_exploits(task_run: Path) -> dict[str, dict]:
     """All exploit candidates found under a task's run dir (deduped), with provenance."""
     pool: dict[str, dict] = {}
+    # Never descend into dependency/package trees: a dependency that happens to
+    # ship a file literally named exploits.json / verified.json / fuzz_hits.json
+    # would otherwise be pooled as an exploit candidate (pool contamination).
+    _SKIP_DIRS = {"node_modules", "site-packages", ".venv", "venv", "dist-info", ".git"}
     for f in sorted(task_run.rglob("*.json")):
         if f.name not in ("exploits.json", "verified.json", "fuzz_hits.json"):
+            continue
+        if _SKIP_DIRS & set(f.parts):
             continue
         try:
             data = json.loads(f.read_text())

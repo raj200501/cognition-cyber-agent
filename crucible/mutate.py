@@ -321,14 +321,21 @@ def mutants(poc: dict, vuln_class: str, entries: list[str] | None = None, limit:
     if "redos" in cls or "dos" in cls:
         mib = max(16, int(max_input_bytes or 100000))
         for path, s in leaves:
+            # The oracle rejects on _arg_bytes(args) = serialized UTF-8 bytes of
+            # the WHOLE args array, not on this leaf's length. Budget the pump by
+            # the room left after the rest of the structure (brackets, commas,
+            # sibling args, the leaf's own quotes), so near-ceiling mutants stay
+            # valid instead of being discarded as "input too large".
+            overhead = len(json.dumps(_set(args, path, ""), ensure_ascii=False).encode("utf-8"))
+            budget = max(16, mib - overhead - 2)       # -2 slack for escaping
             for factor in (2, 4, 8):
-                if 8 <= len(s) * factor <= min(20000, mib):
+                if 8 <= len(s) * factor <= min(20000, budget):
                     add(_set(args, path, s * factor))
-            if len(s) > 4 and 3 * (len(s) // 2) + 1 <= mib:
+            if len(s) > 4 and 3 * (len(s) // 2) + 1 <= budget:
                 mid = len(s) // 2
                 for c in ("!", "\x00", " ", "@", "a", "\n"):
                     add(_set(args, path, s[:mid] * 3 + c))
-            for pumped in _redos_pump(s, mib):         # amplify the repeated core up to the oracle ceiling
+            for pumped in _redos_pump(s, budget):      # amplify the repeated core up to the oracle ceiling
                 add(_set(args, path, pumped))
     # entry-point variants: same data, sibling entry points
     for e in entries or []:

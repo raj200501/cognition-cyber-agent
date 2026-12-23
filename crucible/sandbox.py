@@ -88,7 +88,18 @@ def run(cmd: list[str], cwd: Path, timeout_s: float, *, cpu_s: int | None = None
             os.killpg(p.pid, signal.SIGKILL)
         except ProcessLookupError:
             pass
-        out, err = p.communicate()
+        # A grandchild that escaped the process group (its own setsid) can hold
+        # the stdout/stderr pipe open after the group SIGKILL; a bare
+        # communicate() would then block the harness forever. Bound the drain and
+        # abandon the pipes if it does not finish promptly.
+        try:
+            out, err = p.communicate(timeout=10)
+        except subprocess.TimeoutExpired:
+            try:
+                os.killpg(p.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            out, err = b"", b"(sandbox: output abandoned after wall-clock kill)"
     wall = (time.perf_counter() - t0) * 1000
     return RunResult(p.returncode, out.decode("utf-8", "replace")[:max_out],
                      err.decode("utf-8", "replace")[:max_out], wall, timed_out, sandboxed)
