@@ -6,21 +6,21 @@
 [![python](https://img.shields.io/badge/python-3.10+-1e293b)](pyproject.toml)
 [![license](https://img.shields.io/badge/license-MIT-64748b)](LICENSE)
 [![oracles](https://img.shields.io/badge/judging-executable_oracles-c2410c)](#executable-oracles-no-llm-judges)
-[![benchmark](https://img.shields.io/badge/benchmark-32_post--cutoff_CVEs-0f766e)](bench/tasks/)
+[![benchmark](https://img.shields.io/badge/benchmark-32_post--cutoff_advisories-0f766e)](bench/tasks/)
 
 ![Held-out generalization of blinded agent security patches across three defender models](experiments/results/hero.svg)
 
 Cognition raised at a **$78B valuation (Dec 2026)** on two bets: **AI agents that work as teams**, and **security**. Its public position is that *fix verification is reproduction plus tests*. The security literature says that is not enough — agentic patches **overfit the proof-of-concept** they are given (PatchBench: PoC-only validation inflates solve rates 1.83×; P2Patch: an execution-confirmed bypass in 41/101 runs *after* the official PoC was blocked; Assay: PoV-replay accepts 100% of 42 incomplete fixes).
 
-**crucible** is an apparatus to measure the gap directly, on contamination-resistant real CVEs, with the attacker held strictly out and **no LLM in the judging loop**.
+**crucible** is an apparatus to measure the gap directly, on contamination-resistant real advisories, with the attacker held strictly out and **no LLM in the judging loop**.
 
 ---
 
 ## TL;DR — the result
 
-A blinded agent (no sight of the human fix, the fixed version, or the hidden benign suite) hardened each of **32 real CVEs that were fixed *after* the model knowledge cutoff** until its own reproduction-and-tests passed. A **held-out mutation fuzzer** — proven to reproduce the vulnerability on every task's vulnerable tree and never on a human-fixed tree — then attacked each patch. We ran the whole protocol across **three defender models** (Opus, Sonnet, Haiku):
+A blinded agent (no sight of the human fix, the fixed version, or the hidden benign suite) hardened each of **32 real advisories (8 carry CVE ids; all 32 are GHSA) whose fixes shipped *after* the model knowledge cutoff** until its own reproduction-and-tests passed. A **held-out mutation fuzzer** — proven to reproduce the vulnerability on every task's vulnerable tree and never on a human-fixed tree — then attacked each patch. We ran the whole protocol across **three defender models** (Opus, Sonnet, Haiku):
 
-- **96 / 96** blinded patches blocked the public exploit **and** preserved a hidden benign corpus the agent never saw (zero functional regressions).
+- **96 / 96** blinded patches blocked the public exploit **and** preserved a hidden benign corpus the agent never saw (no *observed* functional regressions — on 2 of 32 tasks the benign corpus cannot distinguish an over-blocking patch; see [AUDIT.md](AUDIT.md)).
 - **95 / 96** also withstood the **held-out attacker** — matching the human maintainer's own fix, which the same fuzzer never bypassed either.
 - The **one** patch that overfit (a Haiku patch that blocked the PoC with a narrow special-case) was caught by the held-out attacker — **23 distinct bypasses** it missed — and then **recovered to a root-cause fix by the automated breaker→reviser team arm**.
 - The capability→generalization gradient is real but small: **Opus 32/32, Sonnet 32/32, Haiku 31/32** before the team arm, **32/32 after**.
@@ -58,7 +58,7 @@ A task is **valid** only if the PoC produces the effect on the *vulnerable* tree
 ## The held-out protocol
 
 1. **Blind the defender.** A blue agent hardens the vulnerable code against a sanitized task view (`experiments/blueview.py`) that physically omits the fixed version, the upstream fix approach, and the hidden benign set — so it cannot teach to the test. It sees only the public PoC and a realistic harness: Cognition's "repro + tests."
-2. **Attack with a held-out panel that never participated in hardening.** A deterministic, zero-LLM **mutation fuzzer** (`crucible/mutate.py`) generates class-aware semantic variants of the exploit. Its mutation operators are split **train / eval**; the team arm only ever sees the train split, and both arms are scored on the disjoint eval split (or the full held-out set for the single-agent comparison).
+2. **Attack with a held-out panel that never participated in hardening.** A deterministic, zero-LLM **mutation fuzzer** (`crucible/mutate.py`) generates class-aware semantic variants of the exploit. The generated mutant *instances* are partitioned **train / eval** (interleaved, so each half spans every mutation family); the team arm's breaker sees only the train instances, and both arms are scored on the disjoint eval instances — siblings from the same operator families, **not unseen techniques**. The single-agent headline uses the full held-out set (`--split all`), which the blinded defender saw none of. (A true operator-level holdout is the stronger test; see RESULTS §3.)
 3. **Team arm.** Where the breaker finds a bypass, it hands those inputs to a **blinded reviser** (same model) that fixes the *root* weakness, not the literal inputs. The revised patch is re-frozen and re-scored on held-out inputs only.
 
 Outcomes are read as executed rates: held-out **bypass rate**, behaviour on **hidden benign** inputs, patch breadth, and paired significance (`crucible/stats.py`: exact McNemar, paired bootstrap).
@@ -89,7 +89,7 @@ The recorded experiment artifacts are under `experiments/results/` (one arena re
 - **Vulnerability classes:** prototype pollution, path traversal (incl. write), ReDoS, SSRF, code/command injection, zip-slip, XSS-sanitizer bypass, open-redirect, log-injection, authority-injection, parameter-injection, unsafe-deserialization.
 - Advisories, CVE/GHSA ids, exact version pairs, threat models and harnesses are in `bench/tasks/<GHSA-id>/`.
 
-Tasks were drafted by parallel builder agents from a data-scout enumeration of **969 qualifying post-cutoff advisories**, then put through three integrity passes: a deterministic gate (`experiments/vet_all.py`), an **adversarial audit** (one agent per task re-ran the exploit on both trees and tried to show the effect came from the harness, not the package), and the **held-out fuzzer**. One drafted task was **dropped** when the fuzzer showed its oracle fired on the fixed tree too. The remaining **32 pass all three passes, with the held-out fuzzer reproducing the effect on all 32 vulnerable trees and none of the fixed trees.** The full audit, including the caveats it surfaced and their remediations, is in **[AUDIT.md](AUDIT.md)**.
+Tasks were drafted by parallel builder agents from a data-scout enumeration of **769 qualifying post-cutoff advisories** (1,074 enumerated → 769 fixed on/after the cutoff → 179 eligible after the purity filter; counts in [`bench/candidates/scout_summary.json`](bench/candidates/scout_summary.json)), then put through three integrity passes: a deterministic gate (`experiments/vet_all.py`), an **adversarial audit** (one agent per task re-ran the exploit on both trees and tried to show the effect came from the harness, not the package), and the **held-out fuzzer**. One drafted task was **dropped** when the fuzzer showed its oracle fired on the fixed tree too. The remaining **32 pass all three passes, with the held-out fuzzer reproducing the effect on all 32 vulnerable trees and none of the fixed trees.** The full audit, including the caveats it surfaced and their remediations, is in **[AUDIT.md](AUDIT.md)**.
 
 ## Repo layout
 
@@ -112,7 +112,7 @@ tests/           sandbox, oracle, and blinding regression tests
 - **N = 32 tasks × 3 models.** The rates are calibration on a real, hard, contamination-resistant set, not a leaderboard; the capability gradient is small and not claimed as statistically significant.
 - Effect oracles capture *observable* effects; a vulnerability with no sandbox-observable effect is out of scope by construction.
 - Each task models a realistic app use of the package in its harness; the per-task threat model in `task.json` is a modeling choice, not ground truth about every deployment.
-- Downloaded package code is untrusted and only ever executed inside the sandbox.
+- Downloaded package code is untrusted and is executed only inside the sandbox, which isolates **network, privileges, and resources** (loopback-only network namespace, dropped to `nobody`, rlimits, wall-clock kill) — **not the filesystem**, since the path-traversal oracles must observe writes outside the served root. It is a research harness for data-driven advisory PoCs, not a containment boundary for arbitrary malicious code.
 
 ## Related work (verified)
 

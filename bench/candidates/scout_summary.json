@@ -1,0 +1,16 @@
+{
+  "note": "Provenance of the 32-task benchmark. Counts are reproducible from the data-scout enumeration (OSV/GHSA npm+PyPI advisories) by experiments/select_candidates.py:eligible(). The raw scout JSON is a large scratch enumeration and is summarized here rather than shipped whole.",
+  "enumerated_advisories": 1074,
+  "post_cutoff_fixed_2026_07_01_or_later": 769,
+  "eligible_after_filter": 179,
+  "eligible_by_ecosystem": {
+    "npm": 134,
+    "PyPI": 45
+  },
+  "drafted_tasks": 33,
+  "shipped_tasks": 32,
+  "dropped_in_integrity_passes": {
+    "GHSA-5pm8-86m8-9m6r": "fuzzer showed the oracle fired on the fixed tree too"
+  },
+  "cutoff": "2026-07-01 (fix release date; model knowledge cutoff January 2026)"
+}

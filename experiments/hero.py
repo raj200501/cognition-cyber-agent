@@ -2,7 +2,7 @@
 """Render the README hero scoreboard as a dependency-free SVG (inline on GitHub).
 
 Leads with the wins, honestly: across every blinded defender model, what share
-of real post-cutoff CVEs does an agent (a) self-fix (block the PoC AND preserve a
+of real post-cutoff advisories does an agent (a) self-fix (block the PoC AND preserve a
 hidden benign corpus) and (b) *generalize* on — i.e. withstand a held-out
 mutational attacker it never saw. The single overfit the method catches, and the
 team-arm recovery, are shown as the honest footnote rather than hidden.
@@ -110,13 +110,13 @@ def main() -> int:
     # ---- header ----
     s.append(f'<text x="40" y="52" font-size="27" font-weight="800" fill="{INK}">Blocked is not fixed —</text>')
     s.append(f'<text x="40" y="84" font-size="27" font-weight="800" fill="{GOOD}">so we measured whether agent patches actually generalize.</text>')
-    s.append(f'<text x="40" y="114" font-size="13.5" fill="{MUTED}">'
-             f'{N} real CVEs fixed <tspan font-style="italic">after</tspan> the model knowledge cutoff '
+    s.append(f'<text x="40" y="114" font-size="13" fill="{MUTED}">'
+             f'{N} real advisories fixed <tspan font-style="italic">after</tspan> the model knowledge cutoff '
              f'&#183; defender blinded to the fix &amp; hidden tests &#183; executable effect oracles \u2014 no LLM judge</text>')
 
     # ---- stat tiles ----
     tiles = [
-        (f"{N}", "post-cutoff CVEs", "contamination-resistant: npm + PyPI"),
+        (f"{N}", "post-cutoff advisories", "contamination-resistant: npm + PyPI"),
         (f"{patches}", "blinded patches", f"{nmodels} models \u00d7 {N} tasks"),
         (f"{sf_tot}/{patches}", "self-fixed", "PoC blocked + hidden benign intact"),
         (f"{gen_tot}/{patches}", "generalize held-out", "withstand an unseen mutational attacker"),

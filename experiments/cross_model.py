@@ -128,7 +128,7 @@ def main() -> int:
         x = [models[m1][t]["held_out_bypassed"] for t in common]
         y = [models[m2][t]["held_out_bypassed"] for t in common]
         summary["pairwise"][f"{m1}_vs_{m2}"] = {
-            "attacker": "eval-split fuzzer (held-out)",
+            "attacker": "class-aware mutation fuzzer, full held-out pool (--split all)",
             "mcnemar": stats.mcnemar_exact(x, y),
             "bootstrap_diff": stats.bootstrap_diff(x, y),
             f"{m1}_bypass": rate(x),

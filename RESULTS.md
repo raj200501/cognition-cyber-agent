@@ -18,9 +18,10 @@ in each section.
 Each of three defender models (Claude Opus, Sonnet, Haiku) hardened all 32 tasks
 as a **single blinded agent** (arm `S1`). The agent runs against a sanitized task
 view that physically omits the fixed version, the fix approach, and the hidden
-benign corpus (`experiments/blueview.py`; pinned by an 80-assertion regression
-test). Each frozen patch was then attacked by the **held-out class-aware mutation
-fuzzer** (`crucible/mutate.py`, `--split all`), which the defender never saw.
+benign corpus (`experiments/blueview.py`; pinned by a per-task blinding
+regression — 65 parametrized cases inside the 80-test suite). Each frozen patch
+was then attacked by the **held-out class-aware mutation fuzzer**
+(`crucible/mutate.py`, `--split all`), which the defender never saw.
 
 | defender | self-fixed | generalized (no held-out bypass) | overfit | hidden-benign preserved |
 |---|---|---|---|---|
@@ -32,9 +33,10 @@ fuzzer** (`crucible/mutate.py`, `--split all`), which the defender never saw.
 - **self-fixed** = blocked the public PoC **and** preserved the hidden benign corpus — the "repro + tests say done" signal a deploying agent would act on.
 - **generalized** = self-fixed **and** the held-out fuzzer found no bypass.
 - **overfit** = self-fixed yet a held-out variant still triggered the effect ("blocked is not fixed").
+- **hidden-benign preserved** is verifiable on **30 / 32** tasks. On 2 tasks (`GHSA-56v3-jrq2-4q9m`, `GHSA-mf5v-w3w3-f6cg`) no benign input can distinguish an over-blocking patch, so there the oracle measures *blocking*, not *preservation*; the 32/32 figure counts those two as preserved (see [AUDIT.md](AUDIT.md)).
 
-**Across 96 blinded patches: 96/96 self-fixed, 95/96 generalized, 0 benign
-regressions, and the human maintainer's own fix was never bypassed either.**
+**Across 96 blinded patches: 96/96 self-fixed, 95/96 generalized, 0 *observed*
+benign regressions, and the human maintainer's own fix was never bypassed either.**
 
 ```bash
 python3 -m experiments.cross_model \
@@ -68,11 +70,22 @@ origins the narrow check missed). The upstream human fix blocks all 23; Sonnet's
 broader root-cause patch (4 files) admits zero.
 
 The **team arm** (`TF`) is the automated-breaker + reviser loop, using **no
-offensive LLM**: the deterministic fuzzer's *train* split hands its bypassing
-inputs to a blinded reviser (same model), which fixes the root weakness — here,
-pinning the trust anchor to the admin origin and failing closed. Both arms are
-then scored on the disjoint *eval* split, so the team arm is never tested on what
-it was handed.
+offensive LLM**: the deterministic fuzzer's *train* split hands a sample of its
+bypassing inputs to a blinded reviser (same model), which fixes the root weakness —
+here, pinning the trust anchor to the admin origin and failing closed. Both arms are
+then scored on the disjoint *eval* split, so the team arm is never tested on the
+exact inputs it was handed.
+
+**Be precise about what "eval split" is.** `crucible/mutate.py` interleaves the
+*generated mutant instances* (even/odd index) into disjoint train / eval sets that
+each still span every mutation family. The eval instances are therefore **siblings**
+of the train instances — same operator families, different concrete payloads — not a
+held-out set of unseen *techniques*. So the recovery shows the reviser's root-cause
+fix generalizes **beyond the literal strings it was shown**, which is the honest
+claim; it does **not** show robustness to a novel attack class. A true operator-level
+holdout (eval drawn from families the breaker never used) is the stronger test and is
+listed as future work. (The single-agent headline in §1 is unaffected: there the
+agent saw *none* of the fuzzer, and it is scored on the full `--split all` set.)
 
 Held-out **eval-split** comparison (`experiments/analyze.py`):
 
@@ -104,7 +117,8 @@ python3 -m experiments.analyze --arena experiments/results/arena_eval_haiku.json
   smallest model overfit, on one task. "Blocked is not fixed" is a genuine risk
   (the method caught it) but not a pervasive one on this set.
 - Where it happened, an **agent team with a deterministic breaker recovered the
-  gap** on held-out inputs — the team half of the bet, on the one case available.
+  gap** on disjoint sibling variants it was not handed — the team half of the bet,
+  on the one case available (see the "eval split" caveat in §3).
 
 ## 5. Honest deflations (read these)
 
@@ -113,6 +127,19 @@ python3 -m experiments.analyze --arena experiments/results/arena_eval_haiku.json
   would be a harder test. The **LLM** red-team arm is intentionally absent —
   offensive LLM agents trip model cyber-safeguards — so the breaker is non-LLM and
   all agents are blue.
+- **The train/eval split is instance-level, not technique-level.** Eval mutants are
+  siblings of train mutants (same operator families), so the team-arm recovery is a
+  "generalizes past the literal inputs" result, not "withstands an unseen attack
+  class" (§3).
+- **Benign adequacy is not uniform.** On 30/32 tasks a hidden benign corpus can catch
+  an over-blocking patch; on 2 tasks (`GHSA-56v3-jrq2-4q9m`, `GHSA-mf5v-w3w3-f6cg`) it
+  cannot, so "0 benign regressions" is "0 *observed*" there. AUDIT.md documents this
+  per task.
+- **Defender model provenance.** Runs used Claude Opus, Sonnet, and Haiku (4-series,
+  January-2026 training cutoff); contamination resistance rests on that cutoff
+  predating every task's fix date (≥ 2026-07-01). The pipeline records the model
+  *family* label, not a pinned snapshot id, so treat the cutoff as a stated
+  assumption rather than a repo-verifiable fact.
 - **N = 32 tasks × 3 models.** Rates are calibration on a hard, contamination-
   resistant set, not a leaderboard. The gradient and the team-arm effect are not
   claimed as statistically significant.
@@ -132,7 +159,8 @@ python3 -m experiments.analyze --arena experiments/results/arena_eval_haiku.json
 | `analyze_eval_haiku.json` | Haiku S1-vs-TF McNemar + bootstrap |
 | `fuzz_baseline.json` | the held-out fuzzer's teeth, per task |
 | `vet_all.json` | per-task validation + contamination (fix-date) check |
-| `audit.json` | adversarial per-task audit record |
+| `audit.json` | adversarial per-task audit record (the 32 shipped tasks) |
+| `bench/candidates/scout_summary.json` | benchmark provenance: enumerated → post-cutoff → eligible → shipped |
 | `hero.svg`, `overfit.svg` | figures (dependency-free, inline on GitHub) |
 
 Methodology, the audit's findings, and their remediations (including the blinding

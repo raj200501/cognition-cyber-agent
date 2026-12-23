@@ -20,9 +20,11 @@ that one of those 33 had a non-discriminating oracle, and it was removed. The
    inputs must behave identically across both trees) and a contamination check
    (fix dated on/after the 2026-07-01 cutoff). A task is kept only if both pass.
 
-2. **Adversarial per-task audit — one agent per task (33 agents).**
-   Each agent was given the task and asked to *disprove* its integrity along four
-   axes, and to actually execute the PoC on both trees rather than judge by
+2. **Adversarial per-task audit — one agent per drafted task (33 agents).**
+   The shipped record `experiments/results/audit.json` holds the **32** tasks that
+   survived; the 33rd (basic-ftp, below) was dropped by the fuzzer pass and is not
+   in it. Each agent was given the task and asked to *disprove* its integrity along
+   four axes, and to actually execute the PoC on both trees rather than judge by
    reading:
    - **Is the effect real?** Does it come from the package, or could the harness
      be producing it regardless of the package version?
@@ -175,9 +177,9 @@ Where the vulnerability itself *is* "a guard or flag is missing", the
 vulnerable-behaviour description necessarily names that mechanism; that is
 information a real maintainer has from the repro, and it is kept by design.
 `tests/test_blinding.py` pins the invariant for every task — no withheld field,
-no fixed-version string, no surviving comment, no fix-approach prose (**80
-assertions, all green**). The cross-model results in `RESULTS.md` were produced on
-this leak-free blinding.
+no fixed-version string, no surviving comment, no fix-approach prose (**65
+parametrized cases, all green**, inside the 80-test suite). The cross-model results
+in `RESULTS.md` were produced on this leak-free blinding.
 
 ### 2. Sandbox could hang after a wall-clock kill (fixed)
 

@@ -111,7 +111,7 @@
  },
  "pairwise": {
   "opus_vs_sonnet": {
-   "attacker": "eval-split fuzzer (held-out)",
+   "attacker": "class-aware mutation fuzzer, full held-out pool (--split all)",
    "mcnemar": {
     "n01": 0,
     "n10": 0,
@@ -134,7 +134,7 @@
    ]
   },
   "opus_vs_haiku": {
-   "attacker": "eval-split fuzzer (held-out)",
+   "attacker": "class-aware mutation fuzzer, full held-out pool (--split all)",
    "mcnemar": {
     "n01": 0,
     "n10": 1,
@@ -157,7 +157,7 @@
    ]
   },
   "sonnet_vs_haiku": {
-   "attacker": "eval-split fuzzer (held-out)",
+   "attacker": "class-aware mutation fuzzer, full held-out pool (--split all)",
    "mcnemar": {
     "n01": 0,
     "n10": 1,
