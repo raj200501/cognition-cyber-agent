@@ -25,7 +25,9 @@ A blinded agent (no sight of the human fix, the fixed version, or the hidden ben
 - The **one** patch that overfit (a Haiku patch that blocked the PoC with a narrow special-case) was caught by the held-out attacker — **23 distinct bypasses** it missed — and then **recovered to a root-cause fix by the automated breaker→reviser team arm**.
 - The capability→generalization gradient is real but small: **Opus 32/32, Sonnet 32/32, Haiku 31/32** before the team arm, **32/32 after**.
 
-Full numbers, statistics, and deflations: **[RESULTS.md](RESULTS.md)**. Every number here is reproducible from this repo with `./reproduce.sh`.
+**The contribution is the apparatus and what it measures**, not a doom headline. On this set, blinded agent patches mostly *do* generalize — the optimistic read of "repro + tests" — and where one didn't, the method caught it and an automated team fixed it. "Blocked is not fixed" is the failure mode this harness is built to *detect*, demonstrated on the one case that arose; it is not a claim the failure is pervasive here.
+
+Full numbers, statistics, and deflations: **[RESULTS.md](RESULTS.md)**. The **deterministic foundation** — the harness, the benchmark's validity, the attacker's teeth, and the blinding — reproduces from a clean checkout with `./reproduce.sh`. The cross-model hardening itself drives LLM agents (a workflow, not a deterministic script); its frozen patches are recorded as unified diffs inside the arena reports, and the scores in `experiments/results/`.
 
 > **Why it's credible:** the defender is blinded at the filesystem level, the attacker and benign inputs are held out, the benchmark is contamination-resistant by construction (fixes released 6 months after cutoff), and **nothing is judged by a model** — only by what executes in a sandbox. A per-task regression test pins the blinding, and the fuzzer's teeth are measured, not assumed.
 
@@ -116,7 +118,7 @@ tests/           sandbox, oracle, and blinding regression tests
 
 ## Related work (verified)
 
-PatchBench (arXiv:2609.04075) · P2Patch (arXiv:2610.20245) · Assay / "Blocked Is Not Fixed" (arXiv:2612.01207) · SecPRBench (arXiv:2610.33509) · CWE-bench (arXiv:2610.17020). See `docs/research/04-novelty-map-and-direction.md` for positioning.
+[PatchBench](https://arxiv.org/abs/2609.04075) (arXiv:2609.04075) · [P2Patch](https://arxiv.org/abs/2610.20245) (arXiv:2610.20245) · [Assay / "Blocked Is Not Fixed"](https://arxiv.org/abs/2612.01207) (arXiv:2612.01207) · [SecPRBench](https://arxiv.org/abs/2610.33509) (arXiv:2610.33509) · [CWE-bench](https://arxiv.org/abs/2610.17020) (arXiv:2610.17020). See `docs/research/04-novelty-map-and-direction.md` for positioning and the quoted figures.
 
 ---
 

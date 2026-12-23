@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="940" height="620" viewBox="0 0 940 620" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="620" viewBox="0 0 940 620" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+<title id="t">Held-out generalization of blinded agent security patches, by defender model</title>
+<desc id="d">Across 96 blinded patches (3 models × 32 post-cutoff advisories): 96/96 self-fixed, 95/96 generalized to a held-out attacker, 0 benign regressions; the one overfit was recovered by the automated team arm.</desc>
 <rect width="940" height="620" fill="#ffffff"/>
 <text x="40" y="52" font-size="27" font-weight="800" fill="#0f172a">Blocked is not fixed —</text>
 <text x="40" y="84" font-size="27" font-weight="800" fill="#0f766e">so we measured whether agent patches actually generalize.</text>

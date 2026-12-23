@@ -61,6 +61,15 @@ upstream fix blocks; `pool_size = 0` against a patch therefore means the patch
 blocks that same variant set — it generalizes, it is not merely untested.
 (`experiments/results/fuzz_baseline.json`.)
 
+**But the pool depth is uneven, and the headline weights all 32 tasks equally.**
+The per-task vulnerable-mutant count ranges from 1 to 157 (median 7, mean ~20). On
+**4 / 32** tasks the fuzzer finds only a *single* triggering variant, and on **6 / 32**
+it finds ≤ 2 — there "generalized / withstood an unseen attacker" means "blocked ~1
+variant close to the PoC," which is weak generalization evidence. Clean separation
+says the attacker can *bite*; it does not say it bites *hard* on every task. Read
+"95 / 96 generalized" with that in mind, and treat the thin-pool tasks as the place a
+stronger attacker (operator-level holdout or a human/LLM red team) would add the most.
+
 ## 3. The one overfit, and the team arm that recovered it
 
 The single overfit is **Haiku on `GHSA-x34j-47hf-4xg7`** (an open-redirect via a

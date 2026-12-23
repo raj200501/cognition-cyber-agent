@@ -104,7 +104,12 @@ def main() -> int:
     W, H = 940, 620
     s = []
     s.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+             f'role="img" aria-labelledby="t d" '
              f'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif">')
+    s.append('<title id="t">Held-out generalization of blinded agent security patches, by defender model</title>')
+    s.append(f'<desc id="d">Across {patches} blinded patches ({nmodels} models \u00d7 {N} post-cutoff advisories): '
+             f'{sf_tot}/{patches} self-fixed, {gen_tot}/{patches} generalized to a held-out attacker, '
+             f'0 benign regressions; the one overfit was recovered by the automated team arm.</desc>')
     s.append(f'<rect width="{W}" height="{H}" fill="#ffffff"/>')
 
     # ---- header ----

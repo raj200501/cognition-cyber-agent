@@ -90,7 +90,11 @@ def main() -> int:
 
     gw = pw / len(groups)
     svg = []
-    svg.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">')
+    svg.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+               f'role="img" aria-labelledby="ft fd" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">')
+    svg.append(f'<title id="ft">{esc(a.title)}</title>')
+    svg.append('<desc id="fd">Per-model share of tasks where a self-"fixed" patch was still bypassed by a held-out '
+               'attacker (lower is better); solo agent vs team arm vs the human maintainer fix.</desc>')
     svg.append(f'<rect width="{W}" height="{H}" fill="#ffffff"/>')
     svg.append(f'<text x="{L}" y="34" font-size="19" font-weight="700" fill="{INK}">{esc(a.title)}</text>')
     svg.append(f'<text x="{L}" y="55" font-size="13" fill="{MUTED}">share of {N} post-cutoff CVE tasks where a patch passed its own repro+tests yet a held-out attacker still triggered the effect</text>')
