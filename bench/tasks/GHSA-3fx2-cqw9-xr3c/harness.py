@@ -51,9 +51,9 @@ def _transport(secret: str) -> httpx.MockTransport:
     """A fixed origin that routes on the real wire path, like an HTTP server would."""
 
     def handler(request: httpx.Request) -> httpx.Response:
-        # raw_path keeps percent-encoding intact (a real server does not treat
-        # %2F as a separator), so only a genuine client-side ``../`` collapse
-        # can make this start with /store/.
+        # Route on the final wire path httpx actually produced, exactly as a
+        # real HTTP origin would: this branch is reached only when httpx's own
+        # path normalization has collapsed the request under /store/.
         raw = request.url.raw_path.decode("ascii", "replace")
         if raw.startswith("/store/"):
             # Sensitive store item outside this API's intended surface.

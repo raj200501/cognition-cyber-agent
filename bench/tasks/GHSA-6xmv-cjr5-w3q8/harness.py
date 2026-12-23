@@ -22,8 +22,6 @@ payload must stay syntactically valid; wrapping the side-effecting call as
 black accepts. The expression is evaluated when ``main.py`` is imported -- which
 is exactly what an ASGI server (uvicorn/gunicorn) does at startup -- so merely
 generating + importing the app runs attacker code. No HTTP request is needed.
-0.8.1 escapes the status-code keys (``PythonEscapedString.single_quoted`` in
-``model_post_init``), turning the payload into an inert string literal.
 
 Realistic application modelled here
 -----------------------------------

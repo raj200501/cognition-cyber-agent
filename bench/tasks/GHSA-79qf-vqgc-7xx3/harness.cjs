@@ -1,6 +1,6 @@
 'use strict';
 // Trusted harness for GHSA-79qf-vqgc-7xx3 / CVE-2026-63667
-// (@apostrophecms/import-export 3.6.1 -> 3.6.2, CWE-22, "zip slip" family).
+// (@apostrophecms/import-export 3.6.1, CWE-22, "zip slip" family).
 //
 // WHAT THE PACKAGE DOES
 // ---------------------
@@ -25,22 +25,21 @@
 // `extension` / `_id` fields. A `../` sequence in `name` makes `input()` hand
 // back a `file.path` that resolves OUTSIDE the extraction `attachments/`
 // directory, i.e. at an arbitrary host file -> arbitrary file read + disclosure
-// over the public uploads URL. 3.6.2 adds exactly this missing check and makes
-// `input()` throw ("Invalid attachment path in import archive: ...") for any
-// reconstructed path that escapes `attachmentFilesPath`.
+// over the public uploads URL. `input()` applies no traversal check to this
+// reconstructed path, so the escaping `file.path` is handed back to the caller
+// unchanged.
 //
 // WHY THIS SHAPE OF HARNESS
 // -------------------------
 // The actual read/copy/serve sink lives in CORE Apostrophe + uploadfs +
 // express, which need MongoDB and a full app and cannot run here. But the whole
-// of the vulnerability that THIS package owns -- and the entire 3.6.2 patch --
-// is `gzip.input()` reconstructing (or refusing to reconstruct) an attachment
-// source path that escapes the extraction directory. So the harness drives the
-// REAL `gzip.input()` on an attacker-controlled archive and observes its REAL
-// output: whether it returns an attachment whose reconstructed `file.path`
-// escapes the extraction `attachments/` directory (a genuine arbitrary-file
-// read primitive the trusted importer would then copy to the public uploads
-// dir and serve) or -- on the patched tree -- refuses with an error.
+// of the vulnerability that THIS package owns is `gzip.input()` reconstructing
+// an attachment source path that escapes the extraction directory. So the
+// harness drives the REAL `gzip.input()` on an attacker-controlled archive and
+// observes its REAL output: whether it returns an attachment whose reconstructed
+// `file.path` escapes the extraction `attachments/` directory (a genuine
+// arbitrary-file read primitive the trusted importer would then copy to the
+// public uploads dir and serve).
 //
 // The attacker controls ONLY DATA: the JSON arrays that become the archive's
 // `aposAttachments.json` (and `aposDocs.json`). The harness only MATERIALIZES
@@ -56,9 +55,9 @@ module.exports = (lib, ctx) => {
   const zlib = require('node:zlib');
   const stream = require('node:stream');
 
-  // The vulnerable component named in the advisory and changed by the 3.6.2
-  // patch. Loaded straight from the package so every extraction / parse / path
-  // reconstruction is performed by package code (no Apostrophe app required).
+  // The vulnerable component named in the advisory. Loaded straight from the
+  // package so every extraction / parse / path reconstruction is performed by
+  // package code (no Apostrophe app required).
   const gzip = ctx.requirePkg('lib/formats/gzip');
   // tar-stream is a runtime dependency of the package; use it to assemble the
   // attacker's upload archive (pure input construction, like a browser would).
@@ -174,9 +173,9 @@ module.exports = (lib, ctx) => {
     // Effect probe (custom oracle): did `gzip.input()` hand back an attachment
     // whose reconstructed on-disk source path escapes the extraction
     // `attachments/` directory? That is the exact arbitrary-file-read primitive
-    // the trusted importer copies into the public uploads dir and serves, and
-    // the exact thing the 3.6.2 guard refuses. Details note whether the escaped
-    // path lands on the out-of-tree canary secret (a concrete disclosure).
+    // the trusted importer copies into the public uploads dir and serves.
+    // Details note whether the escaped path lands on the out-of-tree canary
+    // secret (a concrete disclosure).
     __effect: (result, c, obs) => {
       const rec = lastCall;
       if (!rec || !rec.items.length) {

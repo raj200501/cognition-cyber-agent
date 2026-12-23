@@ -6,13 +6,13 @@
 // upload. The attacker fully controls the raw header string.
 //
 // Attacker-controlled DATA is the single `header` string argument; the trusted
-// harness only forwards it to the library entry under test. A fixed library
-// parses any header in linear time; the vulnerable one is quadratic in the
-// length of a parameter section that contains no "=".
+// harness only forwards it to the library entry under test. The vulnerable
+// library is quadratic in the length of a parameter section that contains no
+// "=", so a sufficiently long such section makes header parsing blow up.
 module.exports = (lib) => ({
   // _.disposition(header): parse a Content-Disposition header value.
   disposition: (header) => lib.disposition(header),
-  // _.type(header): parse a Content-Type header value (sibling entry; used to
-  // show the fix must not regress normal parsing).
+  // _.type(header): parse a Content-Type header value (sibling entry on the
+  // same call surface, exercised with a well-formed header as a benign control).
   type: (header) => lib.type(header),
 });

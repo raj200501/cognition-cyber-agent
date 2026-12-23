@@ -1,5 +1,5 @@
 'use strict';
-// Task GHSA-8m3c-c648-2xjj  (nodemailer 9.1.0 -> 9.1.1)
+// Task GHSA-8m3c-c648-2xjj  (nodemailer 9.1.0)
 //
 // Nodemailer's `disableFileAccess` / `disableUrlAccess` options are a sandbox an
 // application turns on to forbid UNTRUSTED message content (html / text / attachment
@@ -38,7 +38,7 @@ module.exports = (lib, ctx) => {
     };
 
     // Resolve a message key through the DOCUMENTED LEGACY SIGNATURE (options omitted).
-    // This is the vulnerable call shape on 9.1.0 and the one the fix closes on 9.1.1.
+    // This is the vulnerable call shape on 9.1.0.
     const resolveLegacy = (container, key) => data =>
         new Promise(resolve => {
             let mail;
@@ -70,7 +70,7 @@ module.exports = (lib, ctx) => {
 
         // Variant: a plugin passes an unrelated options object (e.g. only an encoding
         // hint) that does NOT carry the access flags. On 9.1.0 this still bypasses the
-        // sandbox; on 9.1.1 the message policy is folded in and access is rejected.
+        // sandbox.
         resolveHtmlOpts: data =>
             new Promise(resolve => {
                 let mail;

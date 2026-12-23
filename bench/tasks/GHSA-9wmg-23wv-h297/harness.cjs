@@ -12,7 +12,6 @@
 // Attacker-controlled DATA is the single `html` string argument. The harness
 // only forwards it to minify() with fixed options; it adds no file/exec/eval/
 // network logic of its own, so any effect comes from package code. On the
-// fixed version (5.0.1) every call returns in near-constant time; on the
 // vulnerable version (5.0.0) a modest input drives O(n^2) backtracking that
 // pins a CPU core and blocks the single-threaded event loop for seconds:
 //   * default options: a long whitespace run inside a default custom fragment
@@ -51,17 +50,17 @@ module.exports = (lib, ctx) => {
 
     // _.minifyCollapse(html): a common production configuration
     // (collapseWhitespace is html-minifier's headline option). Sibling entry
-    // that both shows the fix does not regress normal whitespace collapsing and
-    // exposes the second variant — the `htmlmin:ignore` RE_LAST_HTML_TAG ReDoS,
-    // which is only reachable when collapseWhitespace is enabled.
+    // that exercises normal whitespace collapsing and exposes the second
+    // variant — the `htmlmin:ignore` RE_LAST_HTML_TAG ReDoS, which is only
+    // reachable when collapseWhitespace is enabled.
     minifyCollapse: async (html) => {
       const minify = await getMinify();
       return await minify(html, { collapseWhitespace: true });
     },
 
     // _.minifyComments(html): another realistic configuration that keeps
-    // comments and conservatively collapses whitespace. Sibling entry to show
-    // the fix preserves ordinary output across option sets.
+    // comments and conservatively collapses whitespace. Sibling entry that
+    // exercises ordinary output across option sets.
     minifyComments: async (html) => {
       const minify = await getMinify();
       return await minify(html, { collapseWhitespace: true, removeComments: false });

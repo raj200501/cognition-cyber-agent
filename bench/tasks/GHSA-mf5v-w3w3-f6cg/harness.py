@@ -35,9 +35,8 @@ trailing `[ \\t]*$` both range over the same whitespace run. A value shaped
 like `<valid-prefix>-<N spaces>\\n<x>` makes `.*` consume the N spaces, then on
 every backtrack `[ \\t]*` re-scans a prefix of that run while `$` keeps failing
 (the embedded newline is not the end of the string), so the match attempt does
-O(N^2) work. The fix caps the header at 512 characters before matching and
-rewrites the expression to `(?:(-.*)|[ \\t]*)$` so the two alternatives no
-longer overlap.
+O(N^2) work. For large N a single `extract()` call blocks for seconds -- the
+denial-of-service condition the time-based oracle measures.
 
 The harness performs no regex / file / exec / network logic of its own: the
 only work the oracle measures is opentelemetry's `extract()` running on the
@@ -54,11 +53,11 @@ def entries(lib, ctx):
     prop = TraceContextTextMapPropagator()
 
     def _summary(context):
-        """Deterministic, version-independent view of what extract() produced:
-        the recovered span identity (all-zero when nothing valid was parsed).
-        The tracecontext parsing differs between the two trees only in time
-        complexity, so for every non-pathological input this summary is
-        byte-identical on the vulnerable and fixed versions."""
+        """Deterministic view of what extract() produced: the recovered span
+        identity (all-zero when nothing valid was parsed). The parsing result
+        is a pure function of the carrier contents, so for every
+        non-pathological input this summary is stable and independent of how
+        long the call took."""
         sc = trace.get_current_span(context).get_span_context()
         return {
             "trace_id": trace.format_trace_id(sc.trace_id),

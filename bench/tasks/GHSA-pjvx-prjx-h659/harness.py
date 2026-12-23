@@ -28,7 +28,7 @@ Root cause (extractoutput.py:116-130, vulnerable version):
 
 `FilesWriter._write_items` then does `open(os.path.join(build_dir, filename))`,
 so a traversing or absolute `filename` escapes the designated output tree and
-writes to an arbitrary location. The fix reduces it to `os.path.basename()`.
+writes to an arbitrary location.
 
 Oracle arithmetic
 -----------------
@@ -37,10 +37,11 @@ is `"notebook_files"`, so a resources key `notebook_files/<F>` is written to
 `<wd>/out/notebook_files/<F>`. The PoC filename `../../PWNED.png` produces the
 key `notebook_files/../../PWNED.png`, which resolves to `<wd>/PWNED.png` --
 OUTSIDE every allowed write directory -> the `path_traversal_write` oracle
-fires. On the fixed version `os.path.basename("../../PWNED.png") == "PWNED.png"`
-so the file stays at `<wd>/out/notebook_files/PWNED.png` (allowed) and nothing
-escapes. Benign (basename-only) filenames produce the identical resources key
-on both versions, so their observable result matches across trees.
+fires. A `filename` carrying no path-traversal component, by contrast, resolves
+to a path inside `<wd>/out/notebook_files/` and never leaves the allowed tree,
+so the oracle does not fire. Benign (basename-only) filenames produce the
+identical resources key regardless, so their observable result matches across
+trees.
 
 The harness performs no file/exec/eval/network logic of its own: every write is
 performed by nbconvert's FilesWriter on data produced by nbconvert's own

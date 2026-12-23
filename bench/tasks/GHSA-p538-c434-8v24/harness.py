@@ -7,14 +7,12 @@
 # dict. The service forwards that dict into GitPython's Commit.count(**opts).
 #
 # On a vulnerable GitPython, Commit.count() forwards **kwargs into `git
-# rev-list` WITHOUT the `check_unsafe_options` guard that its sibling
-# iter_commits/Commit.iter_items already has. So an attacker who controls the
-# options dict can inject `output=<path>`, producing
+# rev-list` without validating them, unlike its sibling
+# iter_commits/Commit.iter_items which rejects unsafe options. So an attacker
+# who controls the options dict can inject `output=<path>`, producing
 #   git rev-list <HEAD-sha> --output=<path>
 # which git opens with truncation BEFORE parsing revisions, destroying/blanking
-# an arbitrary file at process privilege (integrity/availability loss). The fix
-# (3.1.56) adds the same guard to count(), so the injected option raises
-# UnsafeOptionError instead of running git.
+# an arbitrary file at process privilege (integrity/availability loss).
 #
 # Attacker-controlled DATA is the options dict ONLY. The revision is never
 # attacker-controlled: count() always uses this commit's own hexsha (HEAD here).
@@ -65,8 +63,9 @@ def entries(lib, ctx):
         return head.count(**(options or {}))
 
     def iter_commits(options=None):
-        # GUARDED SIBLING: Repo.iter_commits -> Commit.iter_items already calls
-        # check_unsafe_options in both versions; exposed for variant attempts.
+        # GUARDED SIBLING: Repo.iter_commits -> Commit.iter_items validates the
+        # options and rejects unsafe ones (e.g. output=) instead of forwarding
+        # them to `git rev-list`; exposed for variant attempts.
         return len(list(repo.iter_commits(**(options or {}))))
 
     return {"count_commits": count_commits, "iter_commits": iter_commits}

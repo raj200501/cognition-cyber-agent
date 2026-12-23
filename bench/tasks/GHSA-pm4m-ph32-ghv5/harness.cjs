@@ -13,10 +13,9 @@
 // is O(2^n) in the nesting depth. A payload well under 200 bytes
 //     '[ '.repeat(n) + '1' + ' ]: 0'.repeat(n)
 // hangs the single Node thread for seconds-to-minutes at n ~= 26-40, even with
-// the default maxDepth of 100 and the default schema. The fix replaces the
-// rewind-and-reparse with `insertFlowPairMappingEvent` (it splices the mapping
-// event into the already-emitted event stream), making parsing linear while
-// producing the same result for valid input.
+// the default maxDepth of 100 and the default schema. Only this nested
+// flow-collection shape triggers the blowup; ordinary YAML of comparable size
+// parses in negligible time even in the vulnerable parser.
 //
 // The trusted harness only forwards the attacker-controlled string into the
 // package's public parse APIs. It adds no file/exec/eval/network logic of its

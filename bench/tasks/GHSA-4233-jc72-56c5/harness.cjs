@@ -1,5 +1,5 @@
 'use strict';
-// Task GHSA-4233-jc72-56c5  (@astrojs/netlify 8.2.3 -> 8.2.4)
+// Task GHSA-4233-jc72-56c5  (@astrojs/netlify 8.2.3)
 //
 // Netlify Image CDN remote-image allowlist bypass -> SSRF
 // (CWE-625 overly-permissive, unanchored regex; CWE-918 SSRF).
@@ -18,9 +18,6 @@
 // the PATH or QUERY of an otherwise-unrelated URL satisfies the allowlist, e.g.
 //   http://127.0.0.1:<port>/?url=https://images.example.com/image.png
 // is accepted even though the URL a client actually connects to is 127.0.0.1.
-// On 8.2.4 `remotePatternToRegex` starts the pattern with "^" (and the domains
-// branch becomes `^https?://<domain>/.*$`), so the whole URL must match and the
-// bypass is rejected.
 //
 // App pattern modelled here: an Astro site deployed to Netlify configures a remote
 // image allowlist (developer-chosen, fixed below) and exposes the public image

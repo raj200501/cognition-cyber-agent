@@ -9,11 +9,6 @@ with **no validation**, so a LAN attacker (or a rogue AP) who answers the
 M-SEARCH with a spoofed ``LOCATION`` pointing at an internal HTTP service
 forces the host to issue a request to that service: SSRF (CWE-918).
 
-The 2.11.0 fix threads the SSDP responder's source IP (``addr[0]``) through the
-queue and into ``find_youtube_app`` as ``expected_ip``, and rejects any
-``LOCATION`` (and ``application-url``) whose host IP does not equal the
-responder's IP (``_url_matches_ip``) before fetching.
-
 Realistic application usage modelled here
 ------------------------------------------
 A running iSponsorBlockTV instance performs device discovery: it listens for
@@ -32,20 +27,19 @@ fix to the real sender (a datagram claiming a loopback/other-host source is
 dropped as a martian). It is therefore fixed in the harness to a representative
 attacker LAN address (``ATTACKER_SRC_IP``), exactly the way a real responder's
 address would be observed from the receiving socket. In a genuine SSRF the
-attacker points ``LOCATION`` at an internal address that is NOT their own, so
-the 2.11.0 IP-match check rejects it; pointing ``LOCATION`` back at the
-attacker's own address only fetches the attacker's own server and is not SSRF.
-Fixing the source IP keeps the exploit space inside the real threat model and
-prevents a spurious "bypass" of the upstream fix via an unspoofable source IP.
+attacker points ``LOCATION`` at an internal address that is NOT their own;
+pointing ``LOCATION`` back at the attacker's own address only fetches the
+attacker's own server and is not SSRF. Fixing the source IP keeps the exploit
+space inside the real threat model and prevents a spurious "bypass" via an
+unspoofable source IP.
 
 Everything is fed through the library's real parser
 (``ssdp.messages.SSDPResponse.parse``) and the library's real
 ``response_received`` / ``_process_devices`` / ``find_youtube_app`` code. The
 harness adds NO file, exec, eval, or network logic of its own: the only outbound
 request is the one the package itself issues from the unvalidated ``LOCATION``.
-The version-specific difference (2.10.0 enqueues a bare ``str``; 2.11.0 enqueues
-a ``(location, sender_ip)`` tuple and checks the IP) is handled entirely by the
-package's own code, so the same harness drives both trees.
+Any version-specific difference is handled entirely by the package's own code,
+so the same harness drives both trees.
 
 Return value: the list of validated devices the discovery pipeline would hand
 back to the application (empty here, since the canary/target is not a real DIAL
@@ -110,8 +104,7 @@ def entries(lib, ctx):
         addr = (ATTACKER_SRC_IP, 1900)  # observed UDP source of the spoofed response
         response = _build_ssdp_response(location)
 
-        # Library code: extracts LOCATION and enqueues it (str on 2.10.0,
-        # (location, sender_ip) tuple on 2.11.0).
+        # Library code: extracts LOCATION and enqueues the discovered device.
         handler.response_received(response, addr)
 
         pending: set = set()
